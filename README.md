@@ -119,6 +119,8 @@ Keep the loop sizes, physical volume, and Euclidean times fixed while the grid g
 `python infinite_cube.py block-screen --control` checks the two separate inputs needed to promote block estimates to an all-direction contraction: [static variance factorization and conditional future-wall screening](research/block-screen/README.md).
 Run `python infinite_cube.py block-screen --separator-control` to test whether apparent future-wall screening just comes from exposing the fluctuation through the separator first.
 
+[Twelve adaptive Wilson screening probes](research/sector-screening/README.md) include a fixed-physical-time bound for pinned SU(2) link colors and distinguish the missing unpinned weak-isotropic estimate. Run `python infinite_cube.py block-screen --transmitted-control` to reproduce the exact two-path controls.
+
 ## Test the physical block cover
 
 [Hard-tile and overlapping-cover controls](research/physical-cover/README.md) separate a real gap from failure of the proposed block inequality. Both finite Wilson estimates and their cutoff dependence are explicit.

@@ -108,3 +108,56 @@ class BlockScreenTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 separator_audit(bad)
+
+    def test_transmitted_controls_and_averaged_gate_through_cli(self):
+        data=json.loads(subprocess.check_output(
+            [sys.executable,"infinite_cube.py","block-screen","--transmitted-control"],
+            cwd=Path(__file__).parent,text=True))
+        sharp,collider,avg=(data[k] for k in ("sharpness","collider","averaged_not_uniform"))
+        self.assertEqual(sharp["actual_rho"],"5/8")
+        self.assertEqual(sharp["certified_direct_rho_via_separator"],"5/8")
+        self.assertEqual(sharp["candidate_direct_variance_floor"],"39/64")
+        self.assertEqual(collider["actual_rho"],"0")
+        self.assertEqual(collider["certified_direct_rho_via_separator"],"1")
+        self.assertEqual(collider["candidate_direct_variance_floor"],"0")
+        self.assertFalse(avg["fibers"][0]["within_separator_uniform_verified"])
+        self.assertIn("witness",avg["fibers"][0]["within_separator_first_failure"])
+        self.assertTrue(avg["fibers"][0]["within_separator_averaged"]["psd"])
+        self.assertEqual(avg["certified_direct_rho_via_separator"],"1/2")
+        self.assertEqual(avg["actual_rho"],"1/4")
+
+    def test_transmitted_rectangular_manifest_and_common_w_marginal(self):
+        from tempfile import TemporaryDirectory
+        d=dict(kind="exact-transmitted-joint-law",atoms=[
+            [0,0,0,10,"1/12"],[0,0,0,12,"1/12"],
+            [1,0,1,11,"1/6"],[1,0,1,12,"1/6"],
+            [2,1,4,3,"1/8"],[2,1,4,4,"1/8"],
+            [3,1,5,3,"1/8"],[3,1,5,4,"1/8"]],
+            within_separator_rho="0",transmitted_rho="3/4")
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/"transmitted.json"
+            path.write_text(json.dumps(d))
+            o=json.loads(subprocess.check_output(
+                [sys.executable,"infinite_cube.py","block-screen",str(path)],
+                cwd=Path(__file__).parent,text=True))
+        self.assertEqual(o["certified_direct_rho_via_separator"],"3/4")
+        self.assertEqual(o["fibers"][0]["transmitted_J"],
+                         [["1/6","0","1/6"],["0","1/3","1/3"]])
+        self.assertEqual(o["fibers"][1]["transmitted_J"],[["1/4","1/4"],["1/4","1/4"]])
+        self.assertEqual([f["mass"] for f in o["fibers"]],["1/2","1/2"])
+
+    def test_transmitted_route_failure_is_not_direct_failure(self):
+        from block_screen import transmitted_audit
+        from decimal import Decimal
+        d=dict(kind="exact-transmitted-joint-law",
+               atoms=[[x,0,x^y,y,"1/4"] for x in (0,1) for y in (0,1)],
+               within_separator_rho="0",transmitted_rho="0")
+        o=transmitted_audit(d)
+        self.assertIsNone(o["certified_direct_rho_via_separator"])
+        self.assertEqual(o["certified_direct_rho_by_exact_check"],"0")
+        for bad in ({**d,"within_separator_rho":Decimal("0.5")},
+                    {**d,"transmitted_rho":"9/8"},
+                    {**d,"atoms":[[0,0,0,0,"1/3"],[0,1,0,0,"1/3"],[1,0,0,0,"1/3"]]},
+                    {**d,"atoms":[[0,0,0,0,"1/2"],[1,0,0,0,"1/8"]]}):
+            with self.assertRaises(ValueError):
+                transmitted_audit(bad)

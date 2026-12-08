@@ -401,23 +401,171 @@ def separator_controls():
             "separator_copies_state":copied,"collective_parity_leakage":collective}
 
 
+def transmitted_audit(data):
+    """Certify a finite-law direct correlation cap with a separator channel.
+
+    Atom entries are [X, I, W, Y, mass], where X determines exterior I.
+    r bounds conditional maximal correlation (uniformly or via averaging
+    its squared residual-form inequality for the source) and b bounds
+    the maximal correlation of a synthetic channel X -> W -> Y. For
+    unit conditional variances, write u,v for the fractions explained by
+    W. The conditional-covariance term is <= r sqrt((1-u)(1-v)), and
+    the synthetic term is <= min(sqrt(uv), b). Their sum is at most
+    r + (1-r)b because sqrt((1-u)(1-v)) <= 1-sqrt(uv).
+    """
+    if not isinstance(data,dict) or data.get("kind")!="exact-transmitted-joint-law":
+        raise ValueError("supply exact-transmitted-joint-law; samples are not proof inputs")
+    def exact(x):
+        if isinstance(x,Decimal):
+            raise ValueError("use quoted exact rationals, not decimal JSON numbers")
+        return frac(x)
+
+    r,b=map(exact,(data.get("within_separator_rho"),data.get("transmitted_rho")))
+    if not 0<=r<=1 or not 0<=b<=1:
+        raise ValueError("require unsquared correlation caps in [0,1]")
+    atoms=data.get("atoms")
+    if not isinstance(atoms,list) or not 2<=len(atoms)<=16384:
+        raise ValueError("provide 2..16384 atoms")
+    fibers={}
+    outside={}
+    total=F(0)
+    for row in atoms:
+        if not isinstance(row,list) or len(row)!=5 or any(type(v) is not int for v in row[:4]):
+            raise ValueError("atoms must be [integer X, I, W, Y, exact probability]")
+        x,i,w,y,p=row
+        p=exact(p)
+        if p<=0:
+            raise ValueError("remove zero atoms; probabilities must be positive")
+        if outside.setdefault(x,i)!=i:
+            raise ValueError("X must determine the initial inactive exterior I")
+        fibers.setdefault(i,[]).append((x,w,y,p))
+        total+=p
+    if total!=1:
+        raise ValueError("joint law must sum to one")
+    if not 2<=len(outside)<=32:
+        raise ValueError("provide 2..32 source states")
+    cap=r+(1-r)*b
+    reports=[]
+    for i,rows in sorted(fibers.items()):
+        X=sorted({x for x,w,y,p in rows})
+        Y=sorted({y for x,w,y,p in rows})
+        if len(Y)>32:
+            raise ValueError("provide at most 32 future labels in each exterior fiber")
+        ix={x:n for n,x in enumerate(X)}
+        iy={y:n for n,y in enumerate(Y)}
+        mass=sum(p for x,w,y,p in rows)
+        def zeros(m,n):
+            return [[F(0)]*n for _ in range(m)]
+        tables={}
+        for x,w,y,p in rows:
+            if w not in tables:
+                if len(tables)>=256:
+                    raise ValueError("provide at most 256 separator labels in each exterior fiber")
+                tables[w]=zeros(len(X),len(Y))
+            tables[w][ix[x]][iy[y]]+=p/mass
+        actual=zeros(len(X),len(Y))
+        through=zeros(len(X),len(Y))
+        B=zeros(len(X),len(X))
+        G=zeros(len(X),len(X))
+        worst_failure=None
+        for w,tab in sorted(tables.items()):
+            pw=sum(map(sum,tab))
+            pxw=list(map(sum,tab))
+            pyw=list(map(sum,zip(*tab)))
+            # One common W marginal: product is conditional independence given W.
+            through=add(through,[[a*c/pw for c in pyw] for a in pxw])
+            actual=add(actual,tab)
+            v,g=conditional_forms(scale(1/pw,tab))
+            check=_psd_exact(minus(scale(r*r,v),g))
+            if not check["psd"] and worst_failure is None:
+                worst_failure={"separator":w,"witness":check["negative_witness"],
+                               "quadratic_form":check["quadratic_form"]}
+            B=add(B,scale(pw,v))
+            G=add(G,scale(pw,g))
+        assert list(map(sum,through))==list(map(sum,actual))
+        assert list(map(sum,zip(*through)))==list(map(sum,zip(*actual)))
+        avg=_psd_exact(minus(scale(r*r,B),G))
+        assert worst_failure is not None or avg["psd"]
+        tx=squared_norm_at_most(through,b*b)
+        direct=squared_norm_at_most(actual,cap*cap)
+        via=avg["psd"] and tx["psd"]
+        if via:
+            assert direct["psd"]
+        reports.append({"exterior":i,"mass":str(mass),"source_order":X,"future_order":Y,
+                        "informative":len(X)>1 and len(Y)>1,
+                        "within_separator_uniform_verified":worst_failure is None,
+                        "within_separator_first_failure":worst_failure,
+                        "within_separator_averaged":avg,"transmitted":tx,
+                        "direct_at_candidate_cap":direct,
+                        "certified_via_separator":via,
+                        "direct_at_candidate_cap_verified":direct["psd"],
+                        "actual_J":[list(map(str,row)) for row in actual],
+                        "transmitted_J":[list(map(str,row)) for row in through]})
+    meaningful=any(f["informative"] for f in reports)
+    return {"scope":"exact supplied finite law only; not a Wilson or continuum certificate",
+            "within_separator_rho":str(r),"transmitted_rho":str(b),"candidate_direct_rho":str(cap),
+            "candidate_direct_variance_floor":str(1-cap*cap),
+            "certified_direct_rho_via_separator":str(cap) if meaningful and all(
+                f["certified_via_separator"] for f in reports) else None,
+            "certified_direct_rho_by_exact_check":str(cap) if meaningful and all(
+                f["direct_at_candidate_cap_verified"] for f in reports) else None,
+            "strict_screening_via_separator":cap < 1 and meaningful and all(
+                f["certified_via_separator"] for f in reports),
+            "fibers":reports,"universal_mass_gap_certificate":False}
+
+
+def transmitted_controls():
+    def law(atoms,r,b):
+        return transmitted_audit(dict(kind="exact-transmitted-joint-law",atoms=atoms,
+                                       within_separator_rho=r,transmitted_rho=b))
+    sharp=[]
+    for w,x,y in product((0,1),repeat=3):
+        a,c=(F(3,4) if z==w else F(1,4) for z in (x,y))
+        sharp.append([x,0,w,y,(a*c+(a if x==y else 0))/4])
+    collider=[[x,0,x^y,y,F(1,4)] for x,y in product((0,1),repeat=2)]
+    averaged=[]
+    for w,x,y in product((0,1),repeat=3):
+        p=(F(1,8) if x==y else F(0)) if w==0 else F(3,16)
+        if p:
+            averaged.append([x,0,w,y,p])
+    s=law(sharp,F(1,2),F(1,4))
+    c=law(collider,F(1),F(0))
+    a=law(averaged,F(1,2),F(0))
+    # For these unbiased binary X,Y and symmetric laws, the centered
+    # test sign(X) gives the exact operator norm directly.
+    for v,target in ((s,F(5,8)),(c,F(0)),(a,F(1,4))):
+        jj=[[F(x) for x in row] for row in v["fibers"][0]["actual_J"]]
+        rho=abs(jj[0][0]+jj[1][1]-jj[0][1]-jj[1][0])
+        assert rho==target
+        v["actual_rho"]=str(rho)
+    assert s["certified_direct_rho_via_separator"]=="5/8"
+    assert not a["fibers"][0]["within_separator_uniform_verified"]
+    assert a["certified_direct_rho_via_separator"]=="1/2"
+    assert c["certified_direct_rho_via_separator"]=="1"
+    return {"sharpness":s,"collider":c,"averaged_not_uniform":a}
+
+
 def add_arguments(p):
     p.add_argument("manifest",type=Path,nargs="?")
     g=p.add_mutually_exclusive_group()
     g.add_argument("--control",action="store_true")
     g.add_argument("--separator-control",action="store_true")
+    g.add_argument("--transmitted-control",action="store_true")
 
 
 def run_from_args(args):
-    if args.control or args.separator_control:
+    if args.control or args.separator_control or args.transmitted_control:
         if args.manifest:
             raise ValueError("a manifest cannot be combined with a control")
-        return controls() if args.control else separator_controls()
+        return (controls() if args.control else
+                separator_controls() if args.separator_control else transmitted_controls())
     if not args.manifest:
-        raise ValueError("supply an exact manifest, --control, or --separator-control")
+        raise ValueError("supply an exact manifest, --control, --separator-control, or --transmitted-control")
     data = json.loads(args.manifest.read_text(),parse_float=Decimal)
     if isinstance(data,dict) and data.get("kind") == "exact-separator-joint-law":
         return separator_audit(data)
+    if isinstance(data,dict) and data.get("kind") == "exact-transmitted-joint-law":
+        return transmitted_audit(data)
     return grade(data)
 
 
