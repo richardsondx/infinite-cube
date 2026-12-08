@@ -57,6 +57,7 @@ This manifest tests two meshes in SU(2) and SU(3) with the same declared physica
 | `wilson` | Measure finite Wilson connected correlations at specified physical times. Reports independent hot/cold chains and whole-chain uncertainty estimates. |
 | `plan`, `campaign` | Inspect a parameter sweep, run it in bounded batches, and resume without repeating completed jobs with the same settings and source. |
 | `bridge` | Evaluate the two-moment bound on supplied correlations. Monte Carlo estimates do not make it a certificate. |
+| `rare-bridge` | Test the exact small-cap cluster leakage envelope and adversarial one-link controls. |
 
 Edit the [example manifest](examples/refinement-smoke.json) to vary groups, mesh, box size, couplings, and chain settings. Add `--run-limit 2` to run two pending jobs at a time and repeat the command to resume. The campaign writes a SQLite checkpoint and a JSONL attempt ledger. Use one active writer per output directory.
 
@@ -84,6 +85,7 @@ The [two-mesh word smoke test](results/word_refinement_smoke.json) preserved the
 - [100 graded research probes](research/100-probes.md), with analytical controls, executed checks, and open questions labeled separately.
 - `python exact_chart_control.py` verifies exact graph energies under large translations. `python make_figure.py` regenerates the hero figure.
 - Run `python research/widening-plaquettes/check.py`, `python research/refinement-bridge/check.py`, and `python research/short-time-obstruction/check.py` to reproduce the algebra and controls.
+- [Rare-block bridge controls](research/rare-bridges/README.md): why frequency alone misses rare slow states, a rigorous narrow SU(2) cluster bound, and a broad-event adversarial control.
 - [Sample results](results) include exact translations, free-grid controls, one-plaquette spectra, and finite Wilson output. `python infinite_cube.py batch --out local-results/controls` regenerates 2,048 one-plaquette trial states.
 
 ## Citing the project

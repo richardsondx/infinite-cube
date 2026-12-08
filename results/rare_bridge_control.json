@@ -1,0 +1,56 @@
+{
+  "rooted_cluster": {
+    "size_at_fixed_root": 64,
+    "delta": "1/274877906944",
+    "uniform_single_cap_bound": "5/20769187434139310514121985316880384",
+    "private_link_count_lower": 5,
+    "cluster_bound_float": 7.666365049313242e-33,
+    "cluster_bound_log10": -32.115410504788464,
+    "exact_cluster_at_most_2_to_minus_m": true,
+    "uniform_2_to_minus_m_for_all_positive_sizes": true,
+    "scope": "one anchored connected cluster marked by a narrow invariant SU(2) center cap; not a generic bad block"
+  },
+  "negative_control": {
+    "bad_stationary_mass": "1/100000000",
+    "bad_region_mass_of_slow_state": "99999999/100000000",
+    "slow_eigenvalue": "999999/1000000",
+    "scope": "exact positive reversible two-state control, not Wilson"
+  },
+  "quadrature": {
+    "cases": 640,
+    "max_fraction_of_analytic_cap_bound": 0.053186320754517145,
+    "broad_cap_adversarial_one_link": [
+      {
+        "beta": 0,
+        "radius": 1.0471975511965976,
+        "conditional_probability": 0.19550110947788527
+      },
+      {
+        "beta": 1,
+        "radius": 1.0471975511965976,
+        "conditional_probability": 0.9033842390083969
+      },
+      {
+        "beta": 2,
+        "radius": 1.0471975511965976,
+        "conditional_probability": 0.9935960191275088
+      },
+      {
+        "beta": 4,
+        "radius": 1.0471975511965976,
+        "conditional_probability": 0.9999783400216085
+      },
+      {
+        "beta": 8,
+        "radius": 1.0471975511965976,
+        "conditional_probability": 0.9999999998154453
+      },
+      {
+        "beta": 12,
+        "radius": 1.0471975511965976,
+        "conditional_probability": 0.9999999999999986
+      }
+    ],
+    "scope": "conditional SU(2) tilted Haar law only; not an equilibrium or continuum simulation"
+  }
+}

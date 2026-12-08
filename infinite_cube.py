@@ -170,9 +170,10 @@ def main(argv=None):
     wi.add_argument('study_args',nargs=argparse.REMAINDER,help='pass Wilson arguments after --, or use wilson_study.py')
     sub.add_parser('word-study',help='sample a full centered Gram matrix on a finite local-word family')
     sub.add_parser('gram-audit',help='audit a Gram inequality and look for hidden directions')
+    sub.add_parser('rare-bridge',help='audit a rooted SU(2) exceptional-cluster bridge bound')
     av=list(sys.argv[1:] if argv is None else argv)
-    if av and av[0] in {'wilson','word-study','gram-audit'}:
-        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit'}[av[0]]
+    if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge'}:
+        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge'}[av[0]]
         agent=importlib.import_module(engine)
         parser=argparse.ArgumentParser(prog=f'infinite-cube {av[0]}',description=agent.__doc__)
         agent.add_arguments(parser)
