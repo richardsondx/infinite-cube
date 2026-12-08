@@ -70,6 +70,8 @@ class Wilson4D:
     seed: int = 0
     step: float = 0.35
     hot: bool = False
+    beta_temporal: float | None = None
+    beta_spatial: float | None = None
     n: int = field(init=False)
     links: np.ndarray = field(init=False, repr=False)
     rng: np.random.Generator = field(init=False, repr=False)
@@ -92,6 +94,14 @@ class Wilson4D:
             raise ValueError("finite control is bounded to 65536 sites")
         if not math.isfinite(self.beta) or self.beta < 0:
             raise ValueError("beta must be finite and nonnegative")
+        if (self.beta_temporal is None) != (self.beta_spatial is None):
+            raise ValueError("beta_temporal and beta_spatial must both be supplied")
+        if self.beta_temporal is None:
+            self.beta_temporal = self.beta_spatial = self.beta
+        if any(not math.isfinite(b) or b < 0 for b in (self.beta_temporal, self.beta_spatial)):
+            raise ValueError("directional beta values must be finite and nonnegative")
+        if self.beta_temporal == self.beta_spatial:
+            self.beta = self.beta_temporal
         if not math.isfinite(self.step) or not 0 < self.step <= math.pi:
             raise ValueError("step must lie in (0, pi]")
         self.rng = np.random.default_rng(self.seed)
@@ -107,17 +117,36 @@ class Wilson4D:
         even = sum(parity) % 2 == 0
         self._parities = (even, ~even)
 
-    def staple(self, mu: int) -> np.ndarray:
-        """Path sum from x+mu back to x for the action term Re Tr(U_mu S)."""
+    @property
+    def isotropic(self) -> bool:
+        return self.beta_temporal == self.beta_spatial
+
+    def coupling_metadata(self) -> dict:
+        return {
+            "beta": self.beta_temporal if self.isotropic else None,
+            "beta_temporal": self.beta_temporal,
+            "beta_spatial": self.beta_spatial,
+            "coupling_mode": "isotropic" if self.isotropic else "anisotropic",
+        }
+
+    def staple(self, mu: int, *, weighted: bool = False) -> np.ndarray:
+        """Path sum x+mu to x, with optional plane couplings included."""
         u = self.links[..., mu, :, :]
         total = np.zeros_like(u)
         for nu in range(4):
             if nu == mu:
                 continue
             v = self.links[..., nu, :, :]
-            total += moved(v, mu) @ dagger(moved(u, nu)) @ dagger(v)
             vm = moved(v, nu, -1)
-            total += dagger(moved(vm, mu)) @ dagger(moved(u, nu, -1)) @ vm
+            forward = moved(v, mu) @ dagger(moved(u, nu)) @ dagger(v)
+            backward = dagger(moved(vm, mu)) @ dagger(moved(u, nu, -1)) @ vm
+            if weighted:
+                beta = self.beta_temporal if 0 in (mu, nu) else self.beta_spatial
+                total += beta * forward
+                total += beta * backward
+            else:
+                total += forward
+                total += backward
         return total
 
     def plaquette(self, mu: int, nu: int) -> np.ndarray:
@@ -137,12 +166,19 @@ class Wilson4D:
                 else:
                     spatial += float(p) / 3
         mean = (spatial + temporal) / 2
+        temporal_action = 3 * self.volume * self.beta_temporal * (1 - temporal)
+        spatial_action = 3 * self.volume * self.beta_spatial * (1 - spatial)
+        # Preserve the legacy arithmetic when both directional couplings agree.
+        action = 6 * self.volume * self.beta * (1 - mean) if self.isotropic else temporal_action + spatial_action
+        action_density = self.beta * (1 - mean) if self.isotropic else action / (6 * self.volume)
         return {
             "mean_plaquette_retr_over_n": mean,
             "spatial_plaquette_retr_over_n": spatial,
             "time_space_plaquette_retr_over_n": temporal,
-            "euclidean_wilson_action": 6 * self.volume * self.beta * (1 - mean),
-            "action_per_plaquette": self.beta * (1 - mean),
+            "euclidean_wilson_action": action,
+            "action_per_plaquette": action_density,
+            "euclidean_temporal_plaquette_action": temporal_action,
+            "euclidean_spatial_plaquette_action": spatial_action,
         }
 
     def sweep(self) -> float:
@@ -151,10 +187,11 @@ class Wilson4D:
         for mu in range(4):
             links = self.links[..., mu, :, :]
             for mask in self._parities:
-                s = self.staple(mu)[mask]
+                s = self.staple(mu, weighted=not self.isotropic)[mask]
+                rate = self.beta / self.n if self.isotropic else 1 / self.n
                 old = links[mask]
                 new = proposal(self.rng, len(old), self.n, self.step) @ old
-                delta_log_weight = (self.beta / self.n) * np.einsum(
+                delta_log_weight = rate * np.einsum(
                     "nij,nji->n", new - old, s
                 ).real
                 log_u = np.log1p(-self.rng.random(len(old)))
@@ -189,7 +226,9 @@ def cli(argv: list[str] | None = None) -> int:
     parser.add_argument("--group", default="SU2", type=str)
     parser.add_argument("--shape", nargs=4, type=int, default=(4, 4, 4, 4),
                         metavar=("T", "X", "Y", "Z"))
-    parser.add_argument("--beta", type=float, default=2.0)
+    parser.add_argument("--beta", type=float, default=2.0, help="isotropic beta, unless both directional betas are supplied")
+    parser.add_argument("--beta-temporal", type=float, help="time-space plaquette beta; requires --beta-spatial")
+    parser.add_argument("--beta-spatial", type=float, help="space-space plaquette beta; requires --beta-temporal")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--step", type=float, default=0.35)
     parser.add_argument("--hot", action="store_true")
@@ -199,7 +238,10 @@ def cli(argv: list[str] | None = None) -> int:
     if not 0 <= args.burn < args.sweeps <= 10000:
         parser.error("require 0 <= burn < sweeps <= 10000")
     try:
-        lattice = Wilson4D(args.group, tuple(args.shape), args.beta, args.seed, args.step, args.hot)
+        lattice = Wilson4D(
+            args.group, tuple(args.shape), args.beta, args.seed, args.step, args.hot,
+            beta_temporal=args.beta_temporal, beta_spatial=args.beta_spatial,
+        )
     except ValueError as exc:
         parser.error(str(exc))
     if lattice.volume * args.sweeps > 5_000_000:
@@ -219,7 +261,7 @@ def cli(argv: list[str] | None = None) -> int:
         "group_properties": GROUPS[lattice.group],
         "axes": ["euclidean_time", "x", "y", "z"],
         "shape": lattice.shape,
-        "beta": lattice.beta,
+        **lattice.coupling_metadata(),
         "seed": lattice.seed,
         "proposal_step_radians": lattice.step,
         "start": "haar_hot" if lattice.hot else "identity_cold",

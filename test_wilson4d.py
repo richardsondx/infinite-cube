@@ -105,14 +105,61 @@ class Wilson4DTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "65536"):
             Wilson4D(shape=(48, 48, 48, 48))
 
+    def test_anisotropic_weighted_staples_match_full_action(self):
+        rng = np.random.default_rng(790)
+        for group in GROUPS:
+            for bt, bs in ((2.7, 0.4), (0, 1.25), (1.25, 0)):
+                lattice = Wilson4D(group, (2, 2, 4, 2), seed=417, hot=True,
+                                   beta_temporal=bt, beta_spatial=bs)
+                for mu in range(4):
+                    for x in ((0, 0, 0, 0), (1, 1, 3, 1)):
+                        with self.subTest(group=group, bt=bt, bs=bs, mu=mu, site=x):
+                            before = lattice.measurements()
+                            self.assertAlmostEqual(
+                                before["euclidean_wilson_action"],
+                                before["euclidean_temporal_plaquette_action"]
+                                + before["euclidean_spatial_plaquette_action"],
+                                places=12,
+                            )
+                            idx = x + (mu,)
+                            old = lattice.links[idx].copy()
+                            new = proposal(rng, 1, lattice.n, 0.9)[0] @ old
+                            predicted = -np.trace((new - old) @ lattice.staple(mu, weighted=True)[x]).real / lattice.n
+                            lattice.links[idx] = new
+                            delta = lattice.measurements()["euclidean_wilson_action"] - before["euclidean_wilson_action"]
+                            self.assertAlmostEqual(delta, predicted, places=11)
+
+    def test_matched_directional_params_reproduce_legacy_and_guards(self):
+        for group in GROUPS:
+            for beta in (0.0, 1.25):
+                args = (group, (2, 2, 2, 2), beta, 34, 0.51, True)
+                legacy = Wilson4D(*args)
+                matched = Wilson4D(*args, beta_temporal=beta, beta_spatial=beta)
+                for _ in range(3):
+                    self.assertEqual(legacy.sweep(), matched.sweep())
+                    np.testing.assert_array_equal(legacy.links, matched.links)
+                self.assertEqual(legacy.measurements(), matched.measurements())
+                self.assertEqual(legacy.coupling_metadata(), matched.coupling_metadata())
+        zeros = Wilson4D(beta_temporal=0, beta_spatial=0, shape=(2, 2, 2, 2), hot=True)
+        self.assertEqual(zeros.sweep(), 1.0)
+        self.assertEqual(zeros.measurements()["euclidean_wilson_action"], 0.0)
+        with self.assertRaisesRegex(ValueError, "must both be supplied"):
+            Wilson4D(beta_spatial=0.2)
+        with self.assertRaisesRegex(ValueError, "finite and nonnegative"):
+            Wilson4D(beta_temporal=2, beta_spatial=-1)
+
     def test_cli_reports_finite_action_not_quantum_gap(self):
         script = Path(__file__).with_name("wilson4d.py")
         out = subprocess.check_output([
             sys.executable, str(script), "--group", "SU(3)", "--shape", "2", "2", "2", "2",
-            "--sweeps", "3", "--burn", "1", "--hot"
+            "--sweeps", "3", "--burn", "1", "--hot", "--beta-temporal", "4", "--beta-spatial", ".1"
         ], text=True)
         payload = json.loads(out)
         self.assertEqual(payload["group_properties"]["lie_dimension"], 8)
+        self.assertEqual(payload["beta_temporal"], 4.0)
+        self.assertEqual(payload["beta_spatial"], .1)
+        self.assertEqual(payload["coupling_mode"], "anisotropic")
+        self.assertIsNone(payload["beta"])
         self.assertEqual(payload["recorded_correlated_samples"], 2)
         self.assertIsNone(payload["physical_quantum_energy"])
         self.assertIsNone(payload["physical_mass_gap"])

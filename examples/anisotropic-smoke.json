@@ -1,0 +1,10 @@
+{
+  "question":"Check independently weighted plaquette updates at two temporal meshes, retaining the same fixed spatial mesh and physical spatial box.",
+  "seed":1977,
+  "max_jobs":2,
+  "base":{"group":"SU2","spacing_spatial":1,"tau":1,"prefilter":0.5,"chains":4,"sweeps":10,"burn":4,"thin":2,"strict_lags":true},
+  "cases":[
+    {"shape":[12,4,4,4],"spacing":0.5,"beta_temporal":2,"beta_spatial":0.000000476837158203125},
+    {"shape":[24,4,4,4],"spacing":0.25,"beta_temporal":4,"beta_spatial":0.0000002384185791015625}
+  ]
+}

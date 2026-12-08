@@ -1,0 +1,47 @@
+{
+  "status": "execution check only; did not simulate the long certified window",
+  "records": [
+    {
+      "group": "SU2",
+      "shape": [
+        12,
+        4,
+        4,
+        4
+      ],
+      "beta_temporal": 2,
+      "beta_spatial": 4.76837158203125e-07,
+      "spacing_temporal": 0.5,
+      "spacing_spatial": 1,
+      "physical_extents_in_axis_order": [
+        6.0,
+        4,
+        4,
+        4
+      ],
+      "tau_used_physical": 1.0,
+      "physical_mass_gap": null
+    },
+    {
+      "group": "SU2",
+      "shape": [
+        24,
+        4,
+        4,
+        4
+      ],
+      "beta_temporal": 4,
+      "beta_spatial": 2.384185791015625e-07,
+      "spacing_temporal": 0.25,
+      "spacing_spatial": 1,
+      "physical_extents_in_axis_order": [
+        6.0,
+        4,
+        4,
+        4
+      ],
+      "tau_used_physical": 1.0,
+      "physical_mass_gap": null
+    }
+  ]
+}

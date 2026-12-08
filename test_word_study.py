@@ -40,3 +40,13 @@ class RelativeMargin(unittest.TestCase):
         b=audit_exact(g,"3/4")
         self.assertTrue(b["comparison_certified"])
         self.assertFalse(b["relative_margin"]["transfers_if_error_premises_proved"])
+
+class DirectionalWordStudy(unittest.TestCase):
+    def test_separate_axes_and_betas(self):
+        a=run_word_study(group="SU2",shape=(8,4,4,4),prefilter=.25,tau=.5,spacing=.25,spacing_spatial=1,
+                         beta_temporal=4,beta_spatial=2**-22,sweeps=2,burn=1,thin=1,count=3)
+        self.assertEqual(a["physical_extents"],[2,4,4,4])
+        self.assertEqual(a["physical_lags"],[0,.5,1])
+        self.assertEqual(a["beta_temporal"],4)
+        self.assertEqual(a["beta_spatial"],2**-22)
+        self.assertIsNone(a["beta"])

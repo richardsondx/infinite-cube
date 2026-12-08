@@ -61,6 +61,8 @@ This manifest tests two meshes in SU(2) and SU(3) with the same declared physica
 
 Edit the [example manifest](examples/refinement-smoke.json) to vary groups, mesh, box size, couplings, and chain settings. Add `--run-limit 2` to run two pending jobs at a time and repeat the command to resume. The campaign writes a SQLite checkpoint and a JSONL attempt ledger. Use one active writer per output directory.
 
+**Directional controls:** Use both **--beta-temporal** and **--beta-spatial** for the anisotropic bare action. In the study use **--spacing-temporal** and **--spacing-spatial** (or **--spacing** for the temporal spacing of a word study) to declare the physical units separately. Those declarations do not calibrate a continuum trajectory. [Random-lag persistence benchmark](research/random-lag-persistence/README.md).
+
 **How to read results:** Euclidean action is not quantum energy. Monte Carlo sweeps are not physical time. Finite periodic covariance is not selected-vacuum covariance, and equal bare couplings do not match physical scales. An unresolved signal stays **ungraded**.
 
 ## Audit a family of states, not just one observable

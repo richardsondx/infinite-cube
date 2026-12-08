@@ -65,7 +65,8 @@ def heldout(train,validation,matrices,rtol=1e-8):
     }
 
 def run_word_study(group="SU2",shape=(12,4,4,4),beta=2.5,spacing=.25,tau=.5,prefilter=.25,
-                   level=1,count=5,chains=8,sweeps=16,burn=8,thin=2,seed=47,step=.35,strict_lags=True):
+                   level=1,count=5,chains=8,sweeps=16,burn=8,thin=2,seed=47,step=.35,strict_lags=True,
+                   beta_temporal=None,beta_spatial=None,spacing_spatial=None):
     from loop_words import enumerate_words,evaluate_family
     shape=tuple(shape)
     if len(shape)!=4 or any(x<2 or x%2 for x in shape):raise ValueError("shape needs four even extents at least 2")
@@ -74,6 +75,9 @@ def run_word_study(group="SU2",shape=(12,4,4,4),beta=2.5,spacing=.25,tau=.5,pref
     if not 1<=count<=36 or not 1<=level<=9 or math.prod(shape)*sweeps*chains>12_000_000:
         raise ValueError("bounded pilot: count 1..36, level 1..9, at most twelve million site-sweeps")
     lag=lattice_lag(tau,spacing,shape[0],strict_lags)
+    spatial_spacing=spacing if spacing_spatial is None else spacing_spatial
+    if not math.isfinite(spatial_spacing) or spatial_spacing<=0:
+        raise ValueError("spacing_spatial must be finite and positive")
     if not math.isfinite(prefilter) or prefilter<0:
         raise ValueError("prefilter must be finite and nonnegative")
     start=2*lattice_lag(prefilter,spacing,shape[0],strict_lags) if prefilter else 0
@@ -90,7 +94,7 @@ def run_word_study(group="SU2",shape=(12,4,4,4),beta=2.5,spacing=.25,tau=.5,pref
     records=[]
     for j,child in enumerate(np.random.SeedSequence(seed).spawn(chains)):
         child_seed=int(child.generate_state(1,dtype=np.uint64)[0])
-        w=Wilson4D(group,shape,beta,child_seed,step,j%2==0)
+        w=Wilson4D(group,shape,beta,child_seed,step,j%2==0,beta_temporal=beta_temporal,beta_spatial=beta_spatial)
         if j==0:
             pieces=("real",) if w.group=="SU2" else ("real","imag")
             names=[f"{name}:{g.id}" for name in pieces for g in words]
@@ -116,8 +120,9 @@ def run_word_study(group="SU2",shape=(12,4,4,4),beta=2.5,spacing=.25,tau=.5,pref
     return {
         "provenance":"empirical-monte-carlo",
         "scope":"finite periodic Wilson empirical centered Gram; not selected vacuum, not a proof",
-        "model":w.group,"shape":shape,"spacing":spacing,"beta":beta,"site_origin":xyz,
-        "physical_extents":[v*spacing for v in shape],
+        "model":w.group,"shape":shape,"spacing":spacing,**w.coupling_metadata(),"site_origin":xyz,
+        "spacing_temporal":spacing,"spacing_spatial":spatial_spacing,
+        "physical_extents":[shape[0]*spacing,*(v*spatial_spacing for v in shape[1:])],
         "time_lags_sites":[0,start,start+lag],"physical_lags":[0,start*spacing,(start+lag)*spacing],
         "word_labels":names,"words":[x.to_dict() for x in words],
         "G0":f[1].tolist(),"Gtau":f[2].tolist(),"equal_time_G":f[0].tolist(),
@@ -130,7 +135,7 @@ def run_word_study(group="SU2",shape=(12,4,4,4),beta=2.5,spacing=.25,tau=.5,pref
 def add_arguments(p):
     p.add_argument('--group',default='SU2',choices=['SU2','SU3'])
     p.add_argument('--shape',nargs=4,type=int,default=(12,4,4,4),metavar=('T','X','Y','Z'))
-    for k,v in {'beta':2.5,'spacing':.25,'tau':.5,'prefilter':.25,'step':.35}.items():
+    for k,v in {'beta':2.5,'spacing':.25,'tau':.5,'prefilter':.25,'step':.35,'spacing-spatial':None,'beta-temporal':None,'beta-spatial':None}.items():
         p.add_argument('--'+k,type=float,default=v)
     for k,v in {'level':1,'count':5,'chains':8,'sweeps':16,'burn':8,'thin':2,'seed':47}.items():
         p.add_argument('--'+k,type=int,default=v)

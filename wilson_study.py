@@ -145,6 +145,8 @@ def run_study(
     beta: float = 2.5, spacing: float = 0.25, tau: float = 0.5, sigma: float = 0.0,
     chains: int = 8, sweeps: int = 40, burn: int = 20, thin: int = 2, seed: int = 1729,
     step: float = 0.35, starts: str = "mixed", strict_lags: bool = False, prefilter: float = 0.0,
+    beta_temporal: float | None = None, beta_spatial: float | None = None,
+    spacing_spatial: float | None = None,
 ) -> dict:
     """Bounded experiment; emits enough chain summaries to recompute its SE."""
     shape = tuple(shape)
@@ -170,16 +172,22 @@ def run_study(
     ref_lag = 2 * prefilter_lag
     if 2 * prefilter + tau > (shape[0] // 2) * spacing + 1e-12 * spacing or ref_lag + lag > shape[0] // 2:
         raise ValueError("require both requested and realized 2*prefilter+tau <= half the physical time extent")
-    extents = tuple(length * spacing for length in shape)
+    spatial_spacing = spacing if spacing_spatial is None else spacing_spatial
+    if not math.isfinite(spatial_spacing) or spatial_spacing<=0:
+        raise ValueError("spacing_spatial must be finite and positive")
+    extents = (shape[0]*spacing,*(length*spatial_spacing for length in shape[1:]))
     if not all(math.isfinite(extent) for extent in extents):
         raise ValueError("physical extents must remain finite")
-    kernel = spatial_kernel(shape[1:], spacing, sigma)
+    kernel = spatial_kernel(shape[1:], spatial_spacing, sigma)
     algorithm = np.random.SeedSequence(seed)
     records = []
     for i, child in enumerate(algorithm.spawn(chains)):
         child_seed = int(child.generate_state(1, dtype=np.uint64)[0])
         hot_start = starts == "hot" or (starts == "mixed" and i % 2 == 0)
-        lattice = Wilson4D(group, shape, beta, child_seed, step, hot_start)
+        lattice = Wilson4D(
+            group, shape, beta, child_seed, step, hot_start,
+            beta_temporal=beta_temporal, beta_spatial=beta_spatial,
+        )
         total = np.zeros(5)
         micro_total = np.zeros(5) if shape[0]>=8 else None
         acceptance_acc = 0.0
@@ -213,7 +221,8 @@ def run_study(
         "group": lattice.group,
         "group_properties": GROUPS[lattice.group],
         "axes": ["euclidean_time", "x", "y", "z"],
-        "shape": shape, "beta": beta, "spacing": spacing,
+        "shape": shape, **lattice.coupling_metadata(), "spacing": spacing,
+        "spacing_temporal": spacing, "spacing_spatial": spatial_spacing,
         "physical_extents_in_axis_order": extents, "physical_spatial_extents": extents[1:],
         "physical_temporal_extent": extents[0],
         "sigma_requested_physical": sigma, "sigma_used_physical": sigma,
@@ -251,6 +260,7 @@ def run_study(
             "Jackknife standard errors are approximate and do not bound equilibration or cutoff error.",
             "Hot/cold differences are diagnostics; equal beta across groups or spacings does not match scales.",
             "The probe is dimensionless and not renormalized; the marked physical spacing is user supplied.",
+            "Directional bare beta values do not determine renormalized temporal versus spatial spacing.",
             "Prefilter marks sample shifted correlation lags, not an implemented selected-vacuum operator.",
             "Neither the finite observable nor its shape bounds all states or establishes a continuum gap.",
         ],
@@ -260,8 +270,11 @@ def run_study(
 def add_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--group", default="SU2")
     parser.add_argument("--shape", nargs=4, type=int, default=(8, 4, 4, 4), metavar=("T", "X", "Y", "Z"))
-    parser.add_argument("--beta", type=float, default=2.5)
-    parser.add_argument("--spacing", "--a", type=float, default=0.25)
+    parser.add_argument("--beta", type=float, default=2.5, help="isotropic beta, unless both directional betas are supplied")
+    parser.add_argument("--beta-temporal", type=float, help="time-space plaquette beta; requires --beta-spatial")
+    parser.add_argument("--beta-spatial", type=float, help="space-space plaquette beta; requires --beta-temporal")
+    parser.add_argument("--spacing", "--a", "--spacing-temporal", type=float, default=0.25, help="declared temporal lattice spacing")
+    parser.add_argument("--spacing-spatial", type=float, help="declared spatial spacing; defaults to temporal spacing")
     parser.add_argument("--tau", type=float, default=0.5)
     parser.add_argument("--sigma", type=float, default=0.0)
     parser.add_argument("--prefilter", type=float, default=0.0)
@@ -277,7 +290,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 def run_from_args(args: argparse.Namespace) -> dict:
     keys = ("group", "shape", "beta", "spacing", "tau", "sigma", "chains", "sweeps",
-            "burn", "thin", "seed", "step", "starts", "strict_lags", "prefilter")
+            "burn", "thin", "seed", "step", "starts", "strict_lags", "prefilter", "beta_temporal", "beta_spatial", "spacing_spatial")
     return run_study(**{key: getattr(args, key) for key in keys})
 
 

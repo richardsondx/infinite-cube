@@ -172,9 +172,10 @@ def main(argv=None):
     sub.add_parser('gram-audit',help='audit a Gram inequality and look for hidden directions')
     sub.add_parser('rare-bridge',help='audit a rooted SU(2) exceptional-cluster bridge bound')
     sub.add_parser('pinned-bridge',help='test how temporal endpoint curvature persists in a nonlinear shear slab')
+    sub.add_parser('random-lag-bound',help='audit the exact SU(2) anisotropic repeated-visit certificate')
     av=list(sys.argv[1:] if argv is None else argv)
-    if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge','pinned-bridge'}:
-        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge','pinned-bridge':'pinned_bridge'}[av[0]]
+    if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge','pinned-bridge','random-lag-bound'}:
+        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge','pinned-bridge':'pinned_bridge','random-lag-bound':'random_lag_bound'}[av[0]]
         agent=importlib.import_module(engine)
         parser=argparse.ArgumentParser(prog=f'infinite-cube {av[0]}',description=agent.__doc__)
         agent.add_arguments(parser)

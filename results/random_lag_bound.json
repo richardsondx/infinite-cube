@@ -1,0 +1,18 @@
+{
+  "scope": "finite-volume SU(2) stationary anisotropic transfer, uniform in spatial box and temporal mesh; fixed spatial spacing",
+  "event": "negative normalized trace of one specified spatial plaquette",
+  "couplings": "beta_temporal=N and 0<beta_spatial*N<=1/1048576",
+  "support_links_for_mixing_prefactor": 4,
+  "spatial_weight_sum_upper": "324660",
+  "weighted_influence_per_block_upper": "6377/13056",
+  "physical_observation_window": [
+    5432,
+    5433
+  ],
+  "lag_sampling": "uniformly choose one of the N lattice steps from J*N through J*N+N-1, independently each observation",
+  "mixing_error_upper_display": 0.12482920545657925,
+  "stationary_probability_upper_exact": "270536704/532619775",
+  "visit_upper_exact": "41/64",
+  "m_visit_upper": "(41/64)^m",
+  "limitations": "Analytic arithmetic check only. No isotropic or spatial continuum claim, no certified sample variance."
+}

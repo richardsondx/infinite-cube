@@ -86,6 +86,22 @@ class WilsonStudyTests(unittest.TestCase):
                 self.assertIsNotNone(a["observables"]["connected_at_zero"]["independent_chain_jackknife_se"])
                 json.dumps(a, allow_nan=False)
 
+    def test_directional_cli_flags_and_report(self):
+        script = Path(__file__).with_name("wilson_study.py")
+        out = subprocess.check_output([
+            sys.executable, str(script), "--shape", "8", "2", "2", "2",
+            "--chains", "4", "--sweeps", "4", "--burn", "1", "--a", ".25", "--tau", ".5",
+            "--beta-temporal", "4", "--beta-spatial", ".0625",
+        ], text=True)
+        output = json.loads(out)
+        self.assertEqual(output["beta_temporal"], 4.0)
+        self.assertEqual(output["beta_spatial"], .0625)
+        self.assertEqual(output["coupling_mode"], "anisotropic")
+        self.assertIsNone(output["beta"])
+        self.assertIsNone(output["physical_mass_gap"])
+        with self.assertRaisesRegex(ValueError, "must both be supplied"):
+            run_study(shape=(8,2,2,2), sweeps=4, burn=2, beta_temporal=8)
+
     def test_standalone_cli(self):
         out = subprocess.check_output([
             sys.executable, str(Path(__file__).with_name("wilson_study.py")),
