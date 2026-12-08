@@ -89,6 +89,7 @@ The [two-mesh word smoke test](results/word_refinement_smoke.json) preserved the
 - Run `python research/widening-plaquettes/check.py`, `python research/refinement-bridge/check.py`, and `python research/short-time-obstruction/check.py` to reproduce the algebra and controls.
 - [Rare-block bridge controls](research/rare-bridges/README.md): why frequency alone misses rare slow states, a rigorous narrow SU(2) cluster bound, and a broad-event adversarial control.
 - [Full pinned-slab control](research/pinned-bridge/README.md): endpoint curvature can persist even when every interior link moves. The pinned-bridge command checks nonlinear stationary response and a replacement test based on repeated visits.
+- [Weak-isotropic rough-block bound](research/weak-isotropic-blocks/README.md): exact transfer error from discarding designated rough boxes, and a contractible-loop countercheck for local screens.
 - [Sample results](results) include exact translations, free-grid controls, one-plaquette spectra, and finite Wilson output. `python infinite_cube.py batch --out local-results/controls` regenerates 2,048 one-plaquette trial states.
 
 ## Citing the project
