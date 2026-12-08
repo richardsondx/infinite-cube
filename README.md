@@ -100,6 +100,10 @@ python infinite_cube.py physical-loop-study examples/physical-loop-smoke.json --
 
 Keep the loop sizes, physical volume, and Euclidean times fixed while the grid gets finer. The command measures full correlation matrices for loops and their products, chooses a slow-looking combination on training chains, and evaluates that same combination on independent holdout chains at every grid. Add `--plan-only` to verify the geometry before sampling. [Report and uncertainty guide](research/matched-physical-loops/README.md).
 
+## Audit candidate spectral witnesses
+
+`python infinite_cube.py spectral-ledger twins --depth 12` runs an exact control with identical finite moments and opposite spectral edges. [The spectral ledger](research/spectral-ledger/README.md) separates the continuum proof target from what a finite CLI run can establish.
+
 ## Citing the project
 
 Cite the software and research toolkit as:
