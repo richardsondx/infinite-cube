@@ -188,3 +188,40 @@ This is a deliberately small rational verifier; it does not derive
 infinite-dimensional Wilson bounds and rejects ordinary floating samples.
 
 [Official Clay problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
+
+### Padded separators: test retention and screening together
+
+Run `python infinite_cube.py block-screen --separator-control` or pass an exact
+JSON manifest of kind `exact-separator-joint-law`. Each atom is
+`[X, I, W, Y, probability]`: the initial source state, its inactive exterior,
+the additional separator history, and the full observed future wall. The four
+labels are integer IDs; probabilities and floors are exact rational strings.
+A manifest can include `probes` with one value per sorted source ID. Example:
+
+```json
+{
+  "kind": "exact-separator-joint-law",
+  "atoms": [[0,0,0,0,"1/2"], [1,0,0,0,"1/2"]],
+  "retention_floor": "1/2",
+  "screening_floor": "1/2",
+  "probes": [[0,1]]
+}
+```
+
+For every function of the specified finite source, write
+$A=\mathbb E\mathrm{Var}(f\mid I)$, $B=\mathbb E\mathrm{Var}(f\mid I,W)$,
+$C=\mathbb E\mathrm{Var}(f\mid I,W,Y)$, and $D=\mathbb E\mathrm{Var}(f\mid I,Y)$.
+The two exact matrix checks are $B\ge\eta A$ and $C\ge\sigma B$. Since
+$D\ge C$ by nested conditioning, both checks imply $D\ge\eta\sigma A$.
+The direct check on $D$ is also reported: this sufficient route can fail even
+when (D) passes. A zero denominator is reported as null, not perfect screening.
+Failed matrix inequalities report a rational witness in the stated source order.
+
+Controls include a separator retaining only 1% of the initial variance while
+the future forgets 100% of that remainder, and an exact two-bit control in which
+both single-bit probes retain all their variance but the separator reveals parity.
+This is exact for the supplied finite law only. A histogram of independently
+sampled Wilson walls does not provide an exact law, and coarsening a
+continuous future wall changes the conditioning. The checker does not establish
+separator product structure, extend from a finite source to the full Wilson
+Hilbert space, or remove any cutoff.

@@ -276,17 +276,149 @@ def controls():
             "scope":"exact finite controls, not actual weak-isotropic Wilson evidence"}
 
 
+def separator_audit(data):
+    """Check nested conditional variances on one supplied exact joint law.
+
+    Each atom is [X, I, W, Y, probability]: state, initial inactive exterior,
+    separator, full future wall. State/observation labels are integer IDs;
+    splitting observation classes requires changing the input law.
+    """
+    if not isinstance(data, dict) or data.get("kind") != "exact-separator-joint-law":
+        raise ValueError("supply exact-separator-joint-law; sampled tables cannot certify this bound")
+    def exact(x):
+        if isinstance(x, Decimal):
+            raise ValueError("use quoted exact rationals, not decimal JSON numbers")
+        return frac(x)
+
+    eta, sigma = map(exact, (data.get("retention_floor"), data.get("screening_floor")))
+    if not (0 < eta <= 1 and 0 < sigma <= 1):
+        raise ValueError("retention and screening floors must be in (0,1]")
+    atoms = data.get("atoms")
+    if not isinstance(atoms, list) or not 2 <= len(atoms) <= 16384:
+        raise ValueError("provide 2..16384 atoms")
+    rows = []
+    for a in atoms:
+        if not isinstance(a, list) or len(a) != 5 or any(type(k) is not int for k in a[:4]):
+            raise ValueError("atoms must be [integer X, I, W, Y, exact probability]")
+        p = exact(a[4])
+        if p <= 0:
+            raise ValueError("remove zero atoms; probabilities must be positive")
+        rows.append((*a[:4], p))
+    if sum(r[-1] for r in rows) != 1:
+        raise ValueError("joint law must sum to one")
+    states = sorted({r[0] for r in rows})
+    if not 2 <= len(states) <= 32:
+        raise ValueError("provide 2..32 source states")
+    # The inactive exterior is a projection of the initial state.
+    outside = {}
+    for x, i, w, y, p in rows:
+        if outside.setdefault(x, i) != i:
+            raise ValueError("X must determine the initial inactive exterior I")
+    index = {x: j for j, x in enumerate(states)}
+    n = len(states)
+
+    def cov(columns):
+        groups = {}
+        for row in rows:
+            key = tuple(row[j] for j in columns)
+            counts = groups.setdefault(key, {})
+            k = index[row[0]]
+            counts[k] = counts.get(k, F(0)) + row[-1]
+        a = [[F(0)] * n for _ in states]
+        for counts in groups.values():
+            mass = sum(counts.values())
+            for j, p in counts.items():
+                a[j][j] += p
+                for k, q in counts.items():
+                    a[j][k] -= p*q/mass
+        return a
+
+    A, B, C, D = (cov(cols) for cols in ((1,), (1, 2), (1, 2, 3), (1, 3)))
+    keep = _psd_exact(minus(B, scale(eta, A)))
+    forget = _psd_exact(minus(C, scale(sigma, B)))
+    informative = any(A[j][j] > 0 for j in range(n))
+    accepted = informative and keep["psd"] and forget["psd"]
+    if accepted:
+        assert _psd_exact(minus(D, scale(eta*sigma, A)))["psd"]
+    # Direct check is diagnostic: failure of the sufficient two-gate route
+    # need not imply failure of screening without the separator.
+    direct = _psd_exact(minus(D, scale(eta*sigma, A)))
+
+    def probe_report(probe):
+        if not isinstance(probe, list) or len(probe) != n:
+            raise ValueError("each probe must list one exact value per sorted X")
+        v = list(map(exact, probe))
+        a, b, c, d = (sum(v[j]*m[j][k]*v[k] for j in range(n) for k in range(n))
+                      for m in (A, B, C, D))
+        return {"variance_given_exterior":str(a), "variance_after_separator":str(b),
+                "variance_after_separator_and_future":str(c), "variance_after_future_only":str(d),
+                "retained_fraction":str(b/a) if a else None,
+                "screening_fraction":str(c/b) if b else None,
+                "joint_fraction":str(c/a) if a else None}
+
+    probes = data.get("probes", [])
+    if not isinstance(probes, list) or len(probes) > 64:
+        raise ValueError("supply at most 64 probes")
+    return {"scope":"exact supplied finite law and all functions of encoded X; no Wilson or continuum claim",
+            "state_order":states, "nonzero_initial_variance":informative,
+            "retention_floor":str(eta), "screening_floor":str(sigma),
+            "retention":keep, "screening_given_separator":forget,
+            "screening_given_separator_vacuous":not any(B[j][j] > 0 for j in range(n)),
+            "certified_variance_floor_via_separator":str(eta*sigma) if accepted else None,
+            "direct_full_future_at_product_floor":direct if informative else None,
+            "probes":[probe_report(p) for p in probes],
+            "universal_mass_gap_certificate":False}
+
+
+def separator_controls():
+    # W == 2 means erasure; otherwise W copies X. On erased branches
+    # Y independently decides whether to copy X or erase it.
+    def fixture(keep, forget):
+        atoms = []
+        for x in (0, 1):
+            for w, y, p in ((x, x, 1-keep), (2, x, keep*(1-forget)),
+                            (2, 2, keep*forget)):
+                if p:
+                    atoms.append([x, 0, w, y, p/2])
+        return separator_audit(dict(kind="exact-separator-joint-law", atoms=atoms, probes=[[0,1]],
+                                    retention_floor="1/2", screening_floor="1/2"))
+
+    passed = fixture(F(3,4), F(2,3))
+    leakage = fixture(F(1,100), F(1))
+    frozen = fixture(F(1), F(1,100))
+    copied = fixture(F(0), F(1))
+    assert passed["certified_variance_floor_via_separator"] == "1/4"
+    assert leakage["screening_given_separator"]["psd"] and not leakage["retention"]["psd"]
+    assert frozen["retention"]["psd"] and not frozen["screening_given_separator"]["psd"]
+    assert copied["screening_given_separator_vacuous"] and copied["probes"][0]["screening_fraction"] is None
+    collective = separator_audit(dict(kind="exact-separator-joint-law",
+        atoms=[[2*x+y,0,x^y,0,"1/4"] for x,y in product((0,1), repeat=2)],
+        probes=[[0,0,1,1],[0,1,0,1],[0,1,1,0]],
+        retention_floor="1/2", screening_floor="1/2"))
+    assert [p["retained_fraction"] for p in collective["probes"]] == ["1","1","0"]
+    assert not collective["retention"]["psd"] and collective["direct_full_future_at_product_floor"]["psd"]
+    return {"healthy":passed,"separator_leakage":leakage,"future_recovers_state":frozen,
+            "separator_copies_state":copied,"collective_parity_leakage":collective}
+
+
 def add_arguments(p):
     p.add_argument("manifest",type=Path,nargs="?")
-    p.add_argument("--control",action="store_true")
+    g=p.add_mutually_exclusive_group()
+    g.add_argument("--control",action="store_true")
+    g.add_argument("--separator-control",action="store_true")
 
 
 def run_from_args(args):
-    if args.control:
-        return controls()
+    if args.control or args.separator_control:
+        if args.manifest:
+            raise ValueError("a manifest cannot be combined with a control")
+        return controls() if args.control else separator_controls()
     if not args.manifest:
-        raise ValueError("supply an exact manifest or --control")
-    return grade(json.loads(args.manifest.read_text(),parse_float=Decimal))
+        raise ValueError("supply an exact manifest, --control, or --separator-control")
+    data = json.loads(args.manifest.read_text(),parse_float=Decimal)
+    if isinstance(data,dict) and data.get("kind") == "exact-separator-joint-law":
+        return separator_audit(data)
+    return grade(data)
 
 
 if __name__=="__main__":

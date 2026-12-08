@@ -63,3 +63,48 @@ class BlockScreenTests(unittest.TestCase):
         self.assertGreater(F(data["interacting_square_Wilson_anchor"]["two_touching_plaquettes"]
                                   ["minorization_lower_rounded_down"]),F(7,10))
         self.assertLess(F(data["electric_Wilson_anchor"]["bounds"][-1]["product_screening_squared_upper"]),F(1,10))
+
+    def test_paired_separator_controls_through_cli(self):
+        data=json.loads(subprocess.check_output(
+            [sys.executable,"infinite_cube.py","block-screen","--separator-control"],
+            cwd=Path(__file__).parent,text=True))
+        good, leak, frozen, copy, parity=(data[k] for k in (
+            "healthy","separator_leakage","future_recovers_state","separator_copies_state",
+            "collective_parity_leakage"))
+        self.assertEqual(good["certified_variance_floor_via_separator"],"1/4")
+        self.assertEqual(leak["probes"][0]["retained_fraction"],"1/100")
+        self.assertEqual(leak["probes"][0]["screening_fraction"],"1")
+        self.assertIsNone(leak["certified_variance_floor_via_separator"])
+        self.assertIn("negative_witness",leak["retention"])
+        self.assertFalse(frozen["screening_given_separator"]["psd"])
+        self.assertTrue(copy["screening_given_separator_vacuous"])
+        self.assertIsNone(copy["probes"][0]["screening_fraction"])
+        self.assertFalse(parity["retention"]["psd"])
+        self.assertTrue(parity["direct_full_future_at_product_floor"]["psd"])
+        self.assertEqual([p["retained_fraction"] for p in parity["probes"]],["1","1","0"])
+
+    def test_separator_manifest_and_invalid_inputs(self):
+        from block_screen import separator_audit
+        from decimal import Decimal
+        from tempfile import TemporaryDirectory
+        d=dict(kind="exact-separator-joint-law", atoms=[[0,0,0,0,"1/2"],[1,0,0,0,"1/2"]],
+               retention_floor="1",screening_floor="1")
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/"test.json"
+            path.write_text(json.dumps(d))
+            result=json.loads(subprocess.check_output([sys.executable,"infinite_cube.py","block-screen",str(path)],
+                              cwd=Path(__file__).parent,text=True))
+            self.assertEqual(result["certified_variance_floor_via_separator"],"1")
+            path.write_text(json.dumps({**d,"retention_floor":0.5}))
+            bad=subprocess.run([sys.executable,"infinite_cube.py","block-screen",str(path)],
+                               cwd=Path(__file__).parent,text=True,capture_output=True)
+            self.assertNotEqual(bad.returncode,0)
+            self.assertIn("quoted exact rationals",bad.stderr)
+        for bad in (
+            {**d,"kind":"sample"},
+            {**d,"retention_floor":0},
+            {**d,"atoms":[[0,0,0,0,Decimal("0.5")],[1,0,0,0,"1/2"]]},
+            {**d,"atoms":[[0,0,0,0,"1/3"],[0,1,0,0,"1/3"],[1,0,0,0,"1/3"]]},
+        ):
+            with self.assertRaises(ValueError):
+                separator_audit(bad)
