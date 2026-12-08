@@ -1,0 +1,108 @@
+{
+  "massive_Gaussian_hard": [
+    {
+      "N": 4,
+      "spacing": "1/4",
+      "conditional_K_lower_rigorous": "1/32",
+      "conditional_K_lower_from_plane_sums_display": 0.23883194882745648,
+      "real_gap": 1,
+      "same_eight_color_hard_tile_cover": true
+    },
+    {
+      "N": 16,
+      "spacing": "1/16",
+      "conditional_K_lower_rigorous": "3/64",
+      "conditional_K_lower_from_plane_sums_display": 0.31980564972478054,
+      "real_gap": 1,
+      "same_eight_color_hard_tile_cover": true
+    },
+    {
+      "N": 64,
+      "spacing": "1/64",
+      "conditional_K_lower_rigorous": "1/16",
+      "conditional_K_lower_from_plane_sums_display": 0.4057793027086138,
+      "real_gap": 1,
+      "same_eight_color_hard_tile_cover": true
+    },
+    {
+      "N": 256,
+      "spacing": "1/256",
+      "conditional_K_lower_rigorous": "5/64",
+      "conditional_K_lower_from_plane_sums_display": 0.4923537727220716,
+      "real_gap": 1,
+      "same_eight_color_hard_tile_cover": true
+    },
+    {
+      "N": 1024,
+      "spacing": "1/1024",
+      "conditional_K_lower_rigorous": "3/32",
+      "conditional_K_lower_from_plane_sums_display": 0.5789907358872463,
+      "real_gap": 1,
+      "same_eight_color_hard_tile_cover": true
+    },
+    {
+      "N": 16384,
+      "spacing": "1/16384",
+      "conditional_K_lower_rigorous": "1/8",
+      "conditional_K_lower_from_plane_sums_display": 0.7522769222977934,
+      "real_gap": 1,
+      "same_eight_color_hard_tile_cover": true
+    }
+  ],
+  "massive_Gaussian_overlap": {
+    "cover": "eight parity colors, same unit cubes with quarter-unit overlap",
+    "K_upper": "74",
+    "dynamic_r_upper": "exp(-2*mass*physical_lag)",
+    "mass": "1",
+    "bound_independent_of_mesh_volume": true,
+    "scope": "massive Gaussian free relativistic field only"
+  },
+  "exact_finite_Wilson": [
+    {
+      "N": 4,
+      "physical_spatial_period": 2,
+      "physical_lag": 1,
+      "eight_colors": true,
+      "active_links_one_hard_color": 192,
+      "all_spatial_links": 1536,
+      "dynamic_r_squared_upper": "(1-exp(-768*beta))^2",
+      "static_K_upper": "exp(9216*beta)",
+      "quarter_unit_padded_same_static_upper": true,
+      "quarter_unit_padded_active_links_when_N_divisible_by_4": 648,
+      "uniform_in_N_M_proved": false
+    },
+    {
+      "N": 16,
+      "physical_spatial_period": 2,
+      "physical_lag": 1,
+      "eight_colors": true,
+      "active_links_one_hard_color": 12288,
+      "all_spatial_links": 98304,
+      "dynamic_r_squared_upper": "(1-exp(-49152*beta))^2",
+      "static_K_upper": "exp(589824*beta)",
+      "quarter_unit_padded_same_static_upper": true,
+      "quarter_unit_padded_active_links_when_N_divisible_by_4": 41472,
+      "uniform_in_N_M_proved": false
+    },
+    {
+      "N": 64,
+      "physical_spatial_period": 2,
+      "physical_lag": 1,
+      "eight_colors": true,
+      "active_links_one_hard_color": 786432,
+      "all_spatial_links": 6291456,
+      "dynamic_r_squared_upper": "(1-exp(-3145728*beta))^2",
+      "static_K_upper": "exp(37748736*beta)",
+      "quarter_unit_padded_same_static_upper": true,
+      "quarter_unit_padded_active_links_when_N_divisible_by_4": 2654208,
+      "uniform_in_N_M_proved": false
+    }
+  ],
+  "formal_Wilson_winding_falsifier": {
+    "active_colors_hit_by_one_winding_line": 2,
+    "one_cell_shift_avoids_those_colors": true,
+    "spatial_winding_length_sites": 32,
+    "falsifier_if_adjacent_trace_difference_squared_tends_to_zero": "K >= 1/[8 E_pi (f-f_shift)^2]",
+    "actual_Wilson_alignment_proved": false
+  }
+}

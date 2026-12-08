@@ -13,7 +13,7 @@ this promotion. The two measurable quantities below have separate jobs.
 
 Let X,Y be the actual joint Wilson slice variables at physical time
 separation τ, with the same marginal π. Choose a fixed number m of
-colors, each of which updates a union S_c of blocks; W_c denotes the
+colors, each of which updates a union S_c of blocks (different colors may overlap); W_c denotes the
 slice variables outside S_c. Use the physical (gauge-invariant) sector,
 or prove the bounds on the larger space of all slice functions. For all
 such functions f put B_c=E Var(f(X)|W_c).
@@ -181,8 +181,8 @@ on growing physical blocks at weak isotropic coupling.
 
 Run `python infinite_cube.py block-screen --control`. Exact finite input
 tables use kind `exact-stationary-joint-law`, ordered integer-coordinate
-`states`, reversible positive rational `joint`, a disjoint coordinate
-partition `colors`, `rho_squared`, and `factorization_K`. Optional
+`states`, reversible positive rational `joint`, a coordinate
+cover `colors` (overlap is allowed), `rho_squared`, and `factorization_K`. Optional
 `external_relative_ratio` gives the conditional error calculation.
 This is a deliberately small rational verifier; it does not derive
 infinite-dimensional Wilson bounds and rejects ordinary floating samples.

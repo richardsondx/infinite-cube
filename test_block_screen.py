@@ -24,6 +24,16 @@ class BlockScreenTests(unittest.TestCase):
         self.assertEqual(o["certified_transfer_norm_squared_upper"],"9/25")
         self.assertFalse(o["universal_mass_gap_certificate"])
 
+    def test_overlapping_cover_is_checked(self):
+        states,J=product_law(3,F(1,2))
+        o=grade(dict(kind="exact-stationary-joint-law",states=states,joint=J,
+                     colors=[[0,1],[1,2]],rho_squared="1/4",factorization_K=1))
+        self.assertTrue(o["overlapping_colors"])
+        self.assertEqual(o["certified_transfer_norm_squared_upper"],"5/8")
+        with self.assertRaises(ValueError):
+            grade(dict(kind="exact-stationary-joint-law",states=states,joint=J,
+                       colors=[[0,1,1],[1,2]],rho_squared="1/4",factorization_K=1))
+
     def test_relative_bound_checks_proof_reserve_only(self):
         states,J=product_law(2,F(3,5))
         o=grade(dict(kind="exact-stationary-joint-law",states=states,joint=J,colors=[[0,1]],

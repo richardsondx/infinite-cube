@@ -88,12 +88,12 @@ def grade(data):
     if not _psd_exact(J)["psd"]:
         raise ValueError("fixture does not represent a positive transfer")
     cover=data.get("colors")
-    if not isinstance(cover,list) or not cover or len(cover)>d:
+    if not isinstance(cover,list) or not cover or len(cover)>64:
         raise ValueError("give nonempty color groups, at least one")
     if any(not isinstance(g,list) or not g or any(type(k) is not int for k in g) for g in cover):
         raise ValueError("color groups must be nonempty integer coordinate arrays")
-    if sorted(k for g in cover for k in g)!=list(range(d)):
-        raise ValueError("color groups must partition all coordinates exactly")
+    if any(len(set(g))!=len(g) for g in cover) or set(k for g in cover for k in g)!=set(range(d)):
+        raise ValueError("color groups must cover every coordinate; overlap between colors is allowed")
     r,K=frac(data.get("rho_squared")),frac(data.get("factorization_K"))
     if not 0<=r<1 or K<=0:
         raise ValueError("require 0 <= rho_squared < 1 and factorization_K > 0")
@@ -141,6 +141,7 @@ def grade(data):
                 "conditional_transfer_norm_squared_upper":str(conditional) if conditional is not None else None,
                 "note":"The tool does not infer an actual relative law bound from samples."}
     return {"scope":"finite supplied joint law only; no reconstruction or statement about actual continuum Wilson",
+            "overlapping_colors":sum(map(len,cover))>d,
             "dynamic_screening_verified":all_pass,"colors":outputs,"static_factorization":stat,
             "certified_transfer_norm_squared_upper":str(norm2) if norm2 is not None else None,
             "relative_transfer_if_supplied_bounds_verified":robust,

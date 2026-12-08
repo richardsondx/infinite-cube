@@ -116,6 +116,10 @@ Keep the loop sizes, physical volume, and Euclidean times fixed while the grid g
 
 `python infinite_cube.py block-screen --control` checks the two separate inputs needed to promote block estimates to an all-direction contraction: [static variance factorization and conditional future-wall screening](research/block-screen/README.md).
 
+## Test the physical block cover
+
+[Hard-tile and overlapping-cover controls](research/physical-cover/README.md) separate a real gap from failure of the proposed block inequality. Both finite Wilson estimates and their cutoff dependence are explicit.
+
 ## Citing the project
 
 Cite the software and research toolkit as:
