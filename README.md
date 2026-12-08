@@ -121,6 +121,8 @@ Run `python infinite_cube.py block-screen --separator-control` to test whether a
 
 [Twelve adaptive Wilson screening probes](research/sector-screening/README.md) include a fixed-physical-time bound for pinned SU(2) link colors and distinguish the missing unpinned weak-isotropic estimate. Run `python infinite_cube.py block-screen --transmitted-control` to reproduce the exact two-path controls.
 
+[Pin-release probes](research/pin-release/README.md) show why freezing microscopic neighbors can erase a fluctuation even in a massive theory. The free-field control switches to overlapping blocks of fixed physical size; the interacting Wilson estimate is still open.
+
 ## Test the physical block cover
 
 [Hard-tile and overlapping-cover controls](research/physical-cover/README.md) separate a real gap from failure of the proposed block inequality. Both finite Wilson estimates and their cutoff dependence are explicit.
