@@ -1,0 +1,58 @@
+{
+  "finite_period_nonidentifiability": {
+    "periods": [
+      2,
+      3,
+      5
+    ],
+    "common_transfer_dimension": 2970,
+    "exact_periodic_tests": 12,
+    "selected_vacuum_covariances_lag_1": [
+      "1/2",
+      "0"
+    ],
+    "same_partition_functions": true,
+    "models_solve_wilson": false
+  },
+  "purity_control": {
+    "scope": "conditional selected finite-volume vacuum on supplied compatible Hilbert space; not continuum",
+    "requires_independent_purity_and_covariance_enclosures": true,
+    "period_steps": 16,
+    "remaining_arc_steps": 13,
+    "covariance_error_upper": [
+      "786432/4295098369",
+      "114351357444096/288239176606941185"
+    ],
+    "contrast_error_upper": "127545497174016/288239176606941185",
+    "reference_lower": "4294311937/4295098369",
+    "signed_vacuum_contrast_interval": [
+      "143470865733681121/1152956706427764740",
+      "144491229711073249/1152956706427764740"
+    ],
+    "if_all_input_bounds_valid": "positive frozen-direction contrast",
+    "mass_gap_certificate": false,
+    "control_true_vacuum_contrast": "1/8"
+  },
+  "gapped_tensor_purity_control": {
+    "vacuum_first_excited_transfer": "1/2",
+    "trace_at_period_steps": 2,
+    "records": [
+      {
+        "independent_factors": 1,
+        "purity_display": 0.68
+      },
+      {
+        "independent_factors": 8,
+        "purity_display": 0.0457163239653376
+      },
+      {
+        "independent_factors": 32,
+        "purity_display": 4.368025917771579e-06
+      },
+      {
+        "independent_factors": 128,
+        "purity_display": 3.640330600854603e-22
+      }
+    ]
+  }
+}

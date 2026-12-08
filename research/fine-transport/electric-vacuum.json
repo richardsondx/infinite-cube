@@ -1,0 +1,27 @@
+{
+  "beta_temporal": "4",
+  "temporal_period_lattice_steps": 8,
+  "lag_lattice_steps": 1,
+  "explicit_spins_retained": 8,
+  "infinite_spin_tail_included": true,
+  "periodic_reference_display": [
+    0.2500003820904869,
+    0.2500003820904869
+  ],
+  "periodic_lagged_display": [
+    0.04687991769156942,
+    0.04687991769156942
+  ],
+  "rigorous_purity_lower_full_display": 0.9999969432807766,
+  "rigorous_purity_lower_arc_display": 0.9999836987300083,
+  "vacuum_contrast_interval_display": [
+    0.015584007620319265,
+    0.015656348041793236
+  ],
+  "analytic_vacuum_contrast_display": [
+    0.015622076212180772,
+    0.015622076212180772
+  ],
+  "verdict": "positive frozen-direction contrast",
+  "scope": "single isolated SU2 Wilson square at beta_spatial=0; no claim about full isotropic theory"
+}

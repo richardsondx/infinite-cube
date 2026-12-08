@@ -1,0 +1,1460 @@
+[
+  {
+    "experiment": "fixed geometry",
+    "reports": {
+      "holdout-A": {
+        "name": "holdout-A",
+        "phase": "holdout",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.4,
+          2.415,
+          2.43,
+          2.445,
+          2.46
+        ],
+        "shape": [
+          16,
+          8,
+          8,
+          8
+        ],
+        "seed_ids": [
+          5489405051765862450,
+          10827353889709194799,
+          8358209853620721578,
+          7309133593348873286,
+          17432776215005062282,
+          8933801077958175011
+        ],
+        "chains": 6,
+        "burn": 216,
+        "keep": 112,
+        "thin": 2,
+        "wall_center_frozen_from_pilot": 0.7373699673021622,
+        "observed_wall_mean": 0.7463436674978305,
+        "physical_extents": [
+          4,
+          2,
+          2,
+          2
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "pass",
+        "failed_gates": [],
+        "split_rank_folded_rhat": {
+          "action": 1.0157308253268955,
+          "lag_zero": 0.9999485370414144,
+          "lagged_pairing": 0.9980789573905942,
+          "contrast": 1.0008294698824227,
+          "wall_mean": 1.0161596710280922
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.034832616433438865,
+          "lagged_pairing": 0.016981516629691645,
+          "contrast": 0.04203267885836359
+        },
+        "post_warmup_replica_roundtrips": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "all_replica_roundtrips": [
+          5,
+          3,
+          5,
+          2,
+          4,
+          4
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          2,
+          4,
+          0,
+          1,
+          3,
+          5
+        ],
+        "swap_acceptance": [
+          0.23030303030303031,
+          0.24848484848484848,
+          0.25984848484848483,
+          0.28484848484848485,
+          0.2696969696969697
+        ],
+        "holdout": {
+          "equal_time_reference": 0.3500775964982206,
+          "later_pairing": 0.010692347695557745,
+          "ratio": 0.03054279337641674,
+          "contrast_sensitivity_range": [
+            0.2470763781048098,
+            0.2566553212514056
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.020202595798858303,
+            "relative_to_reference_rms": 0.0341448347736817,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.3311007664585192,
+            0.0007398396409779226,
+            0.018380037464134344
+          ],
+          "negative_filtered_moments": 0
+        },
+        "ratio_jackknife_se": 0.007778485827762025,
+        "program_site_sweeps": 129761280,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "holdout-B": {
+        "name": "holdout-B",
+        "phase": "holdout",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.4,
+          2.415,
+          2.43,
+          2.445,
+          2.46
+        ],
+        "shape": [
+          16,
+          8,
+          8,
+          8
+        ],
+        "seed_ids": [
+          8556619378598859302,
+          6788107884780951286,
+          3981821592892368534,
+          16515645684489655522,
+          16286378513018168104,
+          14677863979708742069
+        ],
+        "chains": 6,
+        "burn": 216,
+        "keep": 112,
+        "thin": 2,
+        "wall_center_frozen_from_pilot": 0.7373699673021622,
+        "observed_wall_mean": 0.7514827802217968,
+        "physical_extents": [
+          4,
+          2,
+          2,
+          2
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "pass",
+        "failed_gates": [],
+        "split_rank_folded_rhat": {
+          "action": 1.028183871227001,
+          "lag_zero": 1.0064077817804264,
+          "lagged_pairing": 1.0005236205835055,
+          "contrast": 1.004274794081218,
+          "wall_mean": 1.0204320273989371
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.1285714181049741,
+          "lagged_pairing": 0.09048233080115865,
+          "contrast": 0.031541096244982976
+        },
+        "post_warmup_replica_roundtrips": [
+          1,
+          1,
+          1,
+          0,
+          2,
+          1
+        ],
+        "all_replica_roundtrips": [
+          5,
+          4,
+          4,
+          3,
+          7,
+          5
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          3,
+          2,
+          4,
+          3,
+          3,
+          2
+        ],
+        "swap_acceptance": [
+          0.22803030303030303,
+          0.2431818181818182,
+          0.26515151515151514,
+          0.2606060606060606,
+          0.28484848484848485
+        ],
+        "holdout": {
+          "equal_time_reference": 0.3626276615946413,
+          "later_pairing": 0.008027983314155763,
+          "ratio": 0.022138364400699637,
+          "contrast_sensitivity_range": [
+            0.2504877229083535,
+            0.2773978028552969
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.0061855120829832355,
+            "relative_to_reference_rms": 0.01027176783685429,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.35282559242299755,
+            -0.0013912139735756555,
+            3.816438614291824e-06
+          ],
+          "negative_filtered_moments": 1
+        },
+        "ratio_jackknife_se": 0.006781392638485479,
+        "program_site_sweeps": 129761280,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "manifest": {
+        "geometry": [
+          16,
+          8,
+          8,
+          8
+        ],
+        "kappa_cutoff": 0.75,
+        "ladder_candidates": {
+          "narrow": [
+            2.385,
+            2.4,
+            2.415,
+            2.43,
+            2.445,
+            2.46
+          ],
+          "wider": [
+            2.325,
+            2.343,
+            2.361,
+            2.379,
+            2.397,
+            2.415,
+            2.433,
+            2.448,
+            2.46
+          ]
+        },
+        "pilot": [
+          40,
+          80,
+          3
+        ],
+        "holdout": [
+          216,
+          112,
+          6,
+          2
+        ],
+        "seeds": [
+          114573,
+          114677,
+          171921,
+          171923
+        ],
+        "original_direction": [
+          0.8008507130576127,
+          0.4735327814340093,
+          0.3666126570407575
+        ],
+        "manifest_sha256": "6137d076456e34afd7ef6f74efb4f769fb988b37bea4949aa47537140ba54df4"
+      },
+      "pilot-narrow": {
+        "name": "pilot-narrow",
+        "phase": "pilot",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.4,
+          2.415,
+          2.43,
+          2.445,
+          2.46
+        ],
+        "shape": [
+          16,
+          8,
+          8,
+          8
+        ],
+        "seed_ids": [
+          18148774745700303896,
+          2127906284366867928,
+          709050086142945499
+        ],
+        "chains": 3,
+        "burn": 40,
+        "keep": 80,
+        "thin": 1,
+        "wall_center_frozen_from_pilot": 0,
+        "observed_wall_mean": 0.7373699673021622,
+        "physical_extents": [
+          4,
+          2,
+          2,
+          2
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "ungraded",
+        "failed_gates": [
+          "action",
+          "lag_zero",
+          "lagged_pairing",
+          "wall_mean",
+          "less than half the chains had post-warmup round trips"
+        ],
+        "split_rank_folded_rhat": {
+          "action": 1.0527259014007968,
+          "lag_zero": 1.126673933985962,
+          "lagged_pairing": 1.1362657786992598,
+          "contrast": 1.010466325596769,
+          "wall_mean": 1.144386092976277
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.15995886326556755,
+          "lagged_pairing": 0.1656090122687147,
+          "contrast": 0.058067347434318024
+        },
+        "post_warmup_replica_roundtrips": [
+          0,
+          0,
+          0
+        ],
+        "all_replica_roundtrips": [
+          0,
+          0,
+          2
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          0,
+          1,
+          1
+        ],
+        "swap_acceptance": [
+          0.19444444444444445,
+          0.28888888888888886,
+          0.2611111111111111,
+          0.25555555555555554,
+          0.29444444444444445
+        ],
+        "holdout": {
+          "equal_time_reference": 0.36209651239102847,
+          "later_pairing": 0.01779620156592029,
+          "ratio": 0.04914767460312391,
+          "contrast_sensitivity_range": [
+            0.24217221350197338,
+            0.2653801519527288
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.1508487821208816,
+            "relative_to_reference_rms": 0.2506857440743794,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.34014591355841406,
+            -0.0021825590348172417,
+            -0.004454340204908124
+          ],
+          "negative_filtered_moments": 2
+        },
+        "ratio_jackknife_se": 0.012367293907343606,
+        "program_site_sweeps": 17694720,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "pilot-wider": {
+        "name": "pilot-wider",
+        "phase": "pilot",
+        "target_beta": 2.46,
+        "ladder": [
+          2.325,
+          2.343,
+          2.361,
+          2.379,
+          2.397,
+          2.415,
+          2.433,
+          2.448,
+          2.46
+        ],
+        "shape": [
+          16,
+          8,
+          8,
+          8
+        ],
+        "seed_ids": [
+          7317928758577279623,
+          14746594923757467960,
+          10919775420492440443
+        ],
+        "chains": 3,
+        "burn": 40,
+        "keep": 80,
+        "thin": 1,
+        "wall_center_frozen_from_pilot": 0,
+        "observed_wall_mean": 0.7250133816408929,
+        "physical_extents": [
+          4,
+          2,
+          2,
+          2
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "ungraded",
+        "failed_gates": [
+          "lag_zero",
+          "lagged_pairing",
+          "wall_mean",
+          "less than half the chains had post-warmup round trips"
+        ],
+        "split_rank_folded_rhat": {
+          "action": 1.0339431167771451,
+          "lag_zero": 1.0622384806486804,
+          "lagged_pairing": 1.0593888624885996,
+          "contrast": 1.0025833708198564,
+          "wall_mean": 1.0719845323561585
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.10908504431471316,
+          "lagged_pairing": 0.11989497467831693,
+          "contrast": 0.05733467874194022
+        },
+        "post_warmup_replica_roundtrips": [
+          0,
+          0,
+          0
+        ],
+        "all_replica_roundtrips": [
+          0,
+          0,
+          0
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          0,
+          0,
+          0
+        ],
+        "swap_acceptance": [
+          0.16111111111111112,
+          0.1388888888888889,
+          0.19444444444444445,
+          0.12777777777777777,
+          0.18333333333333332,
+          0.22777777777777777,
+          0.29444444444444445,
+          0.2611111111111111
+        ],
+        "holdout": {
+          "equal_time_reference": 0.3406715302143083,
+          "later_pairing": 0.005796964699438863,
+          "ratio": 0.017016287494855033,
+          "contrast_sensitivity_range": [
+            0.23855465514682073,
+            0.26085871077576395
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.09449414366605069,
+            "relative_to_reference_rms": 0.1618963184881341,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.3266512809125194,
+            0.01533768537717595,
+            -0.020250726380538146
+          ],
+          "negative_filtered_moments": 1
+        },
+        "ratio_jackknife_se": 0.009881819865581733,
+        "program_site_sweeps": 26542080,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "summary": {
+        "fine_gate": "diagnostic agreement",
+        "two_restart_precision_guard": 0.029043433592219295,
+        "fixed_tolerance": 0.12,
+        "chosen_ladder": "pilot-narrow",
+        "remaining": "No certified vacuum, physical scale match, continuum or mass-gap result.",
+        "total_site_sweeps": 303759360
+      }
+    }
+  },
+  {
+    "experiment": "double temporal period",
+    "reports": {
+      "holdout-A": {
+        "name": "holdout-A",
+        "phase": "holdout",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.4,
+          2.415,
+          2.43,
+          2.445,
+          2.46
+        ],
+        "shape": [
+          32,
+          8,
+          8,
+          8
+        ],
+        "seed_ids": [
+          15465709464716763696,
+          105963363860386314,
+          7780464929984284138,
+          1432497090492127835,
+          1457181780900646988,
+          17152702267843678978
+        ],
+        "chains": 6,
+        "burn": 216,
+        "keep": 112,
+        "thin": 2,
+        "wall_center_frozen_from_pilot": 0.6888380255061056,
+        "observed_wall_mean": 0.7605814659258667,
+        "physical_extents": [
+          8.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "ungraded",
+        "failed_gates": [
+          "less than half the chains had post-warmup round trips"
+        ],
+        "split_rank_folded_rhat": {
+          "action": 1.0111265592732759,
+          "lag_zero": 1.0152125772950573,
+          "lagged_pairing": 1.00203599736826,
+          "contrast": 1.0063597640961524,
+          "wall_mean": 1.012566105010271
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.15017076170273164,
+          "lagged_pairing": 0.036388509201060834,
+          "contrast": 0.14363695164833906
+        },
+        "post_warmup_replica_roundtrips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all_replica_roundtrips": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "swap_acceptance": [
+          0.09318181818181819,
+          0.10909090909090909,
+          0.09545454545454546,
+          0.11666666666666667,
+          0.1303030303030303
+        ],
+        "holdout": {
+          "equal_time_reference": 0.3578065080322002,
+          "later_pairing": 0.006911992814349537,
+          "ratio": 0.019317683326563483,
+          "contrast_sensitivity_range": [
+            0.2542774021190212,
+            0.2686083743005801
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.0075274108727948486,
+            "relative_to_reference_rms": 0.012584080976535371,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.34341201203255534,
+            0.0070680034448299,
+            0.00044060801039620895
+          ],
+          "negative_filtered_moments": 0
+        },
+        "ratio_jackknife_se": 0.005190826181437823,
+        "program_site_sweeps": 259522560,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "holdout-B": {
+        "name": "holdout-B",
+        "phase": "holdout",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.4,
+          2.415,
+          2.43,
+          2.445,
+          2.46
+        ],
+        "shape": [
+          32,
+          8,
+          8,
+          8
+        ],
+        "seed_ids": [
+          3197077223937971230,
+          12805453752945527029,
+          14428960912179669638,
+          8993000008450278426,
+          2457483001047923879,
+          474636368846116963
+        ],
+        "chains": 6,
+        "burn": 216,
+        "keep": 112,
+        "thin": 2,
+        "wall_center_frozen_from_pilot": 0.6888380255061056,
+        "observed_wall_mean": 0.7727698005942814,
+        "physical_extents": [
+          8.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "ungraded",
+        "failed_gates": [
+          "less than half the chains had post-warmup round trips"
+        ],
+        "split_rank_folded_rhat": {
+          "action": 1.0144186497830017,
+          "lag_zero": 1.0048794795104965,
+          "lagged_pairing": 0.9994775379441025,
+          "contrast": 1.0025826519799765,
+          "wall_mean": 1.0395636157483938
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.012619293345865772,
+          "lagged_pairing": 0.10789637750628925,
+          "contrast": 0.09287780536453351
+        },
+        "post_warmup_replica_roundtrips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all_replica_roundtrips": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "swap_acceptance": [
+          0.11212121212121212,
+          0.10984848484848485,
+          0.10303030303030303,
+          0.1143939393939394,
+          0.10606060606060606
+        ],
+        "holdout": {
+          "equal_time_reference": 0.35621224318680894,
+          "later_pairing": 0.010194438169787903,
+          "ratio": 0.028618999949537437,
+          "contrast_sensitivity_range": [
+            0.24879004969775634,
+            0.2651394387428813
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.04516804087512394,
+            "relative_to_reference_rms": 0.07567925230430321,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.3401977847327218,
+            0.0031786275537719778,
+            0.0024710587002769084
+          ],
+          "negative_filtered_moments": 0
+        },
+        "ratio_jackknife_se": 0.007755383816825408,
+        "program_site_sweeps": 259522560,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "manifest": {
+        "geometry": [
+          32,
+          8,
+          8,
+          8
+        ],
+        "kappa_cutoff": 0.75,
+        "ladder_candidates": {
+          "narrow": [
+            2.385,
+            2.4,
+            2.415,
+            2.43,
+            2.445,
+            2.46
+          ]
+        },
+        "pilot": [
+          40,
+          80,
+          3
+        ],
+        "holdout": [
+          216,
+          112,
+          6,
+          2
+        ],
+        "seeds": [
+          914573,
+          914677,
+          971921,
+          971923
+        ],
+        "original_direction": [
+          0.8008507130576127,
+          0.4735327814340093,
+          0.3666126570407575
+        ],
+        "manifest_sha256": "4c380c9b2cd003d256047a3e68b4d834083e0a38fce8a94069bcebb75d259420"
+      },
+      "pilot-narrow": {
+        "name": "pilot-narrow",
+        "phase": "pilot",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.4,
+          2.415,
+          2.43,
+          2.445,
+          2.46
+        ],
+        "shape": [
+          32,
+          8,
+          8,
+          8
+        ],
+        "seed_ids": [
+          4416905824345379219,
+          6378911070963696925,
+          16791785261377075192
+        ],
+        "chains": 3,
+        "burn": 40,
+        "keep": 80,
+        "thin": 1,
+        "wall_center_frozen_from_pilot": 0,
+        "observed_wall_mean": 0.6888380255061056,
+        "physical_extents": [
+          8.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "ungraded",
+        "failed_gates": [
+          "action",
+          "lag_zero",
+          "lagged_pairing",
+          "wall_mean",
+          "less than half the chains had post-warmup round trips",
+          "early/late drift of lag_zero",
+          "early/late drift of contrast"
+        ],
+        "split_rank_folded_rhat": {
+          "action": 1.1485120479673216,
+          "lag_zero": 1.1251747990511407,
+          "lagged_pairing": 1.1158005727146765,
+          "contrast": 1.0224618745860914,
+          "wall_mean": 1.1408103150740123
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.20187900477325885,
+          "lagged_pairing": 0.01775797999677362,
+          "contrast": 0.27638277222372276
+        },
+        "post_warmup_replica_roundtrips": [
+          0,
+          0,
+          0
+        ],
+        "all_replica_roundtrips": [
+          0,
+          0,
+          0
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          0,
+          0,
+          1
+        ],
+        "swap_acceptance": [
+          0.08333333333333333,
+          0.12777777777777777,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.13333333333333333
+        ],
+        "holdout": {
+          "equal_time_reference": 0.3520024024853133,
+          "later_pairing": 0.015920567229419234,
+          "ratio": 0.045228575478496895,
+          "contrast_sensitivity_range": [
+            0.237205787926378,
+            0.2589566813427535
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.10508531333335558,
+            "relative_to_reference_rms": 0.17712065504596947,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.31880059512247866,
+            0.02584820589954965,
+            -0.015106374646855752
+          ],
+          "negative_filtered_moments": 1
+        },
+        "ratio_jackknife_se": 0.008118409087656337,
+        "program_site_sweeps": 35389440,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "summary": {
+        "fine_gate": "ungraded",
+        "two_restart_precision_guard": null,
+        "fixed_tolerance": 0.12,
+        "chosen_ladder": "pilot-narrow",
+        "remaining": "No certified vacuum, physical scale match, continuum or mass-gap result.",
+        "total_site_sweeps": 554434560
+      }
+    }
+  },
+  {
+    "experiment": "larger spatial volume",
+    "reports": {
+      "holdout-A": {
+        "name": "holdout-A",
+        "phase": "holdout",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.4,
+          2.415,
+          2.43,
+          2.445,
+          2.46
+        ],
+        "shape": [
+          16,
+          10,
+          10,
+          10
+        ],
+        "seed_ids": [
+          13110266341860117569,
+          6330330866972165739,
+          13775457242130730467,
+          12153108604193434594,
+          5745685655305524362,
+          16879387212460554399
+        ],
+        "chains": 6,
+        "burn": 216,
+        "keep": 112,
+        "thin": 2,
+        "wall_center_frozen_from_pilot": 0.9846840533334801,
+        "observed_wall_mean": 1.0409147266465488,
+        "physical_extents": [
+          4.0,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "ungraded",
+        "failed_gates": [
+          "less than half the chains had post-warmup round trips"
+        ],
+        "split_rank_folded_rhat": {
+          "action": 1.0183701390871631,
+          "lag_zero": 1.0100746053902796,
+          "lagged_pairing": 1.0070394392102353,
+          "contrast": 1.0045946422744252,
+          "wall_mean": 1.0307594059691985
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.10078228013377429,
+          "lagged_pairing": 0.08409914352910539,
+          "contrast": 0.013921600846105183
+        },
+        "post_warmup_replica_roundtrips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all_replica_roundtrips": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          2,
+          2,
+          1,
+          0,
+          0,
+          1
+        ],
+        "swap_acceptance": [
+          0.10227272727272728,
+          0.1159090909090909,
+          0.09242424242424242,
+          0.11893939393939394,
+          0.11515151515151516
+        ],
+        "holdout": {
+          "equal_time_reference": 0.34063770818188066,
+          "later_pairing": 0.012467723173621827,
+          "ratio": 0.03660112452073213,
+          "contrast_sensitivity_range": [
+            0.23199311820878482,
+            0.25402799771679246
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.05087345740805205,
+            "relative_to_reference_rms": 0.08716555356998797,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.3191122296981066,
+            0.008348245714658987,
+            -0.004456001875326638
+          ],
+          "negative_filtered_moments": 1
+        },
+        "ratio_jackknife_se": 0.012627103581521486,
+        "program_site_sweeps": 253440000,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "holdout-B": {
+        "name": "holdout-B",
+        "phase": "holdout",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.4,
+          2.415,
+          2.43,
+          2.445,
+          2.46
+        ],
+        "shape": [
+          16,
+          10,
+          10,
+          10
+        ],
+        "seed_ids": [
+          8118276965817641682,
+          1875292527660623476,
+          6111003263305696020,
+          10522265991008979289,
+          2459719407389544722,
+          1145119978310746541
+        ],
+        "chains": 6,
+        "burn": 216,
+        "keep": 112,
+        "thin": 2,
+        "wall_center_frozen_from_pilot": 0.9846840533334801,
+        "observed_wall_mean": 1.0255624161485695,
+        "physical_extents": [
+          4.0,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "ungraded",
+        "failed_gates": [
+          "less than half the chains had post-warmup round trips"
+        ],
+        "split_rank_folded_rhat": {
+          "action": 1.014455430937821,
+          "lag_zero": 0.9966066473654688,
+          "lagged_pairing": 1.0011656085726945,
+          "contrast": 1.0069917210723793,
+          "wall_mean": 1.0343049542381606
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.047451973530137234,
+          "lagged_pairing": 0.01450547666980363,
+          "contrast": 0.04685878275212866
+        },
+        "post_warmup_replica_roundtrips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "all_replica_roundtrips": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "swap_acceptance": [
+          0.09924242424242424,
+          0.12575757575757576,
+          0.11969696969696969,
+          0.11666666666666667,
+          0.12424242424242424
+        ],
+        "holdout": {
+          "equal_time_reference": 0.34876810061375335,
+          "later_pairing": 0.011635943743249066,
+          "ratio": 0.033362981656786916,
+          "contrast_sensitivity_range": [
+            0.23822032267433704,
+            0.2616599407597949
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.05918500797311521,
+            "relative_to_reference_rms": 0.10021744637535857,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.33039171638802534,
+            7.477790630371788e-05,
+            0.00996395107111737
+          ],
+          "negative_filtered_moments": 0
+        },
+        "ratio_jackknife_se": 0.01177088584975272,
+        "program_site_sweeps": 253440000,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "manifest": {
+        "geometry": [
+          16,
+          10,
+          10,
+          10
+        ],
+        "kappa_cutoff": 0.75,
+        "ladder_candidates": {
+          "narrow": [
+            2.385,
+            2.4,
+            2.415,
+            2.43,
+            2.445,
+            2.46
+          ]
+        },
+        "pilot": [
+          40,
+          80,
+          3
+        ],
+        "holdout": [
+          216,
+          112,
+          6,
+          2
+        ],
+        "seeds": [
+          1114573,
+          1114677,
+          1171921,
+          1171923
+        ],
+        "original_direction": [
+          0.8008507130576127,
+          0.4735327814340093,
+          0.3666126570407575
+        ],
+        "manifest_sha256": "1b668510c525b90041280c8cf025d865240b2615b27e719a27423e0ff84bcacd"
+      },
+      "pilot-narrow": {
+        "name": "pilot-narrow",
+        "phase": "pilot",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.4,
+          2.415,
+          2.43,
+          2.445,
+          2.46
+        ],
+        "shape": [
+          16,
+          10,
+          10,
+          10
+        ],
+        "seed_ids": [
+          17577273777269231519,
+          15868198409103140767,
+          8203002411533011638
+        ],
+        "chains": 3,
+        "burn": 40,
+        "keep": 80,
+        "thin": 1,
+        "wall_center_frozen_from_pilot": 0,
+        "observed_wall_mean": 0.9846840533334801,
+        "physical_extents": [
+          4.0,
+          2.5,
+          2.5,
+          2.5
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "ungraded",
+        "failed_gates": [
+          "action",
+          "lag_zero",
+          "lagged_pairing",
+          "contrast",
+          "wall_mean",
+          "less than half the chains had post-warmup round trips",
+          "contrast ratio too imprecise",
+          "early/late drift of lag_zero",
+          "early/late drift of lagged_pairing",
+          "early/late drift of contrast"
+        ],
+        "split_rank_folded_rhat": {
+          "action": 1.1639435826684577,
+          "lag_zero": 1.2668418537334214,
+          "lagged_pairing": 1.2772989614829606,
+          "contrast": 1.09917132766996,
+          "wall_mean": 1.2877644294610178
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.3447537348099738,
+          "lagged_pairing": 0.35075488928979465,
+          "contrast": 0.23103880478310626
+        },
+        "post_warmup_replica_roundtrips": [
+          0,
+          0,
+          0
+        ],
+        "all_replica_roundtrips": [
+          0,
+          0,
+          0
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          0,
+          0,
+          0
+        ],
+        "swap_acceptance": [
+          0.11666666666666667,
+          0.09444444444444444,
+          0.14444444444444443,
+          0.15555555555555556,
+          0.15
+        ],
+        "holdout": {
+          "equal_time_reference": 0.37271662810328,
+          "later_pairing": 0.028746582267429856,
+          "ratio": 0.077127179470684,
+          "contrast_sensitivity_range": [
+            0.2270235953717336,
+            0.27455818224832657
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.24163145140600784,
+            "relative_to_reference_rms": 0.39578932668518313,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.3326631562874529,
+            0.01182118597356753,
+            -0.006160538724986571
+          ],
+          "negative_filtered_moments": 1
+        },
+        "ratio_jackknife_se": 0.06727296501253198,
+        "program_site_sweeps": 34560000,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "summary": {
+        "fine_gate": "ungraded",
+        "two_restart_precision_guard": null,
+        "fixed_tolerance": 0.12,
+        "chosen_ladder": "pilot-narrow",
+        "remaining": "No certified vacuum, physical scale match, continuum or mass-gap result.",
+        "total_site_sweeps": 541440000
+      }
+    }
+  },
+  {
+    "experiment": "denser ladder pilot",
+    "reports": {
+      "manifest": {
+        "geometry": [
+          32,
+          8,
+          8,
+          8
+        ],
+        "kappa_cutoff": 0.75,
+        "ladder_candidates": {
+          "dense": [
+            2.385,
+            2.394375,
+            2.40375,
+            2.413125,
+            2.4225,
+            2.431875,
+            2.44125,
+            2.450625,
+            2.46
+          ]
+        },
+        "pilot": [
+          40,
+          180,
+          3
+        ],
+        "holdout": [
+          180,
+          128,
+          6,
+          2
+        ],
+        "seeds": [
+          9914573,
+          9914677,
+          9971921,
+          9971923
+        ],
+        "original_direction": [
+          0.8008507130576127,
+          0.4735327814340093,
+          0.3666126570407575
+        ],
+        "manifest_sha256": "9a326318572d8211eb3c57512dd048215ab9ab3d23613588d883be8572b723d8"
+      },
+      "pilot-dense": {
+        "name": "pilot-dense",
+        "phase": "pilot",
+        "target_beta": 2.46,
+        "ladder": [
+          2.385,
+          2.394375,
+          2.40375,
+          2.413125,
+          2.4225,
+          2.431875,
+          2.44125,
+          2.450625,
+          2.46
+        ],
+        "shape": [
+          32,
+          8,
+          8,
+          8
+        ],
+        "seed_ids": [
+          2737245094124322041,
+          17060087154359568955,
+          2689044443405007878
+        ],
+        "chains": 3,
+        "burn": 40,
+        "keep": 180,
+        "thin": 1,
+        "wall_center_frozen_from_pilot": 0,
+        "observed_wall_mean": 0.7502298019196961,
+        "physical_extents": [
+          8.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "physical_spacing": 0.25,
+        "physical_lag": 0.5,
+        "physical_loop_side": 1,
+        "diagnostic_gate": "ungraded",
+        "failed_gates": [
+          "lag_zero",
+          "lagged_pairing",
+          "wall_mean",
+          "less than half the chains had post-warmup round trips"
+        ],
+        "split_rank_folded_rhat": {
+          "action": 1.032282820102519,
+          "lag_zero": 1.0970421617726762,
+          "lagged_pairing": 1.080429738948559,
+          "contrast": 1.0069967212826163,
+          "wall_mean": 1.0921255224625774
+        },
+        "lagged_early_late_shift_in_sd": {
+          "lag_zero": 0.05362893516942138,
+          "lagged_pairing": 0.032093983006979264,
+          "contrast": 0.158633144413592
+        },
+        "post_warmup_replica_roundtrips": [
+          0,
+          0,
+          0
+        ],
+        "all_replica_roundtrips": [
+          0,
+          0,
+          0
+        ],
+        "post_warmup_low_temperature_hits_after_starting_at_target": [
+          2,
+          1,
+          0
+        ],
+        "swap_acceptance": [
+          0.30303030303030304,
+          0.33636363636363636,
+          0.3151515151515151,
+          0.30606060606060603,
+          0.3242424242424242,
+          0.32727272727272727,
+          0.34545454545454546,
+          0.3878787878787879
+        ],
+        "holdout": {
+          "equal_time_reference": 0.36066254657202057,
+          "later_pairing": 0.012421760827610586,
+          "ratio": 0.034441504796312666,
+          "contrast_sensitivity_range": [
+            0.24535160009033424,
+            0.2707986981124754
+          ],
+          "verdict": "exploratory consistency for this frozen direction only",
+          "initialization_split": {
+            "absolute_mean_difference": 0.07197215207190277,
+            "relative_to_reference_rms": 0.11984335719462225,
+            "warning_threshold": 0.5,
+            "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+          },
+          "vacuum_filter_empirical_moments": [
+            0.3429361999037622,
+            -0.0014189342216879312,
+            0.00939673921003311
+          ],
+          "negative_filtered_moments": 1
+        },
+        "ratio_jackknife_se": 0.016108258741363582,
+        "program_site_sweeps": 97320960,
+        "scope": "finite periodic Wilson estimate only; all errors are empirical"
+      },
+      "summary": {
+        "fine_gate": "pilot only",
+        "chosen_ladder": "pilot-dense",
+        "total_site_sweeps": 97320960
+      }
+    }
+  }
+]
