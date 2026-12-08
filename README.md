@@ -104,6 +104,10 @@ Keep the loop sizes, physical volume, and Euclidean times fixed while the grid g
 
 `python infinite_cube.py spectral-ledger twins --depth 12` runs an exact control with identical finite moments and opposite spectral edges. [The spectral ledger](research/spectral-ledger/README.md) separates the continuum proof target from what a finite CLI run can establish.
 
+## Scan collective modes by momentum
+
+`python infinite_cube.py collective-study --regression` checks exact cases where single probes miss the slow combination. [Collective study and actual Wilson smoke runs](research/collective-modes/README.md) show how to measure the full orientation matrices with independent holdout chains.
+
 ## Citing the project
 
 Cite the software and research toolkit as:
