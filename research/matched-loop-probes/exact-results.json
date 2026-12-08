@@ -1,0 +1,51 @@
+{
+  "collapse": [
+    {
+      "n": 8,
+      "smallest_gram_eigenvalue": "2/65",
+      "raw_ratio": "7/8",
+      "filtered_margin": "1/8450",
+      "filtered_margin_decimal": 0.00011834319526627219,
+      "clears_illustrative_error": true
+    },
+    {
+      "n": 32,
+      "smallest_gram_eigenvalue": "2/1025",
+      "raw_ratio": "31/32",
+      "filtered_margin": "7/8405000",
+      "filtered_margin_decimal": 8.328375966686496e-07,
+      "clears_illustrative_error": true
+    },
+    {
+      "n": 128,
+      "smallest_gram_eigenvalue": "2/16385",
+      "raw_ratio": "127/128",
+      "filtered_margin": "31/8590983200",
+      "filtered_margin_decimal": 3.608434480467847e-09,
+      "clears_illustrative_error": false
+    },
+    {
+      "n": 512,
+      "smallest_gram_eigenvalue": "2/262145",
+      "raw_ratio": "511/512",
+      "filtered_margin": "127/8796160131200",
+      "filtered_margin_decimal": 1.443811823633482e-11,
+      "clears_illustrative_error": false
+    }
+  ],
+  "good_path": {
+    "true_defect": "1/2",
+    "good_defect": "3/8",
+    "wrong_unmatched_marginal": "5/8"
+  },
+  "hinges": {
+    "haar_multiaffine_variance": "5161/3600",
+    "tensor_covariance_prediction": "5161/3600"
+  },
+  "sampling": {
+    "no_flip_probability": 0.9969046455081448,
+    "contrast_expected_exact": "-1249/5000",
+    "replica_contrast_range": 4,
+    "jackknife_coverage_claim": false
+  }
+}
