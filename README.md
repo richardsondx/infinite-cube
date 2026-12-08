@@ -112,6 +112,10 @@ Keep the loop sizes, physical volume, and Euclidean times fixed while the grid g
 
 [Fine-grid transport and vacuum audit](research/fine-transport/README.md) records independent holdouts, replica round trips, time-period and spatial-volume checks. Use `python infinite_cube.py vacuum-audit --control` for exact periodic/vacuum countercontrols; ordinary Monte Carlo does not supply the external purity bounds.
 
+## Check a block-screening proof certificate
+
+`python infinite_cube.py block-screen --control` checks the two separate inputs needed to promote block estimates to an all-direction contraction: [static variance factorization and conditional future-wall screening](research/block-screen/README.md).
+
 ## Citing the project
 
 Cite the software and research toolkit as:

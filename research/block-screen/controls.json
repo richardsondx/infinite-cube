@@ -1,0 +1,145 @@
+{
+  "product_transfer": {
+    "known_transfer_norm": "3/4",
+    "bound": "25/32",
+    "relative_margin_check": {
+      "if_exact_relative_law_bounds_supplied_independently": [
+        "9/10",
+        "11/10"
+      ],
+      "retained_margin_factor": "81/121",
+      "conditional_transfer_norm_squared_upper": "3305/3872",
+      "note": "The tool does not infer an actual relative law bound from samples."
+    }
+  },
+  "static_failure": {
+    "screening_passed": true,
+    "static_passed": false,
+    "true_slow_ratio": "49/50",
+    "needed_K": "25",
+    "static_witness": [
+      "1",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "dynamic_failure": {
+    "screening_passed": false,
+    "static_passed": true,
+    "true_slow_ratio": "49/50",
+    "failed_fiber": {
+      "outside": [
+        0
+      ],
+      "state_indices": [
+        0,
+        2
+      ],
+      "witness": [
+        "1",
+        "0"
+      ],
+      "quadratic_form": "-16141/158400"
+    }
+  },
+  "phase_split_disproof_control": {
+    "approximants": [
+      {
+        "eps": "1/4",
+        "nonzero_mixture_variance": "3",
+        "apparent_soft_transfer": "3/4"
+      },
+      {
+        "eps": "1/8",
+        "nonzero_mixture_variance": "7/2",
+        "apparent_soft_transfer": "7/8"
+      },
+      {
+        "eps": "1/16",
+        "nonzero_mixture_variance": "15/4",
+        "apparent_soft_transfer": "15/16"
+      },
+      {
+        "eps": "1/32",
+        "nonzero_mixture_variance": "31/8",
+        "apparent_soft_transfer": "31/32"
+      }
+    ],
+    "limiting_phase_bit_transfer": "1",
+    "selected_phase_centered_phase_bit_norm": "0",
+    "selected_phase_excitation_transfer": "1/2",
+    "scope": "toy limit: closing regulator eigenvalue becomes a vacuum label, not a nonzero spectral witness"
+  },
+  "electric_Wilson_anchor": {
+    "gauge_group": "SU2",
+    "beta_spatial": 0,
+    "static_factorization_K": 1,
+    "stationary_extension": "product Haar on independent links, then restrict to gauge-invariant states",
+    "scope": "solvable anisotropic Wilson anchor only",
+    "bounds": [
+      {
+        "beta_temporal": 2,
+        "elapsed_steps": 2,
+        "fixed_physical_lag": 1,
+        "single_link_screening_squared_interval": [
+          "351935227/10000000000",
+          "87983807/2500000000"
+        ],
+        "product_screening_squared_upper": "87983807/2500000000",
+        "independent_link_count_limit": null
+      },
+      {
+        "beta_temporal": 8,
+        "elapsed_steps": 8,
+        "fixed_physical_lag": 1,
+        "single_link_screening_squared_interval": [
+          "82354663/2000000000",
+          "102943329/2500000000"
+        ],
+        "product_screening_squared_upper": "102943329/2500000000",
+        "independent_link_count_limit": null
+      },
+      {
+        "beta_temporal": 32,
+        "elapsed_steps": 32,
+        "fixed_physical_lag": 1,
+        "single_link_screening_squared_interval": [
+          "118728917/2500000000",
+          "474915669/10000000000"
+        ],
+        "product_screening_squared_upper": "474915669/10000000000",
+        "independent_link_count_limit": null
+      },
+      {
+        "beta_temporal": 128,
+        "elapsed_steps": 128,
+        "fixed_physical_lag": 1,
+        "single_link_screening_squared_interval": [
+          "246029661/5000000000",
+          "492059323/10000000000"
+        ],
+        "product_screening_squared_upper": "492059323/10000000000",
+        "independent_link_count_limit": null
+      }
+    ]
+  },
+  "interacting_square_Wilson_anchor": {
+    "beta_spatial_trajectory": "1/(8*N)",
+    "beta_temporal_trajectory": "N",
+    "physical_lag": 1,
+    "electric_heat_kernel_sup_deviation_upper": "13001/256000",
+    "row_minorization_lower": "242999/358668",
+    "screening_norm_squared_upper": "115669/358668",
+    "scope": "interacting fixed-size SU2 Wilson benchmarks, all temporal refinements; no volume extrapolation",
+    "two_touching_plaquettes": {
+      "physical_lag": 8,
+      "beta_spatial_trajectory": "1/(128*N)",
+      "link_count": 7,
+      "plaquette_count": 2,
+      "minorization_lower_rounded_down": "1859059/2500000",
+      "screening_squared_upper_rounded_up": "640941/2500000"
+    }
+  },
+  "scope": "exact finite controls, not actual weak-isotropic Wilson evidence"
+}
