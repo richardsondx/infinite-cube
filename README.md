@@ -125,6 +125,8 @@ Run `python infinite_cube.py block-screen --separator-control` to test whether a
 
 [Paired-future certificate](research/paired-future/README.md): exact variance comparisons for a squared SU(2) loop, including an isotropic Wilson cutoff pass and a continuum-matching guard.
 
+[Selected trace packet](research/selected-trace-packet/README.md): a renormalized positive-time packet that survives reconstruction and passes a short-time margin, without claiming a low-energy bound.
+
 ## Test the physical block cover
 
 [Hard-tile and overlapping-cover controls](research/physical-cover/README.md) separate a real gap from failure of the proposed block inequality. Both finite Wilson estimates and their cutoff dependence are explicit.

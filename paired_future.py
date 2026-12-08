@@ -34,6 +34,9 @@ def grade(data, delta):
         raise ValueError("require 0 < delta <= 1")
     if not isinstance(data, dict) or data.get("kind") != KIND:
         raise ValueError(f"expected {KIND}; empirical estimates are not enclosures")
+    source = data.get("form_source", "paired-future-law")
+    if source not in ("paired-future-law", "selected-os-defect"):
+        raise ValueError("form_source must be paired-future-law or selected-os-defect")
     g = _matrix(data.get("G"), "G")
     n = len(g)
     d = _matrix(data.get("D"), "D", n)
@@ -58,7 +61,10 @@ def grade(data, delta):
         "certified_nonzero_probe": any(g[i][i] - eg[i][i] > 0 for i in range(n)),
         "lower_enclosure_psd": lo["psd"],
         "upper_enclosure_psd": hi["psd"],
-        "scope": "conditional on valid entry enclosures and paired law; supplied finite span only",
+        "form_source": source,
+        "scope": ("conditional on valid entry enclosures and paired law; supplied finite span only"
+                  if source == "paired-future-law" else
+                  "conditional on matched selected OS forms G and D=G-C(2tau); no replica sampling"),
         "provenance": data.get("provenance"),
     }
     if lo["psd"]:
