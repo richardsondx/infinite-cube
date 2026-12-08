@@ -64,3 +64,23 @@ Edit the [example manifest](examples/refinement-smoke.json) to vary groups, mesh
 - `python exact_chart_control.py` verifies exact graph energies under large translations. `python make_figure.py` regenerates the hero figure.
 - Run `python research/widening-plaquettes/check.py`, `python research/refinement-bridge/check.py`, and `python research/short-time-obstruction/check.py` to reproduce the algebra and controls.
 - [Sample results](results) include exact translations, free-grid controls, one-plaquette spectra, and finite Wilson output. `python infinite_cube.py batch --out local-results/controls` regenerates 2,048 one-plaquette trial states.
+
+## Citing the project
+
+Cite the software and research toolkit as:
+
+```bibtex
+@misc{dackam2026infinitecube,
+  author       = {Dackam, Richardson},
+  title        = {The Infinite Cube: A Lattice Gauge Theory Research Toolkit},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/richardsondx/infinite-cube}
+}
+```
+
+For a reproducible result, also cite the commit or release you used. Machine-readable metadata: [CITATION.cff](CITATION.cff).
+
+## Author
+
+**Richardson Dackam**, independent researcher, Toronto, Canada. [GitHub](https://github.com/richardsondx) · [LinkedIn](https://linkedin.com/in/richardsondx) · [X](https://x.com/RichardsonDx)
