@@ -168,6 +168,7 @@ def main(argv=None):
     ba.add_argument('--per-config',type=int,default=16)
     wi=sub.add_parser('wilson',help='one finite fixed-physical-time Wilson study')
     wi.add_argument('study_args',nargs=argparse.REMAINDER,help='pass Wilson arguments after --, or use wilson_study.py')
+    sub.add_parser('physical-loop-study',help='audit matched physical loops on a series of finer grids')
     sub.add_parser('word-study',help='sample a full centered Gram matrix on a finite local-word family')
     sub.add_parser('gram-audit',help='audit a Gram inequality and look for hidden directions')
     sub.add_parser('rare-bridge',help='audit a rooted SU(2) exceptional-cluster bridge bound')
@@ -175,13 +176,16 @@ def main(argv=None):
     sub.add_parser('isotropic-block-bound',help='check a weak-isotropic rough-block transfer estimate')
     sub.add_parser('random-lag-bound',help='audit the exact SU(2) anisotropic repeated-visit certificate')
     av=list(sys.argv[1:] if argv is None else argv)
-    if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge','pinned-bridge','random-lag-bound','isotropic-block-bound'}:
-        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge','pinned-bridge':'pinned_bridge','random-lag-bound':'random_lag_bound','isotropic-block-bound':'isotropic_block_bound'}[av[0]]
+    if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge','pinned-bridge','random-lag-bound','isotropic-block-bound','physical-loop-study'}:
+        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge','pinned-bridge':'pinned_bridge','random-lag-bound':'random_lag_bound','isotropic-block-bound':'isotropic_block_bound','physical-loop-study':'physical_loop_study'}[av[0]]
         agent=importlib.import_module(engine)
         parser=argparse.ArgumentParser(prog=f'infinite-cube {av[0]}',description=agent.__doc__)
         agent.add_arguments(parser)
         args=parser.parse_args(av[2:] if av[1:2]==['--'] else av[1:])
-        val=agent.run_from_args(args)
+        try:
+            val=agent.run_from_args(args)
+        except (ValueError,OSError) as exc:
+            parser.error(str(exc))
         print(json.dumps(read_portable_report(val),indent=2,allow_nan=False))
         return 0
     a=argparse_cli.parse_args(av)

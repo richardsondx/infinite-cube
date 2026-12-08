@@ -92,6 +92,14 @@ The [two-mesh word smoke test](results/word_refinement_smoke.json) preserved the
 - [Weak-isotropic rough-block bound](research/weak-isotropic-blocks/README.md): exact transfer error from discarding designated rough boxes, and a contractible-loop countercheck for local screens.
 - [Sample results](results) include exact translations, free-grid controls, one-plaquette spectra, and finite Wilson output. `python infinite_cube.py batch --out local-results/controls` regenerates 2,048 one-plaquette trial states.
 
+## Audit matched physical loops across grids
+
+```sh
+python infinite_cube.py physical-loop-study examples/physical-loop-smoke.json --out local-results/matched-loops.json
+```
+
+Keep the loop sizes, physical volume, and Euclidean times fixed while the grid gets finer. The command measures full correlation matrices for loops and their products, chooses a slow-looking combination on training chains, and evaluates that same combination on independent holdout chains at every grid. Add `--plan-only` to verify the geometry before sampling. [Report and uncertainty guide](research/matched-physical-loops/README.md).
+
 ## Citing the project
 
 Cite the software and research toolkit as:

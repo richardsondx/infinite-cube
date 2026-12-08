@@ -1,0 +1,16 @@
+{
+  "group": "SU2",
+  "physical_extents": ["4", "2", "2", "2"],
+  "tau": "1",
+  "q": "3/4",
+  "loops": {
+    "xy": {"plane": "xy", "sides": ["1", "1"]},
+    "xz": {"plane": "xz", "sides": ["1", "1"]}
+  },
+  "products": {"xy_times_xz": ["xy", "xz"]},
+  "grids": [
+    {"spacing": "1", "beta": "2"},
+    {"spacing": "1/2", "beta": "5/2"}
+  ],
+  "sampling": {"chains": 8, "sweeps": 6, "burn": 3, "thin": 1, "seed": 47}
+}

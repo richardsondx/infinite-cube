@@ -66,7 +66,8 @@ def heldout(train,validation,matrices,rtol=1e-8):
 
 def run_word_study(group="SU2",shape=(12,4,4,4),beta=2.5,spacing=.25,tau=.5,prefilter=.25,
                    level=1,count=5,chains=8,sweeps=16,burn=8,thin=2,seed=47,step=.35,strict_lags=True,
-                   beta_temporal=None,beta_spatial=None,spacing_spatial=None):
+                   beta_temporal=None,beta_spatial=None,spacing_spatial=None,*,
+                   family=None,family_names=None,spatial_origin=None):
     from loop_words import enumerate_words,evaluate_family
     shape=tuple(shape)
     if len(shape)!=4 or any(x<2 or x%2 for x in shape):raise ValueError("shape needs four even extents at least 2")
@@ -82,7 +83,10 @@ def run_word_study(group="SU2",shape=(12,4,4,4),beta=2.5,spacing=.25,tau=.5,pref
         raise ValueError("prefilter must be finite and nonnegative")
     start=2*lattice_lag(prefilter,spacing,shape[0],strict_lags) if prefilter else 0
     if start+lag>shape[0]//2:raise ValueError("later lag exceeds half the temporal extent")
-    words=tuple(enumerate_words(level,limit=count+1))[1:count+1] # identity has no centered signal
+    words=(tuple(enumerate_words(level,limit=count+1))[1:count+1] if family is None else tuple(family))
+    if len(words)>36 or (family_names is not None and
+            (len(family_names)!=len(words) or len(set(family_names))!=len(words))):
+        raise ValueError("custom family needs up to 36 uniquely labelled words")
     if not words:raise ValueError("no centered probes generated")
     bounds=[w.bounds for w in words]
     lower=np.min([b[0] for b in bounds],axis=0)
@@ -90,14 +94,18 @@ def run_word_study(group="SU2",shape=(12,4,4,4),beta=2.5,spacing=.25,tau=.5,pref
     if lower[0]!=0 or upper[0]!=0:raise ValueError("word study requires purely spatial words")
     if any(int(upper[i]-lower[i])>=shape[i] for i in (1,2,3)):
         raise ValueError("spatial box cannot fit the selected words without wraparound")
-    xyz=tuple((shape[i]-1-int(lower[i])-int(upper[i]))//2 for i in (1,2,3))
+    xyz=(tuple((shape[i]-1-int(lower[i])-int(upper[i]))//2 for i in (1,2,3))
+         if spatial_origin is None else tuple(spatial_origin))
+    if len(xyz)!=3 or any(not 0<=xyz[i-1]+lower[i]<=xyz[i-1]+upper[i]<shape[i] for i in (1,2,3)):
+        raise ValueError("spatial origin and words must stay inside the box")
     records=[]
     for j,child in enumerate(np.random.SeedSequence(seed).spawn(chains)):
         child_seed=int(child.generate_state(1,dtype=np.uint64)[0])
         w=Wilson4D(group,shape,beta,child_seed,step,j%2==0,beta_temporal=beta_temporal,beta_spatial=beta_spatial)
         if j==0:
             pieces=("real",) if w.group=="SU2" else ("real","imag")
-            names=[f"{name}:{g.id}" for name in pieces for g in words]
+            ids=tuple(g.id for g in words) if family_names is None else tuple(family_names)
+            names=[f"{component}:{label}" for component in pieces for label in ids]
         m=np.zeros(len(names))
         G=np.zeros((3,len(names),len(names)))
         seen=0; acc=0
