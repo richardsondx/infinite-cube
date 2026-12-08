@@ -1,0 +1,79 @@
+{
+  "phase_mixture": {
+    "unfiltered_late_time_limit": "9",
+    "filtered_m0": "13/32",
+    "filtered_generating_value_at_3/2": "19/20",
+    "physical_transfer_edge": "1/2"
+  },
+  "refinement": {
+    "conditional_one_step_floor": "889/3240",
+    "mixing_counterexample_defect": "1/1000",
+    "nonsummable_factor_depth_64": "1/65",
+    "summable_factor_floor": "3/4"
+  },
+  "zero_spatial_wilson": [
+    {
+      "dyadic_step": 0,
+      "fixed_square_perimeter_links": 4,
+      "fixed_square_transfer": "1/2",
+      "one_fine_plaquette_energy_in_log2_units": "1",
+      "one_fine_plaquette_energy": 0.6931471805599453
+    },
+    {
+      "dyadic_step": 1,
+      "fixed_square_perimeter_links": 8,
+      "fixed_square_transfer": "1/2",
+      "one_fine_plaquette_energy_in_log2_units": "1/2",
+      "one_fine_plaquette_energy": 0.34657359027997264
+    },
+    {
+      "dyadic_step": 2,
+      "fixed_square_perimeter_links": 16,
+      "fixed_square_transfer": "1/2",
+      "one_fine_plaquette_energy_in_log2_units": "1/4",
+      "one_fine_plaquette_energy": 0.17328679513998632
+    },
+    {
+      "dyadic_step": 3,
+      "fixed_square_perimeter_links": 32,
+      "fixed_square_transfer": "1/2",
+      "one_fine_plaquette_energy_in_log2_units": "1/8",
+      "one_fine_plaquette_energy": 0.08664339756999316
+    },
+    {
+      "dyadic_step": 4,
+      "fixed_square_perimeter_links": 64,
+      "fixed_square_transfer": "1/2",
+      "one_fine_plaquette_energy_in_log2_units": "1/16",
+      "one_fine_plaquette_energy": 0.04332169878499658
+    },
+    {
+      "dyadic_step": 5,
+      "fixed_square_perimeter_links": 128,
+      "fixed_square_transfer": "1/2",
+      "one_fine_plaquette_energy_in_log2_units": "1/32",
+      "one_fine_plaquette_energy": 0.02166084939249829
+    },
+    {
+      "dyadic_step": 6,
+      "fixed_square_perimeter_links": 256,
+      "fixed_square_transfer": "1/2",
+      "one_fine_plaquette_energy_in_log2_units": "1/64",
+      "one_fine_plaquette_energy": 0.010830424696249145
+    }
+  ],
+  "blocked_character_controls": [
+    {
+      "irrep_dimension": 2,
+      "blocked_multiplier_display": 0.1875116951512769
+    },
+    {
+      "irrep_dimension": 3,
+      "blocked_multiplier_display": 0.013673015767136894
+    },
+    {
+      "irrep_dimension": 4,
+      "blocked_multiplier_display": 0.00044349339202114893
+    }
+  ]
+}
