@@ -30,6 +30,9 @@ The display uses $u_i=(2/\pi)\arctan(x_i/\ell)$ on each spatial coordinate. No f
 | Do the original blocks reliably detect a gap? | **No.** A non-overlapping cover fails a uniform variance test even in a free model with a known mass gap. Padding the blocks makes both variance tests uniform in that free control. | The padded estimates are not established for interacting Wilson Yang–Mills. [Block-cover analysis](research/physical-cover/README.md). |
 | Can the screening test falsely pass? | **Yes.** An exact control loses 99% of its fluctuation just by revealing the separator; the future then forgets 100% of the tiny remainder. Another control passes both single-probe tests while exposing a joint observable completely. The CLI checks both stages on the same law and reports a failing combination. | Exact finite input only. Sampled or coarsened Wilson walls are not certificates. [Paired audit and controls](research/block-screen/README.md#padded-separators-test-retention-and-screening-together). |
 
+| Does a finite-grid decay certificate survive reconstruction? | Not automatically. A [bare SU(2) square loop](research/paired-future/README.md) passed a fixed-physical-time variance test on finite isotropic Wilson lattices. Its equal-time norm stayed positive while its positive-time overlap vanished under refinement. | This packet does not survive as the same nonzero, strongly continuous continuum state. Its fast decay is not evidence for a mass gap. |
+| Can a renormalized probe survive and pass the test? | Yes for one [positive-time-smeared local stress trace](research/selected-trace-packet/README.md): using the assessed trace law, we certified a nonzero reflected norm and a strict short-time margin on the same selected continuum state. | This controls one packet at one short lag, not its long-time lower spectral edge or the full theory. |
+
 **What would move the proof forward?** Prove one common decay bound at fixed physical time for all combinations in a dense family, along an actual weak-isotropic Wilson trajectory as the grid gets finer and the box grows. Match the renormalized observables and the limiting correlations to the **same** nontrivial reconstructed theory. For Clay, this has to work for every compact simple gauge group, with a positive constant allowed to depend on the group. No such bound has been established here. [Official Clay statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
 The [short-time controls](research/short-time-obstruction/README.md) explain why matching finitely many initial lattice steps is insufficient. The [two-moment bridge](research/refinement-bridge/bridge.md) remains a possible tool on controlled subfamilies, not a general dense-state criterion. In the other direction, gaplessness of one construction alone would not rule out a different admissible gapped construction.
@@ -52,14 +55,36 @@ python infinite_cube.py campaign examples/refinement-smoke.json --out local-resu
 
 This manifest tests two meshes in SU(2) and SU(3) with the same declared physical spacetime extents and observation times. The [four completed smoke runs](results/refinement_smoke_summary.json) verify that the pipeline works. They did not resolve the refinement test or calibrate a physical continuum scale.
 
+### Visualization and simulations
+
 | CLI command | What it does |
 |---|---|
-| `geometry` | Compare an exact lattice vertex with its rounded position in the cube. |
-| `spectrum`, `batch` | Run isolated-plaquette spectral checks and free infinite-grid controls. |
-| `wilson` | Measure finite Wilson connected correlations at specified physical times. Reports independent hot/cold chains and whole-chain uncertainty estimates. |
-| `plan`, `campaign` | Inspect a parameter sweep, run it in bounded batches, and resume without repeating completed jobs with the same settings and source. |
-| `bridge` | Evaluate the two-moment bound on supplied correlations. Monte Carlo estimates do not make it a certificate. |
-| `rare-bridge` | Test the exact small-cap cluster leakage envelope and adversarial one-link controls. |
+| `geometry` | Compare exact lattice addresses with their displayed positions in the cube. |
+| `spectrum`, `batch` | Run isolated-plaquette spectral computations and free-grid controls. |
+| `wilson` | Measure finite Wilson correlations at specified physical separations and report chain diagnostics. |
+| `plan`, `campaign` | Inspect a parameter sweep, run bounded batches, and resume without repeating completed jobs with the same settings and source. |
+| `word-study`, `physical-loop-study` | Measure full correlation matrices for loop combinations and compare matched physical probes at different mesh spacings. |
+| `collective-study` | Scan momentum-resolved correlation matrices and test candidate collective modes on independent runs. |
+
+### Exact checkers and analytic controls
+
+| CLI command | What it does |
+|---|---|
+| `gram-audit`, `paired-future` | Grade supplied Gram or variance inequalities with exact or rigorously enclosed inputs; distinguish a certificate, a failing direction, and an inconclusive result. |
+| `spectral-ledger` | Check conditional spectral-moment evidence and reproduce positive-measure controls with hidden spectral edges. |
+| `vacuum-audit` | Check periodic-to-vacuum error estimates from independently justified inputs; it does not certify thermal purity from samples. |
+| `block-screen` | Check static variance and conditional screening on supplied finite laws, including cases that lose the signal during conditioning. |
+| `bridge`, `rare-bridge`, `pinned-bridge`, `random-lag-bound`, `isotropic-block-bound` | Evaluate route-specific bounds and exact controls. Their hypotheses and cutoff limits matter; none is a continuum gap certificate. |
+
+### Standalone research tools
+
+| Run from the repository root | What it does |
+|---|---|
+| [Long-time trace checker](research/long-time-trace/README.md): `python research/long-time-trace/hankel_check.py --control` | Combine time-shifted states to expose low positive-energy weight; remove zero-energy weight before checking. |
+| [Spacelike trace tests](research/spacelike-trace/README.md): `python research/spacelike-trace/check.py --control` and `python research/spacelike-trace/radial_enclose.py --control` | Test a low-mass band without fitting a long-time tail, and enclose the signed radial integral from rigorous input intervals. |
+| [Phase filter](research/phase-filter/README.md) and [common-phase test](research/common-phase/README.md): `python research/phase-filter/check.py --control` and `python research/common-phase/check.py --control` | Budget phase-selection error and check whether several finite criteria hold in the same phase. The controls do not select a Wilson phase. |
+
+The simulation commands produce estimates, not rigorous error enclosures. The checkers certify only what follows from the exact inputs, assumptions, and model named in each report.
 
 Edit the [example manifest](examples/refinement-smoke.json) to vary groups, mesh, box size, couplings, and chain settings. Add `--run-limit 2` to run two pending jobs at a time and repeat the command to resume. The campaign writes a SQLite checkpoint and a JSONL attempt ledger. Use one active writer per output directory.
 
