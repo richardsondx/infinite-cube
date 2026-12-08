@@ -225,3 +225,40 @@ sampled Wilson walls does not provide an exact law, and coarsening a
 continuous future wall changes the conditioning. The checker does not establish
 separator product structure, extend from a finite source to the full Wilson
 Hilbert space, or remove any cutoff.
+
+
+### Alternative: bound only separator memory that reaches the future
+
+Uniform retention is sufficient but not necessary. Work at fixed initial
+exterior, with initial block state $X$, separator history $W$, and full
+future output $Y$. Write $r$ for a uniform bound on the **unsquared**
+conditional maximal correlation of $X$ and $Y$ given $W$. Let $b$ be the
+maximal correlation of the following new joint law: draw $W$ from its
+original marginal, then independently draw $X$ and $Y$ from their
+respective conditional laws given $W$. This measures only the dependence
+carried from $X$ to $Y$ through the separator.
+
+For centered unit-variance probes $f(X)$ and $g(Y)$ set
+$a=\|\mathbb E[f\mid W]\|_2$ and $c=\|\mathbb E[g\mid W]\|_2$.
+The law of total covariance and Cauchy–Schwarz bound the absolute original
+covariance by
+$ r\sqrt{(1-a^2)(1-c^2)}+\min(ac,b) $.
+Since the square root is at most $1-ac$, maximizing over $ac\in[0,1]$
+gives $\rho(X,Y)\le r+(1-r)b$. Thus uniform bounds $r<1$ and $b<1$
+suffice, without requiring a positive full-retention bound. The same bound
+applies after conditioning on the initial exterior if the constants are
+uniform almost surely there.
+
+For a control take independent bits $U,V$, set $X=(U,V)$ and $W=U$, and
+let $Y$ be a noisy copy of $V$ with positive probability of both outputs.
+Full retention is zero on $f=U$, but $b=0$, and all the actual memory
+is the noisy $V$ channel. Conversely, the estimate cannot omit $b$:
+if $X=Y=W$, the conditional covariance vanishes, yet the true maximal
+correlation is one.
+
+For Wilson paths, testing $b$ would require the **single-copy** separator
+marginal followed by two independent conditional interiors, not the
+separator distribution from two unnormalized slabs glued together. In density
+notation the correct resampled endpoint density integrates
+$p(x,w)p(y,w)/p(w)$ over $w$, omitting zero-mass support. This is a
+conditional reduction, not a bound on $r$ or $b$ in weak-isotropic Wilson.
