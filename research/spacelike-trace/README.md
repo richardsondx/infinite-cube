@@ -42,3 +42,32 @@ python research/spacelike-trace/check.py --manifest selected-spacelike-enclosure
 The manifest kind is `externally-enclosed-selected-spacelike-trace`, with `nodes` as `[z, lower, upper]`, `mass_threshold_squared`, and `polynomial` coefficients in ascending order. Alternatively supply `momenta_squared` and an `annulus` object containing `interval` for the normalized annulus integral (weights have absolute sum 1), `core_radius`, `tail_radius`, `uv_upper_A` for $K(r)\le A r^{-8}$ in the core, and `ir_upper_B` for $K(r)\le B r^{-6}$ in the tail. The checker adds rational reserves to the signed annulus interval. The exact control includes a massless atom, an arbitrary quadratic contact polynomial, a unit heavy atom at $s=4$, and a small positive atom at $s=1/4$. A polynomial with a root at 4 removes the heavy term; the stencil cancels the contact and massless terms and attests the soft band below $M^2=1$. Removing the soft atom makes the result inconclusive. The absolute normalized contrast on this intentionally hard control is very small, explicitly exposing the needed input accuracy instead of treating a noisy fit as a certificate.
 
 To refute a trace gap on one construction, obtain certified bands below thresholds tending to zero for the same selected witness. Refuting a positive floor in one construction is not the negation of the existential Clay problem.
+
+## From rigorously enclosed values to the entire annulus
+
+`radial_enclose.py` converts point intervals into an annulus interval without assuming a fitted spline. The selected scalar radial kernel is nonnegative and nonincreasing. On every bin the right endpoint gives a lower bound and the left endpoint an upper bound. For the oscillatory weight, expand the spherical cosine average in rational Taylor coefficients
+$$
+J(z,r)=\sum_{k\ge0}\frac{(-z)^k r^{2k}}{4^k k!(k+1)!}.
+$$
+The absolute remainder after order $k=n$ is bounded by the next unsigned coefficient using the cosine remainder averaged over the sphere. The sine remainder similarly bounds the derivative; the implementation combines weights **before** estimating derivatives, preserving the cancelled low-order terms. Integrate the signed polynomial exactly and bound the residual using both the width of the radial interval and the bound on the absolute oscillatory weight. A rational sphere-area enclosure and the separate core and tail reserves complete the sign test. The output ranks the five shells contributing the largest uncertainty, rather than asking for more samples indiscriminately.
+
+```sh
+python research/spacelike-trace/radial_enclose.py --control
+python research/spacelike-trace/radial_enclose.py --manifest selected-radial-shells.json
+```
+
+Input kind: `externally-enclosed-selected-radial-shells`; supply `momenta_squared`, `mass_threshold_squared`, `polynomial`, ordered `points` as `[r, lower, upper]`, `uv_upper_A`, `ir_upper_B`, and optional `terms` (default 24). All numeric enclosures are rational; the requested core and tail envelopes must actually hold. A control with the known radial function $K(r)=r^{-2}$ on the annulus checks the enclosure against an independently integrated series. This is a quadrature fixture, not a selected Wilson spectral result.
+
+### The actual Wilson input and a selection trap
+
+There is no need to assume pointwise convergence of lattice insertions. At a radius $r$, use two normalized smooth nonnegative radial shells, one entirely below $r$ and one entirely above it, both separated from zero. A left-shell average is an upper bound on $K(r)$; a right-shell average is a lower bound. Their widths can be shrunk and their values are ordinary separated smeared correlations. Alternatively smooth-truncate the full signed radial weight and separately bound the two transitions. These are admissible separated tests in the [assessed Wilson UV-then-volume construction, sections 4–6](https://alexisdpc.github.io/yang-mills/references/assessment-1-2026-11-10.pdf#page=6). That convergence is initially to the **mixed** Euclidean correlation. It neither evaluates these tests numerically nor by itself supplies a selected-phase error bound. Absolute selected-phase Wilson enclosures and numerical core/tail constants are still missing.
+
+Even if a low-band test is negative in a mixture for every threshold, that need not show one phase is gapless. An explicit control is a mixture of scalar phases indexed by $j\ge1$, of probabilities $2^{-j}$ and individual positive masses $2^{-j}$. Every individual phase has a positive gap, and the mixed mass distribution has nonzero positive weights arbitrarily close to zero. This applies even when all the phase observables are already centered. The disproof ledger must identify the **same** witness across thresholds, not promote a succession of mixed or differently selected phases.
+
+An explicit phase-selection reserve clarifies the next estimate. For a continuous phase-dependent contrast $F(\xi)$ bounded by $B$, a nonnegative central selector $w$ peaked at $\xi_*$ gives
+$$
+\left|\frac{\int wF\,d\nu}{\int w\,d\nu}-F(\xi_*)\right|
+\le \sup_{\xi\in U}|F(\xi)-F(\xi_*)|
+   +2B\frac{\int_{X\setminus U}w\,d\nu}{\int_X w\,d\nu}.
+$$
+If a central bump is bounded above by $a$ outside $U$ and bounded below by $b>a$ on a subregion of phase mass $p>0$, using its $m$-th power bounds the last ratio by $(a/b)^m/p$. This identifies what a quantitative phase-conditioning route must supply: a selector built from the actual central observables, its Wilson approximation, a certified lower $p$, and control of the contrast variation in $U$. An arbitrary choice of phase, or a formal positive-time projection with no quantified convergence, gives none of those numerical inputs.
