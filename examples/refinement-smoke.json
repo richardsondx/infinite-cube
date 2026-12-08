@@ -1,0 +1,21 @@
+{
+  "question": "Repeat a finite Wilson diagnostic at two mesh sizes with the same physical spacetime extents and observation times.",
+  "seed": 1977,
+  "max_jobs": 4,
+  "base": {
+    "tau": 0.5,
+    "prefilter": 0.25,
+    "chains": 4,
+    "sweeps": 14,
+    "burn": 8,
+    "thin": 2,
+    "starts": "mixed",
+    "strict_lags": true
+  },
+  "cases": [
+    {"group": "SU2", "shape": [12, 2, 2, 2], "spacing": 0.25, "beta": 2.5},
+    {"group": "SU2", "shape": [24, 4, 4, 4], "spacing": 0.125, "beta": 2.5},
+    {"group": "SU3", "shape": [12, 2, 2, 2], "spacing": 0.25, "beta": 5.5},
+    {"group": "SU3", "shape": [24, 4, 4, 4], "spacing": 0.125, "beta": 5.5}
+  ]
+}

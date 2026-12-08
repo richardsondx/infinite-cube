@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>The Infinite Cube | WallGraph</title>
+<style>
+:root{--bg:#0c1019;--panel:#131a26;--border:#293447;--ink:#edf5ff;--muted:#a2b3c9;--cyan:#66e3c4;--gold:#ffd481;--orange:#ff9a7d;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box} body{margin:0} main{max-width:1120px;margin:auto;padding:26px clamp(14px,4vw,46px) 30px}
+.kicker,.legend,.small,.stat-label{font-size:.76rem;letter-spacing:.055em}.kicker{color:var(--cyan);font-weight:740;text-transform:uppercase}
+h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.055em;margin:.25em 0 .16em} .intro{margin:0 0 20px;color:var(--muted);max-width:67ch;line-height:1.5}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--panel)}
+.stage{display:grid;grid-template-rows:auto 1fr auto;min-width:0;background:radial-gradient(ellipse at 48% 43%,#1a2737 0%,#101722 63%,#0e1420 100%);padding:14px}
+.stage-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.badge{border:1px solid #41635f;border-radius:30px;color:var(--cyan);padding:4px 8px;background:#142828;font-size:.71rem;letter-spacing:.07em;text-transform:uppercase;font-weight:730}
+.hint{font-size:.74rem;color:var(--muted)} canvas{display:block;width:100%;height:clamp(340px,57vw,550px);touch-action:none;cursor:grab;outline-offset:-3px} canvas:active{cursor:grabbing}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted)} .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.local{background:var(--cyan)}.shell{background:var(--orange)}.lim{background:#7286a6}.pair{background:var(--gold)}.ray{background:#bba4ff}
+aside{border-left:1px solid var(--border);padding:18px 17px} h2{font-size:1rem;margin:0 0 12px}.control{display:grid;gap:8px;margin:0 0 17px}.control label{display:flex;justify-content:space-between;gap:7px;font-size:.86rem}.control output{font-variant-numeric:tabular-nums;color:var(--cyan);white-space:nowrap}input[type=range]{width:100%;margin:0;accent-color:var(--cyan);min-height:26px}.check{display:flex;align-items:center;min-height:34px;gap:9px;font-size:.86rem} input[type=checkbox]{width:18px;height:18px;accent-color:var(--cyan);margin:0}
+button{color:var(--ink);background:#1b2638;border:1px solid #41516a;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;font:inherit;font-size:.83rem} select{color:var(--ink);background:#1b2638;border:1px solid #41516a;border-radius:8px;padding:8px 12px;min-height:40px;font:inherit;font-size:.83rem} button:hover{background:#2b3b55} #approachNote{margin:0;color:var(--muted);font-size:.79rem;line-height:1.4} .buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.stat{background:#101725;border:1px solid var(--border);border-radius:9px;padding:9px;overflow-wrap:anywhere}.stat-label{color:var(--muted);letter-spacing:0;line-height:1.25}.value{font:700 .95rem ui-monospace,monospace;color:var(--gold);display:block;margin-bottom:3px}
+.mapping{margin:17px 0 0;color:var(--muted);font-size:.86rem;line-height:1.5}.mapping code{color:var(--ink);white-space:nowrap} .foot{line-height:1.5;color:var(--muted);font-size:.87rem;margin:16px 0 0;max-width:88ch}.foot strong{color:var(--ink)}
+@media(max-width:690px){main{padding-top:18px}.app{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--border)} canvas{height:clamp(320px,80vw,420px)}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body><main>
+<div class="kicker">WallGraph / Coordinate atlas</div>
+<h1>The infinite cube</h1>
+<p class="intro">Inspired by Gabriel’s horn, this map fits an unbounded grid inside a bounded picture. The grid keeps going. The apparent skin is not a wall.</p>
+<section class="app" aria-label="Interactive infinite cube">
+<div class="stage">
+<div class="stage-head"><span class="badge" id="viewBadge">Compressed view</span><span class="hint">Drag or use arrow keys to rotate</span></div>
+<canvas id="scene" tabindex="0" aria-label="Rotatable three-dimensional view of a compressed infinite lattice. The drawn finite samples include a central lattice, nested shells, and demo edges." aria-describedby="scope">Three-dimensional coordinate map. The controls and numeric readouts remain below.</canvas>
+<div class="legend"><span><i class="dot local"></i>Unit grid near center</span><span><i class="dot shell"></i>Nested shells</span><span><i class="dot lim"></i>Unattained limit guide</span><span><i class="dot pair"></i>Equal physical edges</span><span><i class="dot ray"></i>Path toward a boundary point</span></div>
+</div>
+<aside>
+<h2>Explore the map</h2>
+<div class="control"><label for="scale">Compression scale ℓ <output id="ellOut" for="scale">8</output></label><input type="range" id="scale" min="0" max="6" value="3" step="1"></div>
+<div class="control"><label for="depth">Farthest shell <output id="depthOut" for="depth">128</output></label><input type="range" id="depth" min="4" max="10" value="7" step="1"></div>
+<div class="control"><label for="zoom">Display zoom <output id="zoomOut" for="zoom">100%</output></label><input type="range" id="zoom" min="55" max="180" value="100" step="1"></div>
+<label class="check"><input type="checkbox" id="shells" checked>Show dyadic shells</label>
+<label class="check"><input type="checkbox" id="limit" checked>Show limit guide (±1)</label>
+<div class="control" style="margin-top:12px;margin-bottom:4px"><label for="approach">Trace a path toward</label>
+<select id="approach"><option value="0">No path</option><option value="1" selected>A face · one coordinate</option><option value="2">An edge · two coordinates</option><option value="3">A corner · three coordinates</option></select>
+<p id="approachNote"></p></div>
+<div class="buttons"><button type="button" id="reset">Reset view</button></div>
+<h2 style="margin-top:18px">One unit, two positions</h2>
+<div class="stats">
+<div class="stat"><span class="value" id="nearOut"></span><div class="stat-label">A · mapped length of [0, 1]</div></div>
+<div class="stat"><span class="value" id="farOut"></span><div class="stat-label">B · mapped length of <span id="interval">[64, 65]</span></div></div>
+</div>
+<p class="mapping"><code>u = 2/π · atan(x/ℓ)</code><br>Physical length is <strong>1</strong> in both cases. Only the drawing changes.</p>
+</aside>
+</section>
+<p class="foot" id="scope"><strong>What’s drawn:</strong> a finite sample of the spatial slice, not every voxel. Orange shells are boundaries of the physical boxes [−2<sup>k</sup>, 2<sup>k</sup>]<sup>3</sup>. The dashed guide at ±1 is never reached by a finite coordinate. One coordinate tending to signed infinity approaches a face, two approach an edge, and three approach a corner (with all remaining coordinates fixed and finite). Different relative growth rates can approach the same edge or corner. All lengths above use the coordinate map, not projected pixel lengths. In four Euclidean dimensions the same map can act on all four coordinates; this picture holds the time coordinate fixed. It changes neither the physical metric nor the Yang–Mills dynamics and is not a mass-gap calculation.</p>
+</main>
+<script>
+(() => {
+'use strict';
+const get=id=>document.getElementById(id);
+const canvas=get('scene'), ctx=canvas.getContext('2d');
+if(!ctx)return;
+const scale=get('scale'), depth=get('depth'), zoom=get('zoom'), shellInput=get('shells'), limit=get('limit'), approach=get('approach');
+const defaultYaw=-0.61, defaultPitch=0.37;
+let yaw=defaultYaw, pitch=defaultPitch, drag=null, pending=false;
+const clip=(x,a,b)=>Math.min(b,Math.max(a,x));
+const draw=()=>{
+ pending=false;
+ const box=canvas.getBoundingClientRect(), w=box.width, h=box.height, dpr=Math.min(window.devicePixelRatio||1,2);
+ if(!(w>0&&h>0))return;
+ const sw=Math.round(w*dpr), sh=Math.round(h*dpr);
+ if(canvas.width!==sw||canvas.height!==sh){canvas.width=sw;canvas.height=sh;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const ell=2**Number(scale.value), level=Number(depth.value), last=2**level, edgeAt=last/2;
+ const u=x=>2/Math.PI*Math.atan(x/ell);
+ get('ellOut').textContent=String(ell);get('depthOut').textContent=String(last);get('zoomOut').textContent=zoom.value+'%';
+ get('nearOut').textContent=u(1).toPrecision(4);
+ get('farOut').textContent=(u(edgeAt+1)-u(edgeAt)).toPrecision(4);
+ get('interval').textContent='['+edgeAt+', '+(edgeAt+1)+']';
+ const k=Math.min(w,h)*.285*Number(zoom.value)/100, cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+ const p=(a)=>{
+   const x=cy*a[0]+sy*a[2], z=-sy*a[0]+cy*a[2], y=cp*a[1]-sp*z, q=sp*a[1]+cp*z, per=5/(5-q);
+   return {x:w/2+x*k*per,y:h/2-y*k*per,z:q};
+ };
+ const lines=[];
+ const seg=(a,b,c,width=1,dash=false,top=false)=>{const A=p(a),B=p(b);lines.push({A,B,c,width,dash,z:top?10:(A.z+B.z)/2});};
+ const cube=(r,c,width,dash=false)=>{
+   for(let a=0;a<3;a++)for(const b of [-r,r])for(const d of [-r,r]){
+     const left=[0,0,0],right=[0,0,0];
+     left[a]=-r;right[a]=r;left[(a+1)%3]=right[(a+1)%3]=b;left[(a+2)%3]=right[(a+2)%3]=d;
+     seg(left,right,c,width,dash);
+   }
+ };
+ if(limit.checked)cube(1,'rgba(137,159,190,.60)',1,true);
+ if(shellInput.checked)for(let power=2;power<=level;power++) {
+   const radius=u(2**power), lastShell=power===level;
+   cube(radius,lastShell?'rgba(255,153,127,.56)':'rgba(255,153,127,.26)',lastShell?1.2:.8);
+ }
+ // Exact coordinates of a finite central grid. Outer shells are reference boxes, not substitute lattice cells.
+ const n=3, r=u(n);
+ for(let a=0;a<3;a++)for(let b=-n;b<=n;b++)for(let d=-n;d<=n;d++){
+   const l=[0,0,0], t=[0,0,0];
+   l[a]=-r;t[a]=r;l[(a+1)%3]=t[(a+1)%3]=u(b);l[(a+2)%3]=t[(a+2)%3]=u(d);
+   seg(l,t,(b===0 && d===0)?'rgba(102,227,196,.85)':'rgba(102,227,196,.28)',(b===0 && d===0)?1.35:.72);
+ }
+ const nGrow=Number(approach.value);
+ const labels=['','Face: x → +∞; y and z stay at 0.','Edge: x,y → +∞; z stays at 0.','Corner: x,y,z → +∞.'];
+ get('approachNote').textContent=labels[nGrow];
+ let approachPoints=[];
+ if(nGrow>0){
+   const ray=t=>[u(t),nGrow>=2?u(t/3):0,nGrow>=3?u((Math.sqrt(t)-1)*2):0];
+   for(let j=0;j<=56;j++){
+      const t=last**(j/56),b=ray(t);
+      if(j>0)seg(approachPoints[j-1],b,'rgba(187,164,255,.86)',1.8,false,true);
+      approachPoints.push(b);
+   }
+ }
+ const hLine=u(last);
+ seg([-hLine,0,0],[hLine,0,0],'rgba(255,212,129,.23)',1,false,true);
+ seg([0,0,0],[u(1),0,0],'#ffd481',3,false,true);
+ seg([u(edgeAt),0,0],[u(edgeAt+1),0,0],'#ffd481',3,false,true);
+ lines.sort((a,b)=>a.z-b.z);
+ for(const l of lines){
+   ctx.setLineDash(l.dash?[4,5]:[]);ctx.strokeStyle=l.c;ctx.lineWidth=l.width;ctx.beginPath();ctx.moveTo(l.A.x,l.A.y);ctx.lineTo(l.B.x,l.B.y);ctx.stroke();
+ }
+ ctx.setLineDash([]);
+ const near=p([u(.5),0,0]), far=p([(u(edgeAt)+u(edgeAt+1))/2,0,0]);
+ // Callout markers indicate location only; the measured edge can be subpixel.
+ const tag=(pt,letter,boxY)=>{
+   const tx=clip(pt.x+(letter==='A'?-17:17),13,w-13), ty=clip(pt.y+boxY,14,h-14);
+   ctx.strokeStyle='#ffd481';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pt.x,pt.y);ctx.lineTo(tx,ty);ctx.stroke();
+   ctx.fillStyle='#101725';ctx.beginPath();ctx.arc(tx,ty,10,0,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#ffd481';ctx.font='700 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(letter,tx,ty+.3);
+ };
+ tag(near,'A',30);tag(far,'B',-27);
+ if(nGrow>0){
+   const pt=p(approachPoints[approachPoints.length-1]), target=p([1,nGrow>=2?1:0,nGrow>=3?1:0]);
+   ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(pt.x,pt.y);ctx.lineTo(target.x,target.y);ctx.strokeStyle='rgba(187,164,255,.7)';ctx.stroke();ctx.setLineDash([]);
+   ctx.beginPath();ctx.arc(pt.x,pt.y,3,0,2*Math.PI);ctx.fillStyle='#bba4ff';ctx.fill();
+   ctx.beginPath();ctx.arc(target.x,target.y,5,0,2*Math.PI);ctx.stroke();
+ }
+};
+const update=()=>{if(!pending){pending=true;requestAnimationFrame(draw);}};
+for(const item of [scale,depth,zoom,shellInput,limit,approach])item.addEventListener('input',update);
+get('reset').addEventListener('click',()=>{yaw=defaultYaw;pitch=defaultPitch;zoom.value='100';update();});
+canvas.addEventListener('pointerdown',e=>{if(drag!==null||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;yaw+=(e.clientX-drag.x)*.009;pitch=clip(pitch+(e.clientY-drag.y)*.009,-1.45,1.45);drag.x=e.clientX;drag.y=e.clientY;update();});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(drag&&e.pointerId===drag.id)drag=null;});
+canvas.addEventListener('keydown',e=>{
+ const step=.14, actions={ArrowLeft:()=>yaw-=step,ArrowRight:()=>yaw+=step,ArrowUp:()=>pitch=clip(pitch-step,-1.45,1.45),ArrowDown:()=>pitch=clip(pitch+step,-1.45,1.45)};
+ if(Object.hasOwn(actions,e.key)){e.preventDefault();actions[e.key]();update();}
+});
+if(window.ResizeObserver)new ResizeObserver(update).observe(canvas);
+else window.addEventListener('resize',update);
+update();
+})();
+</script>
+</body></html>

@@ -1,0 +1,389 @@
+{
+  "status": "finite execution and resume smoke test; not a calibrated scaling experiment",
+  "records": [
+    {
+      "group": "SU2",
+      "shape": [
+        12,
+        2,
+        2,
+        2
+      ],
+      "spacing": 0.25,
+      "beta": 2.5,
+      "physical_extents_in_axis_order": [
+        3.0,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "prefilter_marks": {
+        "reference_physical": 0.5,
+        "reference_sites": 2,
+        "test_physical": 1.0,
+        "test_sites": 4
+      },
+      "observables": {
+        "connected_at_prefilter_reference": {
+          "estimate": 0.09729521175237232,
+          "independent_chain_jackknife_se": 0.011803857751355472
+        },
+        "connected_at_prefilter_test": {
+          "estimate": 0.10218141138648307,
+          "independent_chain_jackknife_se": 0.009268394956883787
+        },
+        "connected_at_realized_tau": {
+          "estimate": 0.09729521175237232,
+          "independent_chain_jackknife_se": 0.011803857751355472
+        },
+        "connected_at_zero": {
+          "estimate": 0.1468466892439112,
+          "independent_chain_jackknife_se": 0.023960680643823437
+        },
+        "connected_zero_minus_tau": {
+          "estimate": 0.049551477491538876,
+          "independent_chain_jackknife_se": 0.024090729688988406
+        },
+        "omitted_signal_drop": {
+          "estimate": 0.049551477491538876,
+          "independent_chain_jackknife_se": 0.024090729688988406
+        },
+        "retained_signal_drop": {
+          "estimate": -0.004886199634110744,
+          "independent_chain_jackknife_se": 0.0044099460465282505
+        }
+      },
+      "microscopic_innovation": {
+        "certificate": false,
+        "d": 0.33743680396657943,
+        "e": 0.370710959885715,
+        "formula_physical_time": 0.5,
+        "lag_sites": [
+          0,
+          2,
+          4
+        ],
+        "lags_physical": [
+          0,
+          0.5,
+          1.0
+        ],
+        "metrics": {
+          "C0": {
+            "estimate": 0.1468466892439112,
+            "independent_chain_jackknife_se": 0.023960680643823437
+          },
+          "C0_minus_2C2_plus_C4": {
+            "estimate": 0.05443767712564962,
+            "independent_chain_jackknife_se": 0.027925372749524047
+          },
+          "C0_minus_C2": {
+            "estimate": 0.049551477491538876,
+            "independent_chain_jackknife_se": 0.024090729688988406
+          },
+          "C2": {
+            "estimate": 0.09729521175237232,
+            "independent_chain_jackknife_se": 0.011803857751355472
+          },
+          "C4": {
+            "estimate": 0.10218141138648307,
+            "independent_chain_jackknife_se": 0.009268394956883787
+          }
+        },
+        "n": 1,
+        "notes": "Two-SE signal screen is heuristic; no continuum, thermalization or transfer-measure claim.",
+        "second_to_first_squared": null,
+        "status": "ungraded"
+      },
+      "physical_mass_gap": null
+    },
+    {
+      "group": "SU2",
+      "shape": [
+        24,
+        4,
+        4,
+        4
+      ],
+      "spacing": 0.125,
+      "beta": 2.5,
+      "physical_extents_in_axis_order": [
+        3.0,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "prefilter_marks": {
+        "reference_physical": 0.5,
+        "reference_sites": 4,
+        "test_physical": 1.0,
+        "test_sites": 8
+      },
+      "observables": {
+        "connected_at_prefilter_reference": {
+          "estimate": 0.09504913283479699,
+          "independent_chain_jackknife_se": 0.0010513779377606413
+        },
+        "connected_at_prefilter_test": {
+          "estimate": 0.09417575296959285,
+          "independent_chain_jackknife_se": 0.001495754143819185
+        },
+        "connected_at_realized_tau": {
+          "estimate": 0.09504913283479699,
+          "independent_chain_jackknife_se": 0.0010513779377606413
+        },
+        "connected_at_zero": {
+          "estimate": 0.1373819550202614,
+          "independent_chain_jackknife_se": 0.018449894575716767
+        },
+        "connected_zero_minus_tau": {
+          "estimate": 0.042332822185464414,
+          "independent_chain_jackknife_se": 0.01829633622564399
+        },
+        "omitted_signal_drop": {
+          "estimate": 0.042332822185464414,
+          "independent_chain_jackknife_se": 0.01829633622564399
+        },
+        "retained_signal_drop": {
+          "estimate": 0.000873379865204138,
+          "independent_chain_jackknife_se": 0.000720015089057698
+        }
+      },
+      "microscopic_innovation": {
+        "certificate": false,
+        "d": 0.3099379817716559,
+        "e": 0.3117363524916197,
+        "formula_physical_time": 0.5,
+        "lag_sites": [
+          0,
+          2,
+          4
+        ],
+        "lags_physical": [
+          0,
+          0.25,
+          0.5
+        ],
+        "metrics": {
+          "C0": {
+            "estimate": 0.1373819550202614,
+            "independent_chain_jackknife_se": 0.018449894575716767
+          },
+          "C0_minus_2C2_plus_C4": {
+            "estimate": 0.042826949556184046,
+            "independent_chain_jackknife_se": 0.018852643944309976
+          },
+          "C0_minus_C2": {
+            "estimate": 0.04257988587082423,
+            "independent_chain_jackknife_se": 0.018571365604068076
+          },
+          "C2": {
+            "estimate": 0.09480206914943717,
+            "independent_chain_jackknife_se": 0.0013972063789210079
+          },
+          "C4": {
+            "estimate": 0.09504913283479699,
+            "independent_chain_jackknife_se": 0.0010513779377606413
+          }
+        },
+        "n": 2,
+        "notes": "Two-SE signal screen is heuristic; no continuum, thermalization or transfer-measure claim.",
+        "second_to_first_squared": null,
+        "status": "ungraded"
+      },
+      "physical_mass_gap": null
+    },
+    {
+      "group": "SU3",
+      "shape": [
+        12,
+        2,
+        2,
+        2
+      ],
+      "spacing": 0.25,
+      "beta": 5.5,
+      "physical_extents_in_axis_order": [
+        3.0,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "prefilter_marks": {
+        "reference_physical": 0.5,
+        "reference_sites": 2,
+        "test_physical": 1.0,
+        "test_sites": 4
+      },
+      "observables": {
+        "connected_at_prefilter_reference": {
+          "estimate": 0.17721190589459,
+          "independent_chain_jackknife_se": 0.002881950939375749
+        },
+        "connected_at_prefilter_test": {
+          "estimate": 0.1783999904821759,
+          "independent_chain_jackknife_se": 0.0015118228760758795
+        },
+        "connected_at_realized_tau": {
+          "estimate": 0.17721190589459,
+          "independent_chain_jackknife_se": 0.002881950939375749
+        },
+        "connected_at_zero": {
+          "estimate": 0.19128849154793867,
+          "independent_chain_jackknife_se": 0.006838257439458152
+        },
+        "connected_zero_minus_tau": {
+          "estimate": 0.014076585653348683,
+          "independent_chain_jackknife_se": 0.006730938285418332
+        },
+        "omitted_signal_drop": {
+          "estimate": 0.014076585653348683,
+          "independent_chain_jackknife_se": 0.006730938285418332
+        },
+        "retained_signal_drop": {
+          "estimate": -0.0011880845875859025,
+          "independent_chain_jackknife_se": 0.001662689926151597
+        }
+      },
+      "microscopic_innovation": {
+        "certificate": false,
+        "d": 0.07358825164775247,
+        "e": 0.07979920860586177,
+        "formula_physical_time": 0.5,
+        "lag_sites": [
+          0,
+          2,
+          4
+        ],
+        "lags_physical": [
+          0,
+          0.5,
+          1.0
+        ],
+        "metrics": {
+          "C0": {
+            "estimate": 0.19128849154793867,
+            "independent_chain_jackknife_se": 0.006838257439458152
+          },
+          "C0_minus_2C2_plus_C4": {
+            "estimate": 0.015264670240934586,
+            "independent_chain_jackknife_se": 0.007683995206678666
+          },
+          "C0_minus_C2": {
+            "estimate": 0.014076585653348683,
+            "independent_chain_jackknife_se": 0.006730938285418332
+          },
+          "C2": {
+            "estimate": 0.17721190589459,
+            "independent_chain_jackknife_se": 0.002881950939375749
+          },
+          "C4": {
+            "estimate": 0.1783999904821759,
+            "independent_chain_jackknife_se": 0.0015118228760758795
+          }
+        },
+        "n": 1,
+        "notes": "Two-SE signal screen is heuristic; no continuum, thermalization or transfer-measure claim.",
+        "second_to_first_squared": null,
+        "status": "ungraded"
+      },
+      "physical_mass_gap": null
+    },
+    {
+      "group": "SU3",
+      "shape": [
+        24,
+        4,
+        4,
+        4
+      ],
+      "spacing": 0.125,
+      "beta": 5.5,
+      "physical_extents_in_axis_order": [
+        3.0,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "prefilter_marks": {
+        "reference_physical": 0.5,
+        "reference_sites": 4,
+        "test_physical": 1.0,
+        "test_sites": 8
+      },
+      "observables": {
+        "connected_at_prefilter_reference": {
+          "estimate": 0.1748654696009114,
+          "independent_chain_jackknife_se": 0.001010378581139676
+        },
+        "connected_at_prefilter_test": {
+          "estimate": 0.17438273617142727,
+          "independent_chain_jackknife_se": 0.0012607920506740255
+        },
+        "connected_at_realized_tau": {
+          "estimate": 0.1748654696009114,
+          "independent_chain_jackknife_se": 0.001010378581139676
+        },
+        "connected_at_zero": {
+          "estimate": 0.18744601964544896,
+          "independent_chain_jackknife_se": 0.005858617908970751
+        },
+        "connected_zero_minus_tau": {
+          "estimate": 0.012580550044537564,
+          "independent_chain_jackknife_se": 0.005660667227754451
+        },
+        "omitted_signal_drop": {
+          "estimate": 0.012580550044537564,
+          "independent_chain_jackknife_se": 0.005660667227754451
+        },
+        "retained_signal_drop": {
+          "estimate": 0.0004827334294841279,
+          "independent_chain_jackknife_se": 0.00044494565626293584
+        }
+      },
+      "microscopic_innovation": {
+        "certificate": false,
+        "d": 0.067560314343373,
+        "e": 0.0680050395249518,
+        "formula_physical_time": 0.5,
+        "lag_sites": [
+          0,
+          2,
+          4
+        ],
+        "lags_physical": [
+          0,
+          0.25,
+          0.5
+        ],
+        "metrics": {
+          "C0": {
+            "estimate": 0.18744601964544896,
+            "independent_chain_jackknife_se": 0.005858617908970751
+          },
+          "C0_minus_2C2_plus_C4": {
+            "estimate": 0.012747273974783646,
+            "independent_chain_jackknife_se": 0.005762052656050634
+          },
+          "C0_minus_C2": {
+            "estimate": 0.012663912009660605,
+            "independent_chain_jackknife_se": 0.005701871101359032
+          },
+          "C2": {
+            "estimate": 0.17478210763578836,
+            "independent_chain_jackknife_se": 0.0012280286175018178
+          },
+          "C4": {
+            "estimate": 0.1748654696009114,
+            "independent_chain_jackknife_se": 0.001010378581139676
+          }
+        },
+        "n": 2,
+        "notes": "Two-SE signal screen is heuristic; no continuum, thermalization or transfer-measure claim.",
+        "second_to_first_squared": null,
+        "status": "ungraded"
+      },
+      "physical_mass_gap": null
+    }
+  ]
+}

@@ -1,0 +1,2946 @@
+[
+  {
+    "config": 0,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 0.25,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      0.75,
+      0.75
+    ],
+    "gap": [
+      0.75,
+      0.75
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 3.75,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 1,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 0.25,
+    "magnetic": 0.5,
+    "ground": [
+      0.4029230054570118,
+      0.4217013684946253
+    ],
+    "excited": [
+      1.2537442141562847,
+      1.279038006682853
+    ],
+    "gap": [
+      0.8320428456616593,
+      0.8761150012258412
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 3.75,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 2,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 0.25,
+    "magnetic": 2.0,
+    "ground": [
+      0.789554570824355,
+      1.1784206595644475
+    ],
+    "excited": [
+      1.716497830500019,
+      2.917049808447737
+    ],
+    "gap": [
+      0.5380771709355714,
+      2.127495237623382
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 3.75,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 3,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 0.25,
+    "magnetic": 8.0,
+    "ground": [
+      0,
+      3.132786547423678
+    ],
+    "excited": [
+      0.0,
+      8.992424663991299
+    ],
+    "gap": [
+      0,
+      8.992424663991299
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 3.75,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 4,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 0.5,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      1.5,
+      1.5
+    ],
+    "gap": [
+      1.5,
+      1.5
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 7.5,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 5,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 0.5,
+    "magnetic": 0.5,
+    "ground": [
+      0.4501533024420849,
+      0.4590299201938423
+    ],
+    "excited": [
+      2.0046665892306472,
+      2.0160635118856525
+    ],
+    "gap": [
+      1.5456366690368049,
+      1.5659102094435675
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 7.5,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 6,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 0.5,
+    "magnetic": 2.0,
+    "ground": [
+      1.287389669520513,
+      1.4527542063906338
+    ],
+    "excited": [
+      3.4086725772623203,
+      3.6697522978895263
+    ],
+    "gap": [
+      1.9559183708716865,
+      2.3823626283690134
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 7.5,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 7,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 0.5,
+    "magnetic": 8.0,
+    "ground": [
+      0,
+      3.7715896109164926
+    ],
+    "excited": [
+      0.0,
+      9.944482499466353
+    ],
+    "gap": [
+      0,
+      9.944482499466353
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 7.5,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 8,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 1.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      3.0,
+      3.0
+    ],
+    "gap": [
+      3.0,
+      3.0
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 15.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 9,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 1.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.47495203367585304,
+      0.47925622090970527
+    ],
+    "excited": [
+      3.5028168011603715,
+      3.5082554880311863
+    ],
+    "gap": [
+      3.0235605802506664,
+      3.033303454355333
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 15.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 10,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 1.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.6116920218280473,
+      1.6868054739785012
+    ],
+    "excited": [
+      5.014976856625139,
+      5.116152026731412
+    ],
+    "gap": [
+      3.3281713826466373,
+      3.5044600049033647
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 15.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 11,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 1.0,
+    "magnetic": 8.0,
+    "ground": [
+      3.15821828329742,
+      4.71368263825779
+    ],
+    "excited": [
+      6.865991322000076,
+      11.668199233790949
+    ],
+    "gap": [
+      2.1523086837422856,
+      8.509980950493528
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 15.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 12,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 2.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      6.0,
+      6.0
+    ],
+    "gap": [
+      6.0,
+      6.0
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 30.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 13,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 2.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.4874767117216837,
+      0.4895946087539807
+    ],
+    "excited": [
+      6.501496810787509,
+      6.504156855784251
+    ],
+    "gap": [
+      6.011902202033528,
+      6.016680144062567
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 30.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 14,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 2.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.8006132097683396,
+      1.8361196807753692
+    ],
+    "excited": [
+      8.018666356922589,
+      8.06425404754261
+    ],
+    "gap": [
+      6.182546676147219,
+      6.26364083777427
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 30.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 15,
+    "group": "SU2",
+    "cut": 2,
+    "electric": 2.0,
+    "magnetic": 8.0,
+    "ground": [
+      5.149558678082052,
+      5.811016825562535
+    ],
+    "excited": [
+      13.634690309049281,
+      14.679009191558105
+    ],
+    "gap": [
+      7.823673483486746,
+      9.529450513476053
+    ],
+    "retained": 3,
+    "omitted_electric_floor": 30.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 16,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 0.25,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      0.75,
+      0.75
+    ],
+    "gap": [
+      0.75,
+      0.75
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 6.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 17,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 0.25,
+    "magnetic": 0.5,
+    "ground": [
+      0.4104760315883447,
+      0.42168012195361226
+    ],
+    "excited": [
+      1.2650187926206682,
+      1.278255425609879
+    ],
+    "gap": [
+      0.8433386706670559,
+      0.8677793940215344
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 6.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 18,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 0.25,
+    "magnetic": 2.0,
+    "ground": [
+      0.9601193278346987,
+      1.1670314977645153
+    ],
+    "excited": [
+      2.496056948529144,
+      2.809486077604771
+    ],
+    "gap": [
+      1.3290254507646286,
+      1.8493667497700725
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 6.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 19,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 0.25,
+    "magnetic": 8.0,
+    "ground": [
+      0,
+      2.7628267152185337
+    ],
+    "excited": [
+      0.0,
+      7.2503906388797805
+    ],
+    "gap": [
+      0,
+      7.2503906388797805
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 6.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 20,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 0.5,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      1.5,
+      1.5
+    ],
+    "gap": [
+      1.5,
+      1.5
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 12.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 21,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 0.5,
+    "magnetic": 0.5,
+    "ground": [
+      0.453613599974356,
+      0.45902908888610894
+    ],
+    "excited": [
+      2.0097011050220095,
+      2.015961096655161
+    ],
+    "gap": [
+      1.5506720161359007,
+      1.562347496680805
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 12.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 22,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 0.5,
+    "magnetic": 2.0,
+    "ground": [
+      1.3565455493736944,
+      1.4513443591985282
+    ],
+    "excited": [
+      3.528464584152524,
+      3.6481992412505626
+    ],
+    "gap": [
+      2.0771202249539957,
+      2.291653691876868
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 12.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 23,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 0.5,
+    "magnetic": 8.0,
+    "ground": [
+      1.693782603740124,
+      3.598117801802317
+    ],
+    "excited": [
+      3.7904449930129687,
+      8.81674208565609
+    ],
+    "gap": [
+      0.19232719121065145,
+      7.122959481915966
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 12.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 24,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 1.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      3.0,
+      3.0
+    ],
+    "gap": [
+      3.0,
+      3.0
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 24.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 25,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 1.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.4765989643626095,
+      0.4792561932544133
+    ],
+    "excited": [
+      3.5051925167575337,
+      3.508242523574758
+    ],
+    "gap": [
+      3.0259363235031205,
+      3.0316435592121485
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 24.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 26,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 1.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.641904126353379,
+      1.686720487814449
+    ],
+    "excited": [
+      5.060075170482673,
+      5.113021702439516
+    ],
+    "gap": [
+      3.3733546826682237,
+      3.4711175760861375
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 24.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 27,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 1.0,
+    "magnetic": 8.0,
+    "ground": [
+      3.8404773113387947,
+      4.668125991058061
+    ],
+    "excited": [
+      9.984227794116576,
+      11.237944310419085
+    ],
+    "gap": [
+      5.3161018030585145,
+      7.39746699908029
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 24.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 28,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 2.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      6.0,
+      6.0
+    ],
+    "gap": [
+      6.0,
+      6.0
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 48.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 29,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 2.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.4882791065769138,
+      0.4895946078757169
+    ],
+    "excited": [
+      6.50264905505192,
+      6.504155229955609
+    ],
+    "gap": [
+      6.013054447176203,
+      6.015876123378695
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 48.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 30,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 2.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.814454399897424,
+      1.8361163555444358
+    ],
+    "excited": [
+      8.038804420088038,
+      8.063844386620644
+    ],
+    "gap": [
+      6.202688064543603,
+      6.24938998672322
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 48.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 31,
+    "group": "SU2",
+    "cut": 3,
+    "electric": 2.0,
+    "magnetic": 8.0,
+    "ground": [
+      5.426182197494778,
+      5.805377436794113
+    ],
+    "excited": [
+      14.113858336610097,
+      14.59279696500225
+    ],
+    "gap": [
+      8.308480899815983,
+      9.166614767507472
+    ],
+    "retained": 4,
+    "omitted_electric_floor": 48.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 32,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 0.25,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      0.75,
+      0.75
+    ],
+    "gap": [
+      0.75,
+      0.75
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 8.75,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 33,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 0.25,
+    "magnetic": 0.5,
+    "ground": [
+      0.41417554949306656,
+      0.4216800642670297
+    ],
+    "excited": [
+      1.2698873671154953,
+      1.2782522104909309
+    ],
+    "gap": [
+      0.8482073028484656,
+      0.8640766609978643
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 8.75,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 34,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 0.25,
+    "magnetic": 2.0,
+    "ground": [
+      1.0347573285754672,
+      1.1666247312236497
+    ],
+    "excited": [
+      2.63327909124615,
+      2.8013854618275635
+    ],
+    "gap": [
+      1.4666543600225004,
+      1.7666281332520963
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 8.75,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 35,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 0.25,
+    "magnetic": 8.0,
+    "ground": [
+      0.044905796488308614,
+      2.6814499049474607
+    ],
+    "excited": [
+      0,
+      6.553860450590461
+    ],
+    "gap": [
+      0,
+      6.508954654102153
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 8.75,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 36,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 0.5,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      1.5,
+      1.5
+    ],
+    "gap": [
+      1.5,
+      1.5
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 17.5,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 37,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 0.5,
+    "magnetic": 0.5,
+    "ground": [
+      0.45536145691244706,
+      0.4590290883123184
+    ],
+    "excited": [
+      2.011924579575346,
+      2.0159609941036356
+    ],
+    "gap": [
+      1.5528954912630275,
+      1.5605995371911885
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 17.5,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 38,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 0.5,
+    "magnetic": 2.0,
+    "ground": [
+      1.3890193851484562,
+      1.4513298439138367
+    ],
+    "excited": [
+      3.575627559998832,
+      3.6478183546042713
+    ],
+    "gap": [
+      2.124297716084995,
+      2.258798969455815
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 17.5,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 39,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 0.5,
+    "magnetic": 8.0,
+    "ground": [
+      2.4308473527118437,
+      3.5802971798158643
+    ],
+    "excited": [
+      6.773588980707379,
+      8.56412415309886
+    ],
+    "gap": [
+      3.1932918008915143,
+      6.133276800387016
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 17.5,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 40,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 1.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      3.0,
+      3.0
+    ],
+    "gap": [
+      3.0,
+      3.0
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 35.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 41,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 1.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.4774456876489868,
+      0.4792561932496158
+    ],
+    "excited": [
+      3.506257874050556,
+      3.5082425203517476
+    ],
+    "gap": [
+      3.0270016808009403,
+      3.0307968327027606
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 35.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 42,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 1.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.6567021979722663,
+      1.6867202570681188
+    ],
+    "excited": [
+      5.079549468461981,
+      5.113008841963723
+    ],
+    "gap": [
+      3.3928292113938623,
+      3.456306643991457
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 35.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 43,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 1.0,
+    "magnetic": 8.0,
+    "ground": [
+      4.139029314301869,
+      4.666498924894599
+    ],
+    "excited": [
+      10.5331163649846,
+      11.205541847310254
+    ],
+    "gap": [
+      5.8666174400900015,
+      7.066512533008385
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 35.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 44,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 2.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      6.0,
+      6.0
+    ],
+    "gap": [
+      6.0,
+      6.0
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 70.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 45,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 2.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.48869546191835367,
+      0.4895946078756736
+    ],
+    "excited": [
+      6.503170913475832,
+      6.504155229854742
+    ],
+    "gap": [
+      6.013576305600158,
+      6.015459767936388
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 70.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 46,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 2.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.8214458276497882,
+      1.8361163532492737
+    ],
+    "excited": [
+      8.047698318301384,
+      8.063843976414542
+    ],
+    "gap": [
+      6.21158196505211,
+      6.242398148764754
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 70.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 47,
+    "group": "SU2",
+    "cut": 4,
+    "electric": 2.0,
+    "magnetic": 8.0,
+    "ground": [
+      5.556077540593825,
+      5.805319375655347
+    ],
+    "excited": [
+      14.302510239995328,
+      14.591273418417085
+    ],
+    "gap": [
+      8.49719086433998,
+      9.03519587782326
+    ],
+    "retained": 5,
+    "omitted_electric_floor": 70.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 48,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 0.25,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      0.75,
+      0.75
+    ],
+    "gap": [
+      0.75,
+      0.75
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 12.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 49,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 0.25,
+    "magnetic": 0.5,
+    "ground": [
+      0.41628204442239797,
+      0.4216800641995807
+    ],
+    "excited": [
+      1.2724229321636256,
+      1.2782522056364503
+    ],
+    "gap": [
+      0.8507428679640449,
+      0.8619701612140522
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 12.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 50,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 0.25,
+    "magnetic": 2.0,
+    "ground": [
+      1.074310916445212,
+      1.166618195748109
+    ],
+    "excited": [
+      2.6924607793690893,
+      2.8011702596207337
+    ],
+    "gap": [
+      1.5258425836209804,
+      1.7268593431755217
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 12.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 51,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 0.25,
+    "magnetic": 8.0,
+    "ground": [
+      0.9554403939592075,
+      2.6704148214092402
+    ],
+    "excited": [
+      3.5255194218681325,
+      6.364830790250487
+    ],
+    "gap": [
+      0.8551046004588923,
+      5.409390396291279
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 12.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 52,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 0.5,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      1.5,
+      1.5
+    ],
+    "gap": [
+      1.5,
+      1.5
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 24.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 53,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 0.5,
+    "magnetic": 0.5,
+    "ground": [
+      0.4563741425907318,
+      0.4590290883121493
+    ],
+    "excited": [
+      2.0131180223992478,
+      2.015960994065334
+    ],
+    "gap": [
+      1.5540889340870985,
+      1.559586851474602
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 24.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 54,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 0.5,
+    "magnetic": 2.0,
+    "ground": [
+      1.4069812656283807,
+      1.4513297788752126
+    ],
+    "excited": [
+      3.598681202275508,
+      3.6478159781268498
+    ],
+    "gap": [
+      2.1473514234002953,
+      2.240834712498469
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 24.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 55,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 0.5,
+    "magnetic": 8.0,
+    "ground": [
+      2.7958601688834697,
+      3.5793819995981493
+    ],
+    "excited": [
+      7.503265984326516,
+      8.538065338361871
+    ],
+    "gap": [
+      3.923883984728367,
+      5.742205169478401
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 24.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 56,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 1.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      3.0,
+      3.0
+    ],
+    "gap": [
+      3.0,
+      3.0
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 48.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 57,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 1.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.4779409781457834,
+      0.47925619324961605
+    ],
+    "excited": [
+      3.5068377657735113,
+      3.5082425203514482
+    ],
+    "gap": [
+      3.027581572523895,
+      3.030301542205665
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 48.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 58,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 1.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.6651281776895919,
+      1.6867202567983228
+    ],
+    "excited": [
+      5.089691728654502,
+      5.113008822545801
+    ],
+    "gap": [
+      3.4029714718561794,
+      3.447880644856209
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 48.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 59,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 1.0,
+    "magnetic": 8.0,
+    "ground": [
+      4.297243665780848,
+      4.666472782992436
+    ],
+    "excited": [
+      10.769843117476357,
+      11.204681038482935
+    ],
+    "gap": [
+      6.103370334483921,
+      6.907437372702087
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 48.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 60,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 2.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      6.0,
+      6.0
+    ],
+    "gap": [
+      6.0,
+      6.0
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 96.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 61,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 2.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.48894022891306194,
+      0.4895946078756828
+    ],
+    "excited": [
+      6.503456873409696,
+      6.5041552298547405
+    ],
+    "gap": [
+      6.013862265534013,
+      6.015215000941678
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 96.0,
+    "coupling_norm_sq": 0.0625,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 62,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 2.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.8254965703629271,
+      1.8361163532485971
+    ],
+    "excited": [
+      8.052472089596991,
+      8.063843976261335
+    ],
+    "gap": [
+      6.216355736348394,
+      6.238347405898408
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 96.0,
+    "coupling_norm_sq": 1.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 63,
+    "group": "SU2",
+    "cut": 5,
+    "electric": 2.0,
+    "magnetic": 8.0,
+    "ground": [
+      5.627925062513523,
+      5.805319115500851
+    ],
+    "excited": [
+      14.394724809102032,
+      14.591263912507399
+    ],
+    "gap": [
+      8.589405693601181,
+      8.963338849993876
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 96.0,
+    "coupling_norm_sq": 16.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 64,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 0.25,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      1.3333333333333333,
+      1.3333333333333333
+    ],
+    "gap": [
+      1.3333333333333333,
+      1.3333333333333333
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 5.333333333333333,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 65,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 0.25,
+    "magnetic": 0.5,
+    "ground": [
+      0.4840313544279443,
+      0.4889256196935643
+    ],
+    "excited": [
+      1.742558683442977,
+      1.7491738512455988
+    ],
+    "gap": [
+      1.2536330637494126,
+      1.2651424968176546
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 5.333333333333333,
+    "coupling_norm_sq": 0.02370981640536871,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 66,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 0.25,
+    "magnetic": 2.0,
+    "ground": [
+      1.6885368918977615,
+      1.7957738337879694
+    ],
+    "excited": [
+      2.852840627720896,
+      3.016586189462274
+    ],
+    "gap": [
+      1.0570667939329268,
+      1.3280492975645126
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 5.333333333333333,
+    "coupling_norm_sq": 0.37935706248589934,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 67,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 0.25,
+    "magnetic": 8.0,
+    "ground": [
+      0,
+      5.328038397085659
+    ],
+    "excited": [
+      0.0,
+      8.492043547331976
+    ],
+    "gap": [
+      0,
+      8.492043547331976
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 5.333333333333333,
+    "coupling_norm_sq": 6.0697129997743895,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 68,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 0.5,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      2.6666666666666665,
+      2.6666666666666665
+    ],
+    "gap": [
+      2.6666666666666665,
+      2.6666666666666665
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 10.666666666666666,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 69,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 0.5,
+    "magnetic": 0.5,
+    "ground": [
+      0.4922968499640755,
+      0.49462773136909005
+    ],
+    "excited": [
+      3.079647901122618,
+      3.0827742398245555
+    ],
+    "gap": [
+      2.5850201697535278,
+      2.59047738986048
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 10.666666666666666,
+    "coupling_norm_sq": 0.02370981640536871,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 70,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 0.5,
+    "magnetic": 2.0,
+    "ground": [
+      1.8629429624742984,
+      1.9062464861258868
+    ],
+    "excited": [
+      4.271870232549124,
+      4.33175378096255
+    ],
+    "gap": [
+      2.3656237464232373,
+      2.4688108184882513
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 10.666666666666666,
+    "coupling_norm_sq": 0.37935706248589934,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 71,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 0.5,
+    "magnetic": 8.0,
+    "ground": [
+      4.93053607138882,
+      6.330239849596559
+    ],
+    "excited": [
+      3.8061865669614763,
+      9.62323071431314
+    ],
+    "gap": [
+      0,
+      4.6926946429243195
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 10.666666666666666,
+    "coupling_norm_sq": 6.0697129997743895,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 72,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 1.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      5.333333333333333,
+      5.333333333333333
+    ],
+    "gap": [
+      5.333333333333333,
+      5.333333333333333
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 21.333333333333332,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 73,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 1.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.49621705053826426,
+      0.4973549772533038
+    ],
+    "excited": [
+      5.748164440749409,
+      5.749685895627039
+    ],
+    "gap": [
+      5.250809463496105,
+      5.253468845088775
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 21.333333333333332,
+    "coupling_norm_sq": 0.02370981640536871,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 74,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 1.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.9361254177117773,
+      1.9557024787742572
+    ],
+    "excited": [
+      6.970234733771908,
+      6.996695404982395
+    ],
+    "gap": [
+      5.0145322549976505,
+      5.060569987270618
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 21.333333333333332,
+    "coupling_norm_sq": 0.37935706248589934,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 75,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 1.0,
+    "magnetic": 8.0,
+    "ground": [
+      6.754147567591046,
+      7.183095335151878
+    ],
+    "excited": [
+      11.411362510883585,
+      12.066344757849096
+    ],
+    "gap": [
+      4.228267175731707,
+      5.3121971902580505
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 21.333333333333332,
+    "coupling_norm_sq": 6.0697129997743895,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 76,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 2.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      10.666666666666666,
+      10.666666666666666
+    ],
+    "gap": [
+      10.666666666666666,
+      10.666666666666666
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 42.666666666666664,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 77,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 2.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.49812545162828414,
+      0.49868772226583663
+    ],
+    "excited": [
+      11.08241720643747,
+      11.083167909093541
+    ],
+    "gap": [
+      10.583729484171633,
+      10.585042457465256
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 42.666666666666664,
+    "coupling_norm_sq": 0.02370981640536871,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 78,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 2.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.969187399856302,
+      1.9785109254763602
+    ],
+    "excited": [
+      12.318591604490472,
+      12.331096959298222
+    ],
+    "gap": [
+      10.340080679014111,
+      10.36190955944192
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 42.666666666666664,
+    "coupling_norm_sq": 0.37935706248589934,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 79,
+    "group": "SU3",
+    "cut": 2,
+    "electric": 2.0,
+    "magnetic": 8.0,
+    "ground": [
+      7.451771849897193,
+      7.624985944503547
+    ],
+    "excited": [
+      17.087480930196495,
+      17.3270151238502
+    ],
+    "gap": [
+      9.462494985692949,
+      9.875243273953005
+    ],
+    "retained": 6,
+    "omitted_electric_floor": 42.666666666666664,
+    "coupling_norm_sq": 6.0697129997743895,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 80,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 0.25,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      1.3333333333333333,
+      1.3333333333333333
+    ],
+    "gap": [
+      1.3333333333333333,
+      1.3333333333333333
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 8.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 81,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 0.25,
+    "magnetic": 0.5,
+    "ground": [
+      0.4855804398472646,
+      0.48892553196956035
+    ],
+    "excited": [
+      1.7451159653429598,
+      1.7491354470994998
+    ],
+    "gap": [
+      1.2561904333733995,
+      1.263555007252235
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 8.0,
+    "coupling_norm_sq": 0.025125236032985367,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 82,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 0.25,
+    "magnetic": 2.0,
+    "ground": [
+      1.7305099665124708,
+      1.7953001719484045
+    ],
+    "excited": [
+      2.9269291023204134,
+      3.0074498307863395
+    ],
+    "gap": [
+      1.1316289303720088,
+      1.2769398642738687
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 8.0,
+    "coupling_norm_sq": 0.40200377652776587,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 83,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 0.25,
+    "magnetic": 8.0,
+    "ground": [
+      2.8851874063279377,
+      5.1135548868332386
+    ],
+    "excited": [
+      0,
+      7.820169920295763
+    ],
+    "gap": [
+      0,
+      4.934982513967825
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 8.0,
+    "coupling_norm_sq": 6.432060424444254,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 84,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 0.5,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      2.6666666666666665,
+      2.6666666666666665
+    ],
+    "gap": [
+      2.6666666666666665,
+      2.6666666666666665
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 16.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 85,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 0.5,
+    "magnetic": 0.5,
+    "ground": [
+      0.49300730754486005,
+      0.4946277288797146
+    ],
+    "excited": [
+      3.0808243919047653,
+      3.0827694865600663
+    ],
+    "gap": [
+      2.5861966630250506,
+      2.589762179015206
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 16.0,
+    "coupling_norm_sq": 0.025125236032985367,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 86,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 0.5,
+    "magnetic": 2.0,
+    "ground": [
+      1.877709839758774,
+      1.9062333556272786
+    ],
+    "excited": [
+      4.296074713923147,
+      4.330523884782114
+    ],
+    "gap": [
+      2.3898413582958686,
+      2.4528140450233398
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 16.0,
+    "coupling_norm_sq": 0.40200377652776587,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 87,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 0.5,
+    "magnetic": 8.0,
+    "ground": [
+      5.630408204136326,
+      6.293031164334959
+    ],
+    "excited": [
+      8.439193090072,
+      9.416136208619681
+    ],
+    "gap": [
+      2.14616192573704,
+      3.7857280044833557
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 16.0,
+    "coupling_norm_sq": 6.432060424444254,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 88,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 1.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      5.333333333333333,
+      5.333333333333333
+    ],
+    "gap": [
+      5.333333333333333,
+      5.333333333333333
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 32.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 89,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 1.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.49655741760897276,
+      0.4973549771794401
+    ],
+    "excited": [
+      5.748728165368253,
+      5.7496853057425925
+    ],
+    "gap": [
+      5.251373188188813,
+      5.25312788813362
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 32.0,
+    "coupling_norm_sq": 0.025125236032985367,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 90,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 1.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.9423217593890585,
+      1.9557021278782414
+    ],
+    "excited": [
+      6.980463861371839,
+      6.996541788397999
+    ],
+    "gap": [
+      5.024761733493598,
+      5.05422002900894
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 32.0,
+    "coupling_norm_sq": 0.40200377652776587,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 91,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 1.0,
+    "magnetic": 8.0,
+    "ground": [
+      6.922039866049883,
+      7.181200687793618
+    ],
+    "excited": [
+      11.707716409281653,
+      12.029799323145358
+    ],
+    "gap": [
+      4.526515721488035,
+      5.107759457095475
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 32.0,
+    "coupling_norm_sq": 6.432060424444254,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 92,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 2.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      10.666666666666666,
+      10.666666666666666
+    ],
+    "gap": [
+      10.666666666666666,
+      10.666666666666666
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 64.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 93,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 2.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.4982920574319257,
+      0.49868772226359237
+    ],
+    "excited": [
+      11.082693029539012,
+      11.08316783566412
+    ],
+    "gap": [
+      10.584005307275419,
+      10.584875778232195
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 64.0,
+    "coupling_norm_sq": 0.025125236032985367,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 94,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 2.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.9720292301794402,
+      1.9785109155188585
+    ],
+    "excited": [
+      12.323297567619061,
+      12.331077946240265
+    ],
+    "gap": [
+      10.344786652100202,
+      10.359048716060824
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 64.0,
+    "coupling_norm_sq": 0.40200377652776587,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 95,
+    "group": "SU3",
+    "cut": 3,
+    "electric": 2.0,
+    "magnetic": 8.0,
+    "ground": [
+      7.510839359035096,
+      7.624933422509114
+    ],
+    "excited": [
+      17.18429885569259,
+      17.322095539128455
+    ],
+    "gap": [
+      9.559365433183475,
+      9.811256180093359
+    ],
+    "retained": 10,
+    "omitted_electric_floor": 64.0,
+    "coupling_norm_sq": 6.432060424444254,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 96,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 0.25,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      1.3333333333333333,
+      1.3333333333333333
+    ],
+    "gap": [
+      1.3333333333333333,
+      1.3333333333333333
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 11.333333333333334,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 97,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 0.25,
+    "magnetic": 0.5,
+    "ground": [
+      0.48653563475152667,
+      0.4889255319198744
+    ],
+    "excited": [
+      1.746431272580293,
+      1.7491354132619803
+    ],
+    "gap": [
+      1.2575057406604186,
+      1.2625997785104537
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 11.333333333333334,
+    "coupling_norm_sq": 0.025917019497006078,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 98,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 0.25,
+    "magnetic": 2.0,
+    "ground": [
+      1.7518197698005482,
+      1.7952954107360561
+    ],
+    "excited": [
+      2.9574997394131888,
+      3.007304069763851
+    ],
+    "gap": [
+      1.1622043286771326,
+      1.255484299963303
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 11.333333333333334,
+    "coupling_norm_sq": 0.41467231195209725,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 99,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 0.25,
+    "magnetic": 8.0,
+    "ground": [
+      4.020317965352016,
+      5.0815816431172145
+    ],
+    "excited": [
+      5.834661738966774,
+      7.622701361997745
+    ],
+    "gap": [
+      0.7530800958495592,
+      3.6023833966457293
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 11.333333333333334,
+    "coupling_norm_sq": 6.634756991233556,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 100,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 0.5,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      2.6666666666666665,
+      2.6666666666666665
+    ],
+    "gap": [
+      2.6666666666666665,
+      2.6666666666666665
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 22.666666666666668,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 101,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 0.5,
+    "magnetic": 0.5,
+    "ground": [
+      0.49345882332360286,
+      0.49462772887936735
+    ],
+    "excited": [
+      3.0814461013578502,
+      3.0827694855268586
+    ],
+    "gap": [
+      2.586818372478483,
+      2.5893106622032556
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 22.666666666666668,
+    "coupling_norm_sq": 0.025917019497006078,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 102,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 0.5,
+    "magnetic": 2.0,
+    "ground": [
+      1.8862591601637533,
+      1.9062333247258372
+    ],
+    "excited": [
+      4.30790438610335,
+      4.330519404734499
+    ],
+    "gap": [
+      2.4016710613775127,
+      2.4442602445707458
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 22.666666666666668,
+    "coupling_norm_sq": 0.41467231195209725,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 103,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 0.5,
+    "magnetic": 8.0,
+    "ground": [
+      5.886262771526764,
+      6.291432989054996
+    ],
+    "excited": [
+      8.899859474232276,
+      9.399965483999168
+    ],
+    "gap": [
+      2.6084264851772803,
+      3.513702712472404
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 22.666666666666668,
+    "coupling_norm_sq": 6.634756991233556,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 104,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 1.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      5.333333333333333,
+      5.333333333333333
+    ],
+    "gap": [
+      5.333333333333333,
+      5.333333333333333
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 45.333333333333336,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 105,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 1.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.4967769364976635,
+      0.4973549771794378
+    ],
+    "excited": [
+      5.7490305651603135,
+      5.749685305710727
+    ],
+    "gap": [
+      5.251675587980876,
+      5.252908369213063
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 45.333333333333336,
+    "coupling_norm_sq": 0.025917019497006078,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 106,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 1.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.9461425390061067,
+      1.9557021276794977
+    ],
+    "excited": [
+      6.985725090321172,
+      6.996541653047921
+    ],
+    "gap": [
+      5.030022962641675,
+      5.050399114041815
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 45.333333333333336,
+    "coupling_norm_sq": 0.41467231195209725,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 107,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 1.0,
+    "magnetic": 8.0,
+    "ground": [
+      7.007279079202193,
+      7.181181642944225
+    ],
+    "excited": [
+      11.829998957652755,
+      12.029216279055404
+    ],
+    "gap": [
+      4.6488173147085305,
+      5.021937199853212
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 45.333333333333336,
+    "coupling_norm_sq": 6.634756991233556,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 108,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 2.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      10.666666666666666,
+      10.666666666666666
+    ],
+    "gap": [
+      10.666666666666666,
+      10.666666666666666
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 90.66666666666667,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 109,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 2.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.49840029184981804,
+      0.49868772226359037
+    ],
+    "excited": [
+      11.082842177456625,
+      11.083167835663133
+    ],
+    "gap": [
+      10.584154455193035,
+      10.584767543813316
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 90.66666666666667,
+    "coupling_norm_sq": 0.025917019497006078,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 110,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 2.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.9738352932944114,
+      1.9785109155174694
+    ],
+    "excited": [
+      12.325784405431401,
+      12.331077942107434
+    ],
+    "gap": [
+      10.347273489913931,
+      10.357242648813022
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 90.66666666666667,
+    "coupling_norm_sq": 0.41467231195209725,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 111,
+    "group": "SU3",
+    "cut": 4,
+    "electric": 2.0,
+    "magnetic": 8.0,
+    "ground": [
+      7.545036640655013,
+      7.624933298903349
+    ],
+    "excited": [
+      17.2316175444134,
+      17.322077618937996
+    ],
+    "gap": [
+      9.606684245510051,
+      9.777040978282983
+    ],
+    "retained": 15,
+    "omitted_electric_floor": 90.66666666666667,
+    "coupling_norm_sq": 6.634756991233556,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 112,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 0.25,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      1.3333333333333333,
+      1.3333333333333333
+    ],
+    "gap": [
+      1.3333333333333333,
+      1.3333333333333333
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 15.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 113,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 0.25,
+    "magnetic": 0.5,
+    "ground": [
+      0.4871060701394379,
+      0.4889255319198602
+    ],
+    "excited": [
+      1.747142913423471,
+      1.7491354132497792
+    ],
+    "gap": [
+      1.2582173815036108,
+      1.2620293431103413
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 15.0,
+    "coupling_norm_sq": 0.026402345387533596,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 114,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 0.25,
+    "magnetic": 2.0,
+    "ground": [
+      1.7633039478740753,
+      1.7952953887003278
+    ],
+    "excited": [
+      2.9720786035295177,
+      3.007303168289928
+    ],
+    "gap": [
+      1.17678321482919,
+      1.2439992204158528
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 15.0,
+    "coupling_norm_sq": 0.42243752620053754,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 115,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 0.25,
+    "magnetic": 8.0,
+    "ground": [
+      4.397949126415653,
+      5.079248352455824
+    ],
+    "excited": [
+      6.682556135603867,
+      7.595362528214278
+    ],
+    "gap": [
+      1.6033077831480425,
+      3.1974134017986255
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 15.0,
+    "coupling_norm_sq": 6.759000419208601,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 116,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 0.5,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      2.6666666666666665,
+      2.6666666666666665
+    ],
+    "gap": [
+      2.6666666666666665,
+      2.6666666666666665
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 30.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 117,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 0.5,
+    "magnetic": 0.5,
+    "ground": [
+      0.49373289707907825,
+      0.49462772887936624
+    ],
+    "excited": [
+      3.0817886139852737,
+      3.0827694855267698
+    ],
+    "gap": [
+      2.5871608851059076,
+      2.5890365884476916
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 30.0,
+    "coupling_norm_sq": 0.026402345387533596,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 118,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 0.5,
+    "magnetic": 2.0,
+    "ground": [
+      1.891196625231316,
+      1.9062333246914782
+    ],
+    "excited": [
+      4.314062597452255,
+      4.33051939814693
+    ],
+    "gap": [
+      2.407829272760776,
+      2.4393227729156144
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 30.0,
+    "coupling_norm_sq": 0.42243752620053754,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 119,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 0.5,
+    "magnetic": 8.0,
+    "ground": [
+      6.006315974492821,
+      6.291402445921234
+    ],
+    "excited": [
+      9.071402915057124,
+      9.399501796572723
+    ],
+    "gap": [
+      2.7800004691358904,
+      3.393185822079902
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 30.0,
+    "coupling_norm_sq": 6.759000419208601,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 120,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 1.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      5.333333333333333,
+      5.333333333333333
+    ],
+    "gap": [
+      5.333333333333333,
+      5.333333333333333
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 60.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 121,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 1.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.4969112600072464,
+      0.49735497717943944
+    ],
+    "excited": [
+      5.749198629356197,
+      5.749685305710727
+    ],
+    "gap": [
+      5.251843652176758,
+      5.252774045703481
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 60.0,
+    "coupling_norm_sq": 0.026402345387533596,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 122,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 1.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.9484242805577516,
+      1.9557021276794408
+    ],
+    "excited": [
+      6.988571653693884,
+      6.996541652999117
+    ],
+    "gap": [
+      5.032869526014443,
+      5.048117372441365
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 60.0,
+    "coupling_norm_sq": 0.42243752620053754,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 123,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 1.0,
+    "magnetic": 8.0,
+    "ground": [
+      7.053215791496301,
+      7.181181554801311
+    ],
+    "excited": [
+      11.88831441411807,
+      12.029212673159712
+    ],
+    "gap": [
+      4.70713285931676,
+      4.975996881663411
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 60.0,
+    "coupling_norm_sq": 6.759000419208601,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 124,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 2.0,
+    "magnetic": 0.0,
+    "ground": [
+      0,
+      0.0
+    ],
+    "excited": [
+      10.666666666666666,
+      10.666666666666666
+    ],
+    "gap": [
+      10.666666666666666,
+      10.666666666666666
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 120.0,
+    "coupling_norm_sq": 0.0,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 125,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 2.0,
+    "magnetic": 0.5,
+    "ground": [
+      0.4984667845610263,
+      0.49868772226358615
+    ],
+    "excited": [
+      11.082925427351558,
+      11.083167835663138
+    ],
+    "gap": [
+      10.584237705087972,
+      10.584701051102112
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 120.0,
+    "coupling_norm_sq": 0.026402345387533596,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 126,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 2.0,
+    "magnetic": 2.0,
+    "ground": [
+      1.974931588316313,
+      1.978510915517465
+    ],
+    "excited": [
+      12.327154455941095,
+      12.331077942107079
+    ],
+    "gap": [
+      10.34864354042363,
+      10.356146353790766
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 120.0,
+    "coupling_norm_sq": 0.42243752620053754,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  },
+  {
+    "config": 127,
+    "group": "SU3",
+    "cut": 5,
+    "electric": 2.0,
+    "magnetic": 8.0,
+    "ground": [
+      7.564786500925264,
+      7.624933298765913
+    ],
+    "excited": [
+      17.25625038980902,
+      17.32207759258772
+    ],
+    "gap": [
+      9.631317091043105,
+      9.757291091662458
+    ],
+    "retained": 21,
+    "omitted_electric_floor": 120.0,
+    "coupling_norm_sq": 6.759000419208601,
+    "status": "analytic enclosure formula, float evaluation; isolated plaquette only"
+  }
+]

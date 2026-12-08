@@ -1,0 +1,49 @@
+{
+  "model": "finite periodic 4D Euclidean Wilson lattice (3 space + 1 time)",
+  "group": "SU2",
+  "group_properties": {
+    "n": 2,
+    "lie_dimension": 3,
+    "rank": 1,
+    "center_order": 2
+  },
+  "axes": [
+    "euclidean_time",
+    "x",
+    "y",
+    "z"
+  ],
+  "shape": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "beta": 2.5,
+  "seed": 1729,
+  "proposal_step_radians": 0.35,
+  "start": "haar_hot",
+  "algorithm_sweeps": 24,
+  "burn_sweeps": 8,
+  "recorded_correlated_samples": 16,
+  "mean_acceptance": 0.8280029296875,
+  "averages": {
+    "mean_plaquette_retr_over_n": 0.3121205759046957,
+    "spatial_plaquette_retr_over_n": 0.32972695147835757,
+    "time_space_plaquette_retr_over_n": 0.2945142003310339,
+    "euclidean_wilson_action": 2641.4569885259684,
+    "action_per_plaquette": 1.7196985602382608
+  },
+  "sample_centered_wall_diagnostic_by_euclidean_lag": [
+    0.0006255716647876231,
+    -0.000340733324869678,
+    5.589498495173289e-05
+  ],
+  "physical_quantum_energy": null,
+  "physical_mass_gap": null,
+  "limits": [
+    "No equilibration, effective sample size, or continuum claims from this run.",
+    "Wilson action is not quantum energy; Markov sweeps are not Euclidean time.",
+    "Finite thermal lags use periodic time; sample-centering does not select a vacuum."
+  ]
+}
