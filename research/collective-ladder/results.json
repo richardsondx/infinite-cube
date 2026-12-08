@@ -1,0 +1,930 @@
+{
+  "batches": [
+    {
+      "stage": "ordinary reruns",
+      "batch": "coarse-A",
+      "grid": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "beta": 2.2,
+      "spacings": [
+        "0.5",
+        "0.5",
+        "0.5",
+        "0.5"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 128,
+      "retained_per_chain": 48,
+      "thin": 3,
+      "chains": 12,
+      "seed_ids": [
+        7099502525555356849,
+        11780150560160272311,
+        15278789019348949102,
+        15727655915461814964,
+        4232362442442177874,
+        15704060383414872332,
+        10864030919434665169,
+        740382734710192437,
+        5580104041147057987,
+        15652518251762678595,
+        15393525267026899685,
+        9703328260906420892
+      ],
+      "total_site_sweeps": 1671168,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 1.001169703271206,
+        "rank_folded_split_Rhat_action": 1.0423703487167741,
+        "late_minus_early_in_reference_rms": 0.02561891955565369,
+        "ratio_jackknife_se": 0.014583119430410765
+      },
+      "holdout": {
+        "equal_time_reference": 8.004965664152598,
+        "later_pairing": 0.3283058303004045,
+        "ratio": 0.04101277183119046,
+        "contrast_sensitivity_range": [
+          5.3029547165132325,
+          6.047882119114854
+        ],
+        "verdict": "exploratory consistency for this frozen direction only",
+        "initialization_split": {
+          "absolute_mean_difference": 0.1349590207713547,
+          "relative_to_reference_rms": 0.04770041766551157,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          7.376537260871074,
+          0.43213800248541534,
+          -0.3427468524109962
+        ],
+        "negative_filtered_moments": 1
+      },
+      "diagnostic_gate": "pass",
+      "reasons": []
+    },
+    {
+      "stage": "ordinary reruns",
+      "batch": "coarse-A",
+      "grid": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "beta": 2.2,
+      "spacings": [
+        "0.5",
+        "0.5",
+        "0.5",
+        "0.5"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 384,
+      "retained_per_chain": 48,
+      "thin": 3,
+      "chains": 12,
+      "seed_ids": [
+        12990991102146763606,
+        3270035542773786688,
+        15872507199417374477,
+        2177154859611038397,
+        14165939780594523828,
+        13561763908036671242,
+        7322120579780920302,
+        12074901712541406840,
+        12137944619930609269,
+        15606805030760103166,
+        18169108003121003148,
+        13766376741602919602
+      ],
+      "total_site_sweeps": 3244032,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 0.9985340028537228,
+        "rank_folded_split_Rhat_action": 1.0680091042174598,
+        "late_minus_early_in_reference_rms": 0.020743598276201775,
+        "ratio_jackknife_se": 0.015079417899678229
+      },
+      "holdout": {
+        "equal_time_reference": 7.638241667083852,
+        "later_pairing": 0.09586505127706811,
+        "ratio": 0.01255067009599707,
+        "contrast_sensitivity_range": [
+          5.267399933984911,
+          5.998232464086731
+        ],
+        "verdict": "exploratory consistency for this frozen direction only",
+        "initialization_split": {
+          "absolute_mean_difference": 0.035476200863726604,
+          "relative_to_reference_rms": 0.012836316231721202,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          7.481104538438784,
+          0.1793748990722865,
+          -0.2417385643182678
+        ],
+        "negative_filtered_moments": 1
+      },
+      "diagnostic_gate": "ungraded",
+      "reasons": [
+        "rank_folded_split_Rhat_action"
+      ]
+    },
+    {
+      "stage": "ordinary reruns",
+      "batch": "coarse-B",
+      "grid": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "beta": 2.2,
+      "spacings": [
+        "0.5",
+        "0.5",
+        "0.5",
+        "0.5"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 128,
+      "retained_per_chain": 48,
+      "thin": 3,
+      "chains": 12,
+      "seed_ids": [
+        18252871554353581855,
+        13607312025860599797,
+        15072730494570699371,
+        13052719037961360627,
+        17963459027179155900,
+        4201214367070938247,
+        13112352158937709190,
+        5765578763265429228,
+        7352415215752188703,
+        14786793419618500336,
+        4721495598789474146,
+        10947515058917537348
+      ],
+      "total_site_sweeps": 1671168,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 1.0029967380887412,
+        "rank_folded_split_Rhat_action": 1.1779163597586069,
+        "late_minus_early_in_reference_rms": 0.02134049221278001,
+        "ratio_jackknife_se": 0.014529945888499549
+      },
+      "holdout": {
+        "equal_time_reference": 7.740783561787971,
+        "later_pairing": 0.3502592849989726,
+        "ratio": 0.04524855684223129,
+        "contrast_sensitivity_range": [
+          5.241673715051661,
+          5.668983057632351
+        ],
+        "verdict": "exploratory consistency for this frozen direction only",
+        "initialization_split": {
+          "absolute_mean_difference": 0.026864003548183746,
+          "relative_to_reference_rms": 0.009655577942509907,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          6.995740077155872,
+          0.49489970932722926,
+          -0.19881133796174394
+        ],
+        "negative_filtered_moments": 1
+      },
+      "diagnostic_gate": "ungraded",
+      "reasons": [
+        "rank_folded_split_Rhat_action"
+      ]
+    },
+    {
+      "stage": "ordinary reruns",
+      "batch": "coarse-B",
+      "grid": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "beta": 2.2,
+      "spacings": [
+        "0.5",
+        "0.5",
+        "0.5",
+        "0.5"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 384,
+      "retained_per_chain": 48,
+      "thin": 3,
+      "chains": 12,
+      "seed_ids": [
+        4303985428524014686,
+        9869539476204248376,
+        15648379423696559589,
+        11544749120938665847,
+        11153487033700162411,
+        6908686202521701042,
+        4472413427618973238,
+        1993763360178038153,
+        8064446271069846316,
+        906913669683959973,
+        1587044307398701078,
+        7901165198459484819
+      ],
+      "total_site_sweeps": 3244032,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 1.0048280306255197,
+        "rank_folded_split_Rhat_action": 1.114147299836167,
+        "late_minus_early_in_reference_rms": 0.010465264480250064,
+        "ratio_jackknife_se": 0.016010533767903488
+      },
+      "holdout": {
+        "equal_time_reference": 7.484156486050274,
+        "later_pairing": 0.2384942421982787,
+        "ratio": 0.03186654937571232,
+        "contrast_sensitivity_range": [
+          5.043818246970877,
+          5.705427997707977
+        ],
+        "verdict": "exploratory consistency for this frozen direction only",
+        "initialization_split": {
+          "absolute_mean_difference": 0.16068532257833112,
+          "relative_to_reference_rms": 0.058736055723840656,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          6.931226609948014,
+          0.16643157629937363,
+          0.45390985986598964
+        ],
+        "negative_filtered_moments": 0
+      },
+      "diagnostic_gate": "ungraded",
+      "reasons": [
+        "rank_folded_split_Rhat_action"
+      ]
+    },
+    {
+      "stage": "ordinary longer restart",
+      "batch": "coarse-A",
+      "grid": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "beta": 2.2,
+      "spacings": [
+        "0.5",
+        "0.5",
+        "0.5",
+        "0.5"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 640,
+      "retained_per_chain": 256,
+      "thin": 3,
+      "chains": 8,
+      "seed_ids": [
+        6153006743894263137,
+        4365943457763416525,
+        6185386644981208230,
+        16527921383333588684,
+        7678404669928390580,
+        2506183827642184673,
+        14205862646089100706,
+        12111349612791279717
+      ],
+      "total_site_sweeps": 5767168,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 1.0060143521917302,
+        "rank_folded_split_Rhat_action": 1.1763381583329215,
+        "late_minus_early_in_reference_rms": 0.01145370963493265,
+        "ratio_jackknife_se": 0.008469316192775304
+      },
+      "holdout": {
+        "equal_time_reference": 7.97096971974799,
+        "later_pairing": 0.37014420975083157,
+        "ratio": 0.04643653441987157,
+        "contrast_sensitivity_range": [
+          5.426109167195083,
+          5.790056992925239
+        ],
+        "verdict": "exploratory consistency for this frozen direction only",
+        "initialization_split": {
+          "absolute_mean_difference": 0.21749082827103905,
+          "relative_to_reference_rms": 0.07703451764060835,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          7.238218278368431,
+          0.32482939177678694,
+          0.09808950814381476
+        ],
+        "negative_filtered_moments": 0
+      },
+      "diagnostic_gate": "ungraded",
+      "reasons": [
+        "rank_folded_split_Rhat_action"
+      ]
+    },
+    {
+      "stage": "ordinary longer restart",
+      "batch": "coarse-B",
+      "grid": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "beta": 2.2,
+      "spacings": [
+        "0.5",
+        "0.5",
+        "0.5",
+        "0.5"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 640,
+      "retained_per_chain": 256,
+      "thin": 3,
+      "chains": 8,
+      "seed_ids": [
+        13137066833916938842,
+        11741008647292300187,
+        8500365373381951281,
+        3221478481363190752,
+        12993317156829115200,
+        18436756441425009999,
+        13508272576348236498,
+        5890739635745149066
+      ],
+      "total_site_sweeps": 5767168,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 0.9998443091151672,
+        "rank_folded_split_Rhat_action": 1.1453803707631431,
+        "late_minus_early_in_reference_rms": 0.014065648632326117,
+        "ratio_jackknife_se": 0.007717097736631611
+      },
+      "holdout": {
+        "equal_time_reference": 7.9144846481477185,
+        "later_pairing": 0.20245633018271525,
+        "ratio": 0.02558048176012288,
+        "contrast_sensitivity_range": [
+          5.64150618216408,
+          5.825308129692066
+        ],
+        "verdict": "exploratory consistency for this frozen direction only",
+        "initialization_split": {
+          "absolute_mean_difference": 0.07723158865309898,
+          "relative_to_reference_rms": 0.027452610471262663,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          7.598676026630509,
+          0.02921388024466577,
+          0.038680352604663765
+        ],
+        "negative_filtered_moments": 0
+      },
+      "diagnostic_gate": "ungraded",
+      "reasons": [
+        "rank_folded_split_Rhat_action"
+      ]
+    },
+    {
+      "stage": "fine scout",
+      "batch": "fine-A",
+      "sampler": "SU2 heatbath",
+      "grid": [
+        16,
+        8,
+        8,
+        8
+      ],
+      "beta": 2.46,
+      "spacings": [
+        "0.25",
+        "0.25",
+        "0.25",
+        "0.25"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 72,
+      "retained_per_chain": 32,
+      "thin": 3,
+      "chains": 8,
+      "seed_ids": [
+        9162795006680579397,
+        432557888250018986,
+        12268531018856665707,
+        12156584575721841239,
+        12094263963749730966,
+        10392737624244475235,
+        192096288640865086,
+        10469796308081181341
+      ],
+      "total_site_sweeps": 11010048,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 2.1691068458320935,
+        "rank_folded_split_Rhat_action": 1.93960872856835,
+        "late_minus_early_in_reference_rms": 0.17457407638343206,
+        "ratio_jackknife_se": 0.08099817117188293
+      },
+      "holdout": {
+        "equal_time_reference": 166496.76040347543,
+        "later_pairing": 138169.56676771402,
+        "ratio": 0.8298633945362331,
+        "contrast_sensitivity_range": [
+          -34839.93652077169,
+          8245.943590556813
+        ],
+        "verdict": "ungraded: hot/cold initialization split is large",
+        "initialization_split": {
+          "absolute_mean_difference": 536.4970823500128,
+          "relative_to_reference_rms": 1.3148144567731006,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          -7894.214187684818,
+          7281.572291332748,
+          18926.613782295484
+        ],
+        "negative_filtered_moments": 1
+      },
+      "diagnostic_gate": "ungraded",
+      "reasons": [
+        "rank_folded_split_Rhat_wall",
+        "rank_folded_split_Rhat_action",
+        "large hot/cold shift"
+      ]
+    },
+    {
+      "stage": "comparison ladder",
+      "batch": "coarse-A",
+      "sampler": "parallel-tempering SU2 heatbath",
+      "grid": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "beta": 2.2,
+      "spacings": [
+        "0.5",
+        "0.5",
+        "0.5",
+        "0.5"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 96,
+      "retained_per_chain": 96,
+      "thin": 2,
+      "chains": 8,
+      "seed_ids": [
+        3217779402085223345,
+        14476430515358439275,
+        17923227365694452915,
+        2034159179042733516,
+        18419915232115906397,
+        14237155261741534010,
+        13154274746335677084,
+        16254495091551949666
+      ],
+      "total_site_sweeps": 7077888,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 1.0048042912835595,
+        "rank_folded_split_Rhat_action": 1.0072748813420653,
+        "late_minus_early_in_reference_rms": 0.028298579107064094,
+        "ratio_jackknife_se": 0.006260561889049528
+      },
+      "holdout": {
+        "equal_time_reference": 7.728407782938167,
+        "later_pairing": 0.29159326353080584,
+        "ratio": 0.037730056658571993,
+        "contrast_sensitivity_range": [
+          5.204705354467662,
+          5.804719792877978
+        ],
+        "verdict": "exploratory consistency for this frozen direction only",
+        "initialization_split": {
+          "absolute_mean_difference": 0.06510665693323858,
+          "relative_to_reference_rms": 0.023419648974896002,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          7.07445954906379,
+          0.5556898842826316,
+          -0.27849122481384936
+        ],
+        "negative_filtered_moments": 1
+      },
+      "diagnostic_gate": "pass",
+      "reasons": [],
+      "swap_acceptance_by_edge": [
+        0.0842013888888889,
+        0.1310763888888889,
+        0.2265625,
+        0.2916666666666667,
+        0.3116319444444444
+      ]
+    },
+    {
+      "stage": "comparison ladder",
+      "batch": "coarse-B",
+      "sampler": "parallel-tempering SU2 heatbath",
+      "grid": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "beta": 2.2,
+      "spacings": [
+        "0.5",
+        "0.5",
+        "0.5",
+        "0.5"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 96,
+      "retained_per_chain": 96,
+      "thin": 2,
+      "chains": 8,
+      "seed_ids": [
+        11801396882390288630,
+        15674671675893796981,
+        13229831243052058121,
+        18218185375059006150,
+        4798127083043367015,
+        10341668303585547366,
+        18332428085069445105,
+        11677747139908393186
+      ],
+      "total_site_sweeps": 7077888,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 1.0010945974989,
+        "rank_folded_split_Rhat_action": 1.0024809286380647,
+        "late_minus_early_in_reference_rms": 0.0024768295664325236,
+        "ratio_jackknife_se": 0.011220882562037907
+      },
+      "holdout": {
+        "equal_time_reference": 7.752874079445891,
+        "later_pairing": 0.24406774083990873,
+        "ratio": 0.03148093704849036,
+        "contrast_sensitivity_range": [
+          5.337296366046678,
+          5.803879271442341
+        ],
+        "verdict": "exploratory consistency for this frozen direction only",
+        "initialization_split": {
+          "absolute_mean_difference": 0.10650659974073307,
+          "relative_to_reference_rms": 0.03825120797565475,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          7.165473212090241,
+          0.4823610703305861,
+          -0.2208613511907488
+        ],
+        "negative_filtered_moments": 1
+      },
+      "diagnostic_gate": "pass",
+      "reasons": [],
+      "swap_acceptance_by_edge": [
+        0.09288194444444445,
+        0.11197916666666667,
+        0.2126736111111111,
+        0.2907986111111111,
+        0.3020833333333333
+      ]
+    },
+    {
+      "stage": "comparison ladder",
+      "batch": "fine-A",
+      "sampler": "SU2 heatbath",
+      "grid": [
+        16,
+        8,
+        8,
+        8
+      ],
+      "beta": 2.46,
+      "spacings": [
+        "0.25",
+        "0.25",
+        "0.25",
+        "0.25"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 192,
+      "retained_per_chain": 96,
+      "thin": 2,
+      "chains": 8,
+      "seed_ids": [
+        10680739273057888745,
+        17557162696682164199,
+        14570712386991077795,
+        11845859451265714234,
+        2714391269403914724,
+        11355837652460605823,
+        521331281406997048,
+        15429011019203746351
+      ],
+      "total_site_sweeps": 25165824,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 1.8923167867661954,
+        "rank_folded_split_Rhat_action": 1.8001174293319124,
+        "late_minus_early_in_reference_rms": 0.010688496929528649,
+        "ratio_jackknife_se": 0.13321516209287998
+      },
+      "holdout": {
+        "equal_time_reference": 131260.4734763521,
+        "later_pairing": 109548.2494679226,
+        "ratio": null,
+        "contrast_sensitivity_range": [
+          -40913.12580635214,
+          18707.33708503512
+        ],
+        "verdict": "ungraded: hot/cold initialization split is large",
+        "initialization_split": {
+          "absolute_mean_difference": 379.1211532780287,
+          "relative_to_reference_rms": 1.046432052066168,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          -1654.4042253536609,
+          10154.120624473944,
+          9072.475131699146
+        ],
+        "negative_filtered_moments": 1
+      },
+      "diagnostic_gate": "ungraded",
+      "reasons": [
+        "rank_folded_split_Rhat_wall",
+        "rank_folded_split_Rhat_action",
+        "large hot/cold shift",
+        "ratio unresolved"
+      ]
+    },
+    {
+      "stage": "comparison ladder",
+      "batch": "fine-B",
+      "sampler": "SU2 heatbath",
+      "grid": [
+        16,
+        8,
+        8,
+        8
+      ],
+      "beta": 2.46,
+      "spacings": [
+        "0.25",
+        "0.25",
+        "0.25",
+        "0.25"
+      ],
+      "physical_extents": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "physical_loop_side": 1,
+      "physical_tau": 0.5,
+      "frozen_coefficients": [
+        0.8008507130576127,
+        0.4735327814340093,
+        0.3666126570407575
+      ],
+      "burn": 192,
+      "retained_per_chain": 96,
+      "thin": 2,
+      "chains": 8,
+      "seed_ids": [
+        7001147968005813877,
+        18240086575215253946,
+        15180067819276667628,
+        1742997129525384973,
+        1203178242525476971,
+        1763834757044556890,
+        4123839808542459631,
+        5331831962738835038
+      ],
+      "total_site_sweeps": 25165824,
+      "diagnostics": {
+        "rank_folded_split_Rhat_wall": 2.2450033129863542,
+        "rank_folded_split_Rhat_action": 1.6928473784051523,
+        "late_minus_early_in_reference_rms": 0.012763024420233013,
+        "ratio_jackknife_se": 0.07503836183597107
+      },
+      "holdout": {
+        "equal_time_reference": 94428.34556815536,
+        "later_pairing": 62938.31210660306,
+        "ratio": 0.6665192716013032,
+        "contrast_sensitivity_range": [
+          -6530.833360779368,
+          22296.7274998063
+        ],
+        "verdict": "ungraded: hot/cold initialization split is large",
+        "initialization_split": {
+          "absolute_mean_difference": 354.6945595741065,
+          "relative_to_reference_rms": 1.154259178859457,
+          "warning_threshold": 0.5,
+          "note": "heuristic diagnostic only; agreement does not certify equilibrium"
+        },
+        "vacuum_filter_empirical_moments": [
+          2407.020818325953,
+          18671.37567538915,
+          7864.7197452055225
+        ],
+        "negative_filtered_moments": 0
+      },
+      "diagnostic_gate": "ungraded",
+      "reasons": [
+        "rank_folded_split_Rhat_wall",
+        "rank_folded_split_Rhat_action",
+        "large hot/cold shift"
+      ]
+    }
+  ],
+  "decisions": {
+    "ordinary reruns": {
+      "coarse_gate": "ungraded",
+      "coarse_pair_difference": null,
+      "coarse_batches": [
+        "coarse-A-128",
+        "coarse-B-128",
+        "coarse-A-384",
+        "coarse-B-384"
+      ],
+      "coarse_repeated_burn": true,
+      "refinement_gate": "not run: no comparable coarse anchor",
+      "notes": "Heuristic equilibration gates, not certified mixing. Bare beta labels do not establish constant interacting physics. Finite periodic samples cannot decide Clay."
+    },
+    "ordinary longer restart": {
+      "coarse_gate": "ungraded",
+      "coarse_pair_difference": null,
+      "coarse_batches": [
+        "coarse-A-640",
+        "coarse-B-640"
+      ],
+      "coarse_repeated_burn": false,
+      "refinement_gate": "not run: no comparable coarse anchor",
+      "notes": "Heuristic equilibration gates, not certified mixing. Bare beta labels do not establish constant interacting physics. Finite periodic samples cannot decide Clay."
+    },
+    "comparison ladder": {
+      "coarse_gate": "pass",
+      "coarse_pair_difference": 0.006249119610081635,
+      "coarse_batches": [
+        "coarse-A-96",
+        "coarse-B-96"
+      ],
+      "coarse_repeated_burn": false,
+      "refinement_gate": "ungraded fine restart",
+      "notes": "Heuristic equilibration gates, not certified mixing. Bare beta labels do not establish constant interacting physics. Finite periodic samples cannot decide Clay.",
+      "fine_batches": [
+        "fine-A-192",
+        "fine-B-192"
+      ],
+      "fine_pair_difference": null
+    }
+  },
+  "total_site_sweeps": 96862208
+}

@@ -209,10 +209,14 @@ def run_from_args(a):
     if len(bins)>16 or len(set(bins))!=len(bins) or any(
         not all(-L//2<=n<L//2 for n,L in zip(bin_,shape[1:])) for bin_ in bins):
         raise ValueError("use up to 16 distinct principal momentum bins (-N/2 <= n < N/2)")
+    sampler=Wilson4D
+    if a.sampler=="heatbath":
+        from su2_heatbath import SU2Heatbath
+        sampler=SU2Heatbath
     means=[];raw=[];meta=[]
     for i,child in enumerate(np.random.SeedSequence(a.seed).spawn(ch)):
         seed=int(child.generate_state(1,dtype=np.uint64)[0])
-        w=Wilson4D(a.group,shape,a.beta,seed,a.step,i%2==0,beta_temporal=a.beta_temporal,beta_spatial=a.beta_spatial)
+        w=sampler(a.group,shape,a.beta,seed,a.step,i%2==0,beta_temporal=a.beta_temporal,beta_spatial=a.beta_spatial)
         m=np.zeros((len(bins),3),complex);r=np.zeros((len(lags),len(bins),3,3),complex)
         seen=0
         for j in range(a.sweeps):
@@ -250,7 +254,7 @@ def run_from_args(a):
         frozen={"bin":bins[j],"training_ratio":s,"orientation_coefficients":component(v),
                 "holdout":audit_fixed(means[cut:],raw[cut:],j,v,a.q,depth,[r["initialization"] for r in meta[cut:]]),
                 "pattern_recipe":"draw Re(coefficient[plane] * exp(-i k dot plaquette_center)); a common phase does not change the ratio"}
-    o={"kind":"empirical-collective-wilson","shape":shape,"group":w.group,**w.coupling_metadata(),
+    o={"kind":"empirical-collective-wilson","sampler":a.sampler,"shape":shape,"group":w.group,**w.coupling_metadata(),
        "spacing_spatial":str(dx),"spacing_temporal":str(dt),"physical_spatial_periods":[str(dx*n) for n in shape[1:]],
        "loop_side_cells":width,"physical_loop_side":str(dx*width),
        "euclidean_lag_cells":lags,"physical_lags":[str(dt*l) for l in lags],
@@ -269,6 +273,7 @@ def add_arguments(p):
     p.add_argument("--regression",action="store_true")
     p.add_argument("--shape",type=int,nargs=4,default=(8,4,4,4))
     p.add_argument("--group",choices=("SU2","SU3"),default="SU2")
+    p.add_argument("--sampler",choices=("metropolis","heatbath"),default="metropolis")
     p.add_argument("--spacing",type=F,default=F(1,2))
     p.add_argument("--spacing-temporal",type=F)
     p.add_argument("--tau",type=F,default=F(1))

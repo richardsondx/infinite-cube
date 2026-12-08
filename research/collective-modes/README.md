@@ -20,6 +20,9 @@ extent. The same physical width can be used on different meshes. Match
 the reported physical momentum, not the integer bin alone, if a box
 extent changes. Directional couplings are allowed, but a sequence of
 bare parameters does not establish a line of constant physics.
+For SU(2), `--sampler heatbath` uses the local Wilson conditional instead
+of Metropolis proposals. See the [independent restart ladder](../collective-ladder/)
+for comparisons and why a better sampler is not a mixing certificate.
 
 ## Measurement and guardrails
 

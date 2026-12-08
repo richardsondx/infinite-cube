@@ -1,0 +1,41 @@
+{
+  "gapped_control_all_depth_bound": "19/20",
+  "gapped_edge": "1/2",
+  "gapless_control_witnesses": [
+    {
+      "q": "3/4",
+      "lambda": "7/8",
+      "margin": "1/512"
+    },
+    {
+      "q": "15/16",
+      "lambda": "31/32",
+      "margin": "1/32768"
+    },
+    {
+      "q": "255/256",
+      "lambda": "511/512",
+      "margin": "1/134217728"
+    },
+    {
+      "q": "65535/65536",
+      "lambda": "131071/131072",
+      "margin": "1/2251799813685248"
+    },
+    {
+      "q": "4294967295/4294967296",
+      "lambda": "8589934591/8589934592",
+      "margin": "1/633825300114114700748351602688"
+    }
+  ],
+  "finite_twins_match": [
+    0,
+    12
+  ],
+  "thermal_control": {
+    "selected_vacuum_ratio": "1/2",
+    "finite_period_8_ratio": 0.9956507027896279,
+    "finite_period_64_ratio": 0.5000000000000007
+  },
+  "scope": "exact calibration models; not sampled Wilson evidence"
+}
