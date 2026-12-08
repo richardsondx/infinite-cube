@@ -1,0 +1,264 @@
+{
+  "provenance": "empirical-monte-carlo",
+  "status": "pipeline smoke only; no physical-scale tuning or selected vacuum; not a gap test",
+  "records": [
+    {
+      "stage": "coarse",
+      "model": "SU2",
+      "shape": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "spacing": 0.25,
+      "beta": 2.5,
+      "physical_lags": [
+        0,
+        0.5,
+        1.0
+      ],
+      "word_labels": [
+        "real:ww1-082db35147532159e8971321a2505b46b9803a6ef0d88e96153acd04fa410cf9",
+        "real:ww1-dc5e00ab6e859a65e3f114359befda153a282dcc414bf9b664f09eb34d6c92da",
+        "real:ww1-6d8ebebabc31958df6a0eadce1dba46c8ec3cbfc0fe974db093e368e4308fac6",
+        "real:ww1-a25f441e0e6fc4b53c050bf6bbd25ad733f4c9c5e3671907a90bc702a624df25",
+        "real:ww1-5aa5d860665cbdbc7928c7e2f844baf0df6021f092611f3a31d09c58a2a37713"
+      ],
+      "heldout_witness": {
+        "status": "held-out exploratory direction; not a certificate",
+        "train_numerical_rank": 3,
+        "train_discarded_dimensions": 2,
+        "train_negative_eigenvalues": 2,
+        "train_max_generalized_rayleigh": 1.3175849787440177,
+        "coefficients": [
+          -0.4141225130531381,
+          -0.6020793444489616,
+          -0.6401788853543564,
+          -0.14644250824007923,
+          0.18635609380235002
+        ],
+        "holdout_reference_norm_sq": 0.16223771202555048,
+        "holdout_later_pairing": 0.20351876007748235,
+        "holdout_fixed_direction_jackknife_covariance": [
+          [
+            0.007237739729604103,
+            -0.0028032685279931616,
+            -0.0024702593469233935
+          ],
+          [
+            -0.0028032685279931616,
+            0.0016535172800703772,
+            0.002235424103515738
+          ],
+          [
+            -0.0024702593469233935,
+            0.002235424103515738,
+            0.0041024466689756674
+          ]
+        ],
+        "holdout_ratio": 1.254447918036656
+      },
+      "gram_audit": {
+        "mode": "exploratory_float64",
+        "scope": "supplied finite matrices only; no rigorous certificate",
+        "q": 0.75,
+        "rtol": 1e-12,
+        "dimension": 5,
+        "common_entry_scale": 0.16605895098049142,
+        "retained_rank": 3,
+        "excluded_dimension": 2,
+        "G0_rank_threshold_scaled": 2.407837358384886e-12,
+        "checks": {
+          "G0": {
+            "min_eigenvalue_scaled": -0.37917419285941856,
+            "negative_eigenvalues_beyond_tolerance": 2,
+            "min_direction_euclidean_unit": [
+              -0.7143004697843144,
+              0.49284841507352983,
+              -0.24509518367152117,
+              0.42859109476650536,
+              -0.055796980682548604
+            ],
+            "min_direction_quadratic_form_scaled": -0.3791741928594183
+          },
+          "Gtau": {
+            "min_eigenvalue_scaled": -0.23408849887382754,
+            "negative_eigenvalues_beyond_tolerance": 2,
+            "min_direction_euclidean_unit": [
+              -0.1245899476521722,
+              -0.5968248190284559,
+              -0.3325282001064737,
+              0.6776553250662679,
+              0.2418382452776229
+            ],
+            "min_direction_quadratic_form_scaled": -0.23408849887382743
+          },
+          "qG0_minus_Gtau": {
+            "min_eigenvalue_scaled": -1.133847525406767,
+            "negative_eigenvalues_beyond_tolerance": 3,
+            "min_direction_euclidean_unit": [
+              -0.6773725452391115,
+              -0.28104060386840946,
+              -0.4705652969324175,
+              -0.4800281529110484,
+              -0.101606533595441
+            ],
+            "min_direction_quadratic_form_scaled": -1.1338475254067677
+          }
+        },
+        "Gtau_on_excluded_G0_directions_relative": 0.11969848885082086,
+        "excluded_cross_coupling_relative": 0.0710512810362421,
+        "excluded_internal_coupling_relative": 0.09905797408199822,
+        "generalized_max_on_retained": {
+          "eigenvalue": 2.2772152166356903,
+          "direction_euclidean_unit": [
+            0.24083349691860972,
+            0.5082508420166126,
+            -0.5856068378329686,
+            -0.47351852485500595,
+            0.34135779829054524
+          ],
+          "G0_quadratic_form_scaled": 0.05844129540224164,
+          "Gtau_quadratic_form_scaled": 0.13308340716988618,
+          "direct_rayleigh_quotient": 2.277215216635692
+        },
+        "comparison_certified": false,
+        "warnings": [
+          "Rank-truncated result excludes some directions; small Gram eigenvalues need not be exact zero.",
+          "Later form leaks onto numerically excluded initial directions; no full-space inference from retained generalized eigenvalues.",
+          "A negative direction was found beyond floating tolerance; use the supplied direction or exact input to verify it."
+        ]
+      }
+    },
+    {
+      "stage": "fine",
+      "model": "SU2",
+      "shape": [
+        16,
+        8,
+        8,
+        8
+      ],
+      "spacing": 0.125,
+      "beta": 2.5,
+      "physical_lags": [
+        0,
+        0.5,
+        1.0
+      ],
+      "word_labels": [
+        "real:ww1-082db35147532159e8971321a2505b46b9803a6ef0d88e96153acd04fa410cf9",
+        "real:ww1-dc5e00ab6e859a65e3f114359befda153a282dcc414bf9b664f09eb34d6c92da",
+        "real:ww1-6d8ebebabc31958df6a0eadce1dba46c8ec3cbfc0fe974db093e368e4308fac6",
+        "real:ww1-a25f441e0e6fc4b53c050bf6bbd25ad733f4c9c5e3671907a90bc702a624df25",
+        "real:ww1-5aa5d860665cbdbc7928c7e2f844baf0df6021f092611f3a31d09c58a2a37713"
+      ],
+      "heldout_witness": {
+        "status": "held-out exploratory direction; not a certificate",
+        "train_numerical_rank": 2,
+        "train_discarded_dimensions": 3,
+        "train_negative_eigenvalues": 3,
+        "train_max_generalized_rayleigh": 1.0447942216287864,
+        "coefficients": [
+          -0.44237459549181635,
+          -0.6184959209109866,
+          -0.41078896412327115,
+          -0.31945233746774165,
+          -0.3885487667215642
+        ],
+        "holdout_reference_norm_sq": 0.4749493713565236,
+        "holdout_later_pairing": 0.4841914799861309,
+        "holdout_fixed_direction_jackknife_covariance": [
+          [
+            0.002748595916889726,
+            0.0013593893275039466,
+            0.0016238410183441005
+          ],
+          [
+            0.0013593893275039466,
+            0.0007588289342305839,
+            0.0009133966003470144
+          ],
+          [
+            0.0016238410183441005,
+            0.0009133966003470144,
+            0.0011782251382727615
+          ]
+        ],
+        "holdout_ratio": 1.0194591448836126
+      },
+      "gram_audit": {
+        "mode": "exploratory_float64",
+        "scope": "supplied finite matrices only; no rigorous certificate",
+        "q": 0.75,
+        "rtol": 1e-12,
+        "dimension": 5,
+        "common_entry_scale": 0.12841637570356035,
+        "retained_rank": 3,
+        "excluded_dimension": 2,
+        "G0_rank_threshold_scaled": 3.454071148923867e-12,
+        "checks": {
+          "G0": {
+            "min_eigenvalue_scaled": -0.45420837131727815,
+            "negative_eigenvalues_beyond_tolerance": 2,
+            "min_direction_euclidean_unit": [
+              -0.7643955202151218,
+              0.6203924854105668,
+              0.15783959475916495,
+              -0.055213786952092905,
+              0.05339244120495654
+            ],
+            "min_direction_quadratic_form_scaled": -0.4542083713172776
+          },
+          "Gtau": {
+            "min_eigenvalue_scaled": -0.33858198004716006,
+            "negative_eigenvalues_beyond_tolerance": 2,
+            "min_direction_euclidean_unit": [
+              0.3474515222546948,
+              0.6902836145880542,
+              -0.4581866181665038,
+              -0.39711774043822085,
+              -0.187479316929974
+            ],
+            "min_direction_quadratic_form_scaled": -0.3385819800471596
+          },
+          "qG0_minus_Gtau": {
+            "min_eigenvalue_scaled": -1.0661941695214905,
+            "negative_eigenvalues_beyond_tolerance": 3,
+            "min_direction_euclidean_unit": [
+              -0.09526253825046499,
+              -0.5905852714549717,
+              -0.6305437961325002,
+              -0.2899052805637903,
+              -0.4006289248251825
+            ],
+            "min_direction_quadratic_form_scaled": -1.0661941695214907
+          }
+        },
+        "Gtau_on_excluded_G0_directions_relative": 0.12937958696893273,
+        "excluded_cross_coupling_relative": 0.06673720584379647,
+        "excluded_internal_coupling_relative": 0.12049045966779949,
+        "generalized_max_on_retained": {
+          "eigenvalue": 3.358484393266279,
+          "direction_euclidean_unit": [
+            0.005754373210852177,
+            -0.22246586204664218,
+            0.5337066564513221,
+            -0.7552777471239135,
+            0.3085264283197971
+          ],
+          "G0_quadratic_form_scaled": 0.044310047896381745,
+          "Gtau_quadratic_form_scaled": 0.14881460432487958,
+          "direct_rayleigh_quotient": 3.358484393266283
+        },
+        "comparison_certified": false,
+        "warnings": [
+          "Rank-truncated result excludes some directions; small Gram eigenvalues need not be exact zero.",
+          "Later form leaks onto numerically excluded initial directions; no full-space inference from retained generalized eigenvalues.",
+          "A negative direction was found beyond floating tolerance; use the supplied direction or exact input to verify it."
+        ]
+      }
+    }
+  ]
+}

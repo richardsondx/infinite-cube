@@ -168,10 +168,13 @@ def main(argv=None):
     ba.add_argument('--per-config',type=int,default=16)
     wi=sub.add_parser('wilson',help='one finite fixed-physical-time Wilson study')
     wi.add_argument('study_args',nargs=argparse.REMAINDER,help='pass Wilson arguments after --, or use wilson_study.py')
+    sub.add_parser('word-study',help='sample a full centered Gram matrix on a finite local-word family')
+    sub.add_parser('gram-audit',help='audit a Gram inequality and look for hidden directions')
     av=list(sys.argv[1:] if argv is None else argv)
-    if av[:1]==['wilson']:
-        agent=importlib.import_module('wilson_study')
-        parser=argparse.ArgumentParser(prog="infinite-cube wilson",description=agent.__doc__)
+    if av and av[0] in {'wilson','word-study','gram-audit'}:
+        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit'}[av[0]]
+        agent=importlib.import_module(engine)
+        parser=argparse.ArgumentParser(prog=f'infinite-cube {av[0]}',description=agent.__doc__)
         agent.add_arguments(parser)
         args=parser.parse_args(av[2:] if av[1:2]==['--'] else av[1:])
         val=agent.run_from_args(args)

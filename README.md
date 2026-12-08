@@ -58,6 +58,23 @@ Edit the [example manifest](examples/refinement-smoke.json) to vary groups, mesh
 
 **How to read results:** Euclidean action is not quantum energy. Monte Carlo sweeps are not physical time. Finite periodic covariance is not selected-vacuum covariance, and equal bare couplings do not match physical scales. An unresolved signal stays **ungraded**.
 
+## Audit a family of states, not just one observable
+
+The word study builds a finite dictionary of local gauge-invariant loop words. It measures the full matrices of connected pairings at two fixed physical lags, including off-diagonal terms. A candidate direction is selected on training chains and evaluated on disjoint chains. That avoids declaring a noisy combination slow simply because we optimized it on the same samples.
+
+~~~sh
+python infinite_cube.py word-study --count 5 --out local-results/word-gram.json
+python infinite_cube.py gram-audit local-results/word-gram.json --q 3/4
+python infinite_cube.py gram-audit --control near-null
+sh research/dense-continuum/run-smoke.sh
+~~~
+
+The [two-mesh word smoke test](results/word_refinement_smoke.json) preserved the physical lags but did not resolve the comparison. Both held-out point ratios exceeded 1; that is a diagnostic to check noise, finite regulator, and equilibration, not evidence for a slow physical state. The exact near-null control shows why per-observable tests and discarded numerical directions can miss a state: individual quotients are near 1/4, but the hidden direction has quotient 1.
+
+- [Dense-state specification](research/dense-continuum/dense-states.md): how to define a countable exhaustion and why one common strict Gram bound, on every finite span after the correct limits, suffices. It also exhibits a genuinely gapped model where the microscopic second-moment criterion degenerates for mixtures of soft and high-energy components. Use that criterion only for controlled subfamilies.
+- [Continuum construction gates](research/dense-continuum/continuum-gates.md): separate compactness and consistency from the near-collision estimates and contact terms required for reconstruction. Matching separated samples is not enough.
+- **Exact mode** checks supplied real-rational matrices and their null directions. If a JSON input has separately justified relative Loewner error bounds, include them under **relative_errors** with **G0** and **Gtau** entries to check the reserved margin. Monte Carlo input is rejected by exact mode. Neither mode supplies physical input error bounds or certifies infinitely many untested states.
+
 ## Reproduce or extend the work
 
 - [100 graded research probes](research/100-probes.md), with analytical controls, executed checks, and open questions labeled separately.
