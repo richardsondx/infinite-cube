@@ -32,6 +32,10 @@ The display uses $u_i=(2/\pi)\arctan(x_i/\ell)$ on each spatial coordinate. No f
 
 The [refinement bridge](research/refinement-bridge/bridge.md) reduces one possible route to a precise test: control the second moment of the short-time transfer defect relative to the square of the first. The required Wilson estimate is still open. Even proving it for elementary plaquette sums would not settle the full spectrum. Showing one continuum construction is gapless would not rule out every admissible construction for that group. [Official Clay statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
+### A volume-uniform Wilson control
+
+On an actual anisotropic SU(2) Wilson lattice with fixed spatial mesh and sufficiently small **nonzero spatial interaction per physical time**, a temporal-block argument gives one bound for **every** spatial box and every temporal refinement. At one physical time unit, the centered transfer norm is at most $e^{-1/258}$. This removes the volume penalty for that regime without scaling the interaction down with the size of the box. Spatial refinement and the isotropic weak-coupling trajectory remain open. [Read the proof and reproduction check](research/volume-uniform-thermal/README.md).
+
 ## Run a study
 
 Requires Python 3. Run these commands from the repo root:
