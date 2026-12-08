@@ -129,6 +129,8 @@ Run `python infinite_cube.py block-screen --separator-control` to test whether a
 
 [Long-time trace tests](research/long-time-trace/README.md) use polynomial time filters to test positive-energy bands. The [Ward estimate](research/long-time-trace/ward-infrared.md) suppresses low-mass trace weight, without excluding it.
 
+[Spacelike trace checker](research/spacelike-trace/README.md): a contact-cancelling spectral-band test with finite-annulus error bounds.
+
 ## Test the physical block cover
 
 [Hard-tile and overlapping-cover controls](research/physical-cover/README.md) separate a real gap from failure of the proposed block inequality. Both finite Wilson estimates and their cutoff dependence are explicit.
