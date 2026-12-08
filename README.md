@@ -123,6 +123,8 @@ Run `python infinite_cube.py block-screen --separator-control` to test whether a
 
 [Pin-release probes](research/pin-release/README.md) show why freezing microscopic neighbors can erase a fluctuation even in a massive theory. The free-field control switches to overlapping blocks of fixed physical size; the interacting Wilson estimate is still open.
 
+[Paired-future certificate](research/paired-future/README.md): exact variance comparisons for a squared SU(2) loop, including an isotropic Wilson cutoff pass and a continuum-matching guard.
+
 ## Test the physical block cover
 
 [Hard-tile and overlapping-cover controls](research/physical-cover/README.md) separate a real gap from failure of the proposed block inequality. Both finite Wilson estimates and their cutoff dependence are explicit.
