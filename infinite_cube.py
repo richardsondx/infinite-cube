@@ -172,6 +172,7 @@ def main(argv=None):
     sub.add_parser('paired-future',help='certify paired-future variance from exact Gram enclosures')
     sub.add_parser('block-screen',help='check finite-law block screening and variance factorization')
     sub.add_parser('vacuum-audit',help='check externally bounded periodic-to-vacuum errors')
+    sub.add_parser('periodic-wrap',help='bound wraparound in a finite periodic correlation test')
     sub.add_parser('spectral-ledger',help='audit conditional spectral moment evidence and exact edge controls')
     sub.add_parser('physical-loop-study',help='audit matched physical loops on a series of finer grids')
     sub.add_parser('word-study',help='sample a full centered Gram matrix on a finite local-word family')
@@ -181,8 +182,8 @@ def main(argv=None):
     sub.add_parser('isotropic-block-bound',help='check a weak-isotropic rough-block transfer estimate')
     sub.add_parser('random-lag-bound',help='audit the exact SU(2) anisotropic repeated-visit certificate')
     av=list(sys.argv[1:] if argv is None else argv)
-    if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge','pinned-bridge','random-lag-bound','isotropic-block-bound','physical-loop-study','spectral-ledger','collective-study','vacuum-audit','block-screen','paired-future'}:
-        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge','pinned-bridge':'pinned_bridge','random-lag-bound':'random_lag_bound','isotropic-block-bound':'isotropic_block_bound','physical-loop-study':'physical_loop_study','spectral-ledger':'spectral_ledger','collective-study':'collective_study','vacuum-audit':'vacuum_audit','block-screen':'block_screen','paired-future':'paired_future'}[av[0]]
+    if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge','pinned-bridge','random-lag-bound','isotropic-block-bound','physical-loop-study','spectral-ledger','collective-study','vacuum-audit','block-screen','paired-future','periodic-wrap'}:
+        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge','pinned-bridge':'pinned_bridge','random-lag-bound':'random_lag_bound','isotropic-block-bound':'isotropic_block_bound','physical-loop-study':'physical_loop_study','spectral-ledger':'spectral_ledger','collective-study':'collective_study','vacuum-audit':'vacuum_audit','block-screen':'block_screen','paired-future':'paired_future','periodic-wrap':'periodic_wrap'}[av[0]]
         agent=importlib.import_module(engine)
         parser=argparse.ArgumentParser(prog=f'infinite-cube {av[0]}',description=agent.__doc__)
         agent.add_arguments(parser)

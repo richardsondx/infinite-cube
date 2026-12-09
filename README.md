@@ -178,6 +178,14 @@ Run `python infinite_cube.py block-screen --separator-control` to test whether a
 
 [Hard-tile and overlapping-cover controls](research/physical-cover/README.md) separate a real gap from failure of the proposed block inequality. Both finite Wilson estimates and their cutoff dependence are explicit.
 
+## Audit wraparound in periodic correlations
+
+`python infinite_cube.py periodic-wrap examples/periodic-wrap-inconclusive.json`
+bounds backward-time contamination for a supplied finite signed-correlation
+enclosure. An unresolved sign stays **inconclusive**. See the
+[periodic wraparound audit](research/periodic-wraparound/README.md) for inputs
+and scope; this does not certify a mass gap.
+
 ## Citing the project
 
 Cite the software and research toolkit as:

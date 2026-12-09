@@ -1,0 +1,11 @@
+{
+  "kind": "periodic-wraparound-v1",
+  "scope": "finite_control",
+  "steps": {
+    "circumference": 30, "active_slab": 1, "forward_gap": 2,
+    "adjoint_gap": 3, "difference_shift": 2, "lag": 2
+  },
+  "q_squared": "3/4",
+  "adjoint_correlation_upper": "1",
+  "signed_contrast": ["1/100", "1/50"]
+}
