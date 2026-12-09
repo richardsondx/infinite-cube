@@ -32,6 +32,12 @@ The display uses $u_i=(2/\pi)\arctan(x_i/\ell)$ on each spatial coordinate. No f
 | Does a finite-grid decay certificate survive reconstruction? | Not automatically. A [bare SU(2) square loop](research/paired-future/README.md) passed a fixed-physical-time variance test on finite isotropic Wilson lattices. Its equal-time norm stayed positive while its positive-time overlap vanished under refinement. | This packet does not survive as the same nonzero, strongly continuous continuum state. Its fast decay is not evidence for a mass gap. |
 | Can a renormalized probe survive and pass the test? | Yes for one [positive-time-smeared local stress trace](research/selected-trace-packet/README.md): using the assessed trace law, we certified a nonzero reflected norm and a strict short-time margin on the same selected continuum state. | This controls one packet at one short lag, not its long-time lower spectral edge or the full theory. |
 
+### What the newer checks distinguish
+
+- **Vacuum evidence versus periodic data.** A periodic time box can show a slow transition between two excited levels even in a theory with a gapped vacuum. The resulting short-time moments can satisfy the usual positivity checks. A verified boundary-to-vacuum error is a separate input, not something the spectral checker can infer from a fit.
+- **One past versus two endpoints.** The one-past variance reserve measures what remains unpredictable after conditioning on the past. Two endpoints can reveal much more: an exact gapped control has a two-endpoint reserve tending to zero. A failed two-endpoint test rejects that sufficient route, not a mass gap.
+- **Connected finite models versus physical refinement.** A boundary comparison on two connected open SU(2) Wilson plaquettes can certify a time-boundary budget without assuming a spectral gap. The sufficient time depth grows sharply with weaker coupling. This is a finite benchmark, not a uniform bound for growing physical blocks.
+
 **What would move the proof forward?** Prove one common decay bound at fixed physical time for all combinations in a dense family, along an actual weak-isotropic Wilson trajectory as the grid gets finer and the box grows. Match the renormalized observables and the limiting correlations to the **same** nontrivial reconstructed theory. For Clay, this has to work for every compact simple gauge group, with a positive constant allowed to depend on the group. No such bound has been established here. [Official Clay statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
 
 The [short-time controls](research/short-time-obstruction/README.md) explain why matching finitely many initial lattice steps is insufficient. The [two-moment bridge](research/refinement-bridge/bridge.md) remains a possible tool on controlled subfamilies, not a general dense-state criterion. In the other direction, gaplessness of one construction alone would not rule out a different admissible gapped construction.
@@ -82,6 +88,19 @@ This manifest tests two meshes in SU(2) and SU(3) with the same declared physica
 | [Long-time trace checker](research/long-time-trace/README.md): `python research/long-time-trace/hankel_check.py --control` | Combine time-shifted states to expose low positive-energy weight; remove zero-energy weight before checking. |
 | [Spacelike trace tests](research/spacelike-trace/README.md): `python research/spacelike-trace/check.py --control` and `python research/spacelike-trace/radial_enclose.py --control` | Test a low-mass band without fitting a long-time tail, and enclose the signed radial integral from rigorous input intervals. |
 | [Phase filter](research/phase-filter/README.md) and [common-phase test](research/common-phase/README.md): `python research/phase-filter/check.py --control` and `python research/common-phase/check.py --control` | Budget phase-selection error and check whether several finite criteria hold in the same phase. The controls do not select a Wilson phase. |
+
+### How to audit proof evidence
+
+Keep four checks separate. A missing entry is **open**, not a failed experiment and not a pass.
+
+| Check | What must be supplied |
+|---|---|
+| Vacuum boundary | The actual transfer, geometry, lag, and an independently justified bound on finite-time bias. |
+| Physical matching | The same physical time, spatial support, volume, observable normalization, and phase assignment along the declared refinement sequence. Equal bare couplings are not enough. |
+| State coverage | A nonnull tested span, with a separate bound on the omitted complement if claiming more than the tested span. |
+| Spectral margin | One common positive margin on every fixed finite span of a dense family in the identified continuum theory. |
+
+For the one-past test, let $G$ be the Gram form of centered states and $C(2t)$ their pairing after twice a fixed physical time $t$. The sufficient all-state inequality is $G-C(2t)\succeq cG$, with the same $c>0$ on every span in that theory. It implies an energy floor of $-\log(1-c)/(2t)$. A finite positive margin, a successful report, and a continuum construction are different things.
 
 The simulation commands produce estimates, not rigorous error enclosures. The checkers certify only what follows from the exact inputs, assumptions, and model named in each report.
 
