@@ -1,0 +1,5 @@
+4 0.0391168691 -0.452892870 second eigenvalue ratio, signed opposite/same mark ratio
+16 0.0311883988 -0.488353165 second eigenvalue ratio, signed opposite/same mark ratio
+64 0.0298407828 -0.497248561 second eigenvalue ratio, signed opposite/same mark ratio
+256 0.0295362293 -0.499321293 second eigenvalue ratio, signed opposite/same mark ratio
+1024 0.0294618801 -0.499830883 second eigenvalue ratio, signed opposite/same mark ratio

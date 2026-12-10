@@ -31,6 +31,8 @@ The display uses $u_i=(2/\pi)\arctan(x_i/\ell)$ on each spatial coordinate. No f
 | Can the screening test falsely pass? | **Yes.** An exact control loses 99% of its fluctuation just by revealing the separator; the future then forgets 100% of the tiny remainder. Another control passes both single-probe tests while exposing a joint observable completely. The CLI checks both stages on the same law and reports a failing combination. | Exact finite input only. Sampled or coarsened Wilson walls are not certificates. [Paired audit and controls](research/block-screen/README.md#padded-separators-test-retention-and-screening-together). |
 | Does a finite-grid decay certificate survive reconstruction? | Not automatically. A [bare SU(2) square loop](research/paired-future/README.md) passed a fixed-physical-time variance test on finite isotropic Wilson lattices. Its equal-time norm stayed positive while its positive-time overlap vanished under refinement. | This packet does not survive as the same nonzero, strongly continuous continuum state. Its fast decay is not evidence for a mass gap. |
 | Can a renormalized probe survive and pass the test? | Yes for one [positive-time-smeared local stress trace](research/selected-trace-packet/README.md): using the assessed trace law, we certified a nonzero reflected norm and a strict short-time margin on the same selected continuum state. | This controls one packet at one short lag, not its long-time lower spectral edge or the full theory. |
+| What changes when Wilson squares share links? | In the [released open-cube calculation](research/released-wilson-cubes/README.md), the exact fixed-box weak-coupling spectrum has a collective mode whose gap in lattice units shrinks with the width. | Weak coupling is taken first at fixed cell count. This is not tuned physical refinement. |
+| Can one finite-volume check cover all physical states? | The [doubled-period bound](research/doubled-period/README.md) uses the same-law ratio $Z(2t)/Z(t)^2$. A ratio above $5/9$ bounds the non-vacuum squared-norm retention at time $t$ by $1/4$. The certificate passes on two released SU(2) squares at $\beta=2$ and eight time steps. | Exact connected-patch result. No uniform tuned-refinement or growing-volume bound. |
 
 ### What the newer checks distinguish
 
@@ -59,6 +61,19 @@ python infinite_cube.py campaign examples/refinement-smoke.json --out local-resu
 ~~~
 
 This manifest tests two meshes in SU(2) and SU(3) with the same declared physical spacetime extents and observation times. The [four completed smoke runs](results/refinement_smoke_summary.json) verify that the pipeline works. They did not resolve the refinement test or calibrate a physical continuum scale.
+
+### Reproduce the Forge checks
+
+~~~sh
+python research/released-wilson-cubes/check.py
+(cd research/doubled-period && python probes.py)
+python research/doubled-period/fiber_budget.py
+~~~
+
+The [instrument inventory](research/doubled-period/INSTRUMENTS.md) separates
+certified arithmetic from numerical calibrations and missing Wilson inputs.
+The [midpoint-fiber bound](research/doubled-period/fiber-budget.md) specifies
+what a coarse model must certify about discarded states.
 
 ### Visualization and simulations
 
