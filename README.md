@@ -6,7 +6,7 @@ The picture fits on a screen. The physical lattice has no outer wall.
 
 ![The Infinite Cube shows paths toward a face, an edge, and a corner. The adjacent plot shows how widening a free packet exposes the difference between massive and massless models.](./Infinite%20Cube.png)
 
-[Try the cube](#try-the-cube) · [What we found](#what-we-found) · [Run a study](#run-a-study)
+[Try the cube](#try-the-cube) · [What we found](#what-we-found) · [Run a study](#run-a-study) · [Choose a tool](.agents/skills/yang-mills-toolchain/SKILL.md)
 
 > **Status:** Research toolkit. This project does not prove or disprove the Clay problem. The coordinate map is standard; the contribution is the visualization, controls, and testable research it supports.
 
