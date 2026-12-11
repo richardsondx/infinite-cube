@@ -34,6 +34,8 @@ The display uses $u_i=(2/\pi)\arctan(x_i/\ell)$ on each spatial coordinate. No f
 | What changes when Wilson squares share links? | In the [released open-cube calculation](research/released-wilson-cubes/README.md), the exact fixed-box weak-coupling spectrum has a collective mode whose gap in lattice units shrinks with the width. | Weak coupling is taken first at fixed cell count. This is not tuned physical refinement. |
 | Can one finite-volume check cover all physical states? | The [doubled-period bound](research/doubled-period/README.md) uses the same-law ratio $Z(2t)/Z(t)^2$. A ratio above $5/9$ bounds the non-vacuum squared-norm retention at time $t$ by $1/4$. The certificate passes on two released SU(2) squares at $\beta=2$ and eight time steps. | Exact connected-patch result. No uniform tuned-refinement or growing-volume bound. |
 
+| Can a return test see the slowest finite-grid excitation? | The [three-return criterion](research/wilson-seam-returns/README.md) recovers the slowest transfer ratio from the long-time rate of three consecutive marked returns, without separately computing the vacuum eigenvalue. | Requires arbitrarily long returns on the same finite Wilson law. The accumulated seam change has no verified uniform bound along refinement. |
+
 ### What the newer checks distinguish
 
 - **Vacuum evidence versus periodic data.** A periodic time box can show a slow transition between two excited levels even in a theory with a gapped vacuum. The resulting short-time moments can satisfy the usual positivity checks. A verified boundary-to-vacuum error is a separate input, not something the spectral checker can infer from a fit.
