@@ -1,6 +1,7 @@
 # Forge probe on the probe 9 leaf: what Astra proved, what is missing
 
-**Status:** new note, branch `probe/forge-astra-wilson-response` only. Not merged.
+**Status:** new note, first written on branch `probe/forge-astra-wilson-response`,
+renamed to this lowercase name to match the repo's file pattern, then merged to main.
 The campaign count in the LEDGER is unchanged. No earlier note was edited.
 **Verdict on the parent problem:** unchanged. Neither a proof nor a disproof
 of the Yang-Mills mass gap, and no part of the Clay statement is closed.
@@ -100,7 +101,7 @@ Run from a machine with the two repositories and an OpenRouter account:
 ```sh
 git clone git@github.com:richardsondx/infinite-cube.git
 cd infinite-cube
-git checkout probe/forge-astra-wilson-response   # this note's branch
+git checkout main   # this note is merged on main
 python3 research/released-wilson-cubes/check.py
 python3 research/wilson-seam-returns/return_control.py
 ```
