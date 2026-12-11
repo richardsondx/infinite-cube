@@ -205,6 +205,10 @@ enclosure. An unresolved sign stays **inconclusive**. See the
 [periodic wraparound audit](research/periodic-wraparound/README.md) for inputs
 and scope; this does not certify a mass gap.
 
+## Contribute
+
+For a reusable instrument, visualization, or approved public research note, start with [CONTRIBUTING.md](CONTRIBUTING.md). Agents should read [AGENTS.md](AGENTS.md) first. Unpublished campaign evidence belongs in the authorized private notebook, not in this public repo.
+
 ## Citing the project
 
 Cite the software and research toolkit as:
