@@ -62,7 +62,7 @@ def certify(packet, eta):
         "physical_or_continuum_certified": False,
         "status": "uncertified",
     }
-    if packet.get("kind") == "wilson-interface-empirical-v1":
+    if packet.get("kind") in ("wilson-interface-empirical-v1","wilson-interface-stationary-diagnostic-v1"):
         return dict(answer, reason="raw empirical captures cannot certify a threshold")
     provenance = packet.get("error_provenance")
     if (packet.get("rigorous") is not True or not isinstance(provenance, str)

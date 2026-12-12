@@ -35,3 +35,15 @@ A synthetic regression (not Wilson) certifies that the coordinate tests pass whi
 ```sh
 python infinite_cube.py interface-variance certify examples/interface-collective-control.json
 ```
+
+
+## Avoid nested warm-up when looking for one-sided bounds
+
+```sh
+python infinite_cube.py interface-variance stationary --beta 2 --horizons 1 4 12 \
+  --frozen 1 1 -0.5
+```
+
+Condition on the same exterior and let P be a masked heat-bath sweep followed by its reverse. Each update layer is a conditional-expectation projection; the palindrome is a positive reversible contraction. **If the starting configuration has the equilibrium Wilson law**, it is already stationary under this conditional kernel. Half the difference Gram after k paired sweeps estimates ⟨F,(I−P^k)F⟩. In exact expectation these matrices are increasing and bounded above by the true full-refresh covariance. There is no inner warm-up to certify. A short trajectory still gives only a lower bound, not the full conditional variance.
+
+An upper form is the second moment about any predictor measurable in the outside links. This command fits a regression from the discovery split using only visible marks and computes its error on a separate holdout. Apply both constructions to the reference update and each block, then sum the block forms. For a rigorous pass compare D lower against G upper. For a rigorous refusal compare D upper against G lower in a fixed positive-norm direction. The available output is empirical: the outer law and the error bars are not certified, and finite-sample matrix differences may disagree with their sign in expectation. Do not infer a violation from such a discrepancy.

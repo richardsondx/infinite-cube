@@ -6,6 +6,7 @@ from decimal import Decimal
 from fractions import Fraction
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -73,11 +74,11 @@ def features(links, words):
     return np.array([a,b,a*b] + (traces[2:]+[traces[2]*traces[3]] if len(traces) == 4 else []))
 
 
-def masked_sweep(lattice, mask):
+def masked_sweep(lattice, mask, reverse=False):
     # Same link heat bath as SU2Heatbath.sweep(), restricted to frozen pins.
-    for mu in range(4):
+    for mu in (range(3,-1,-1) if reverse else range(4)):
         links = lattice.links[...,mu,:,:]
-        for parity in lattice._parities:
+        for parity in (lattice._parities[::-1] if reverse else lattice._parities):
             sel = mask & parity
             if not sel.any():
                 continue
@@ -153,8 +154,13 @@ def capture(*, shape, block, width, spacing, beta, seed, samples, burn, thin, in
 
 
 def cli(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["stationary"]:
+        from stationary_interface import cli as stationary_cli
+        return stationary_cli(argv[1:])
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="cmd",required=True)
+    sub.add_parser("stationary",help="audit stationary heat-bath energy and regression bounds")
     sim=sub.add_parser("capture")
     for field,default in (("shape",(2,4,2,2)),("block",(2,2,2,2))):
         sim.add_argument("--"+field,nargs=4,type=int,default=default)
