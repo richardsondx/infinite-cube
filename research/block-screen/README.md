@@ -262,3 +262,29 @@ separator distribution from two unnormalized slabs glued together. In density
 notation the correct resampled endpoint density integrates
 $p(x,w)p(y,w)/p(w)$ over $w$, omitting zero-mass support. This is a
 conditional reduction, not a bound on $r$ or $b$ in weak-isotropic Wilson.
+
+## Search the full finite transfer
+
+```sh
+python infinite_cube.py block-screen examples/collective-slow.json
+```
+
+Add an optional `positive_energy_q` between zero and one to an exact
+stationary joint law. With $P=\mathrm{diag}(\pi)$, joint table $J$ and
+$T=P^{-1}J$, the checker tests
+$(I-T)^T(qP-J)(I-T)\succeq0$ independently of the color bounds.
+Reversibility makes the range of $I-T$ the orthogonal complement of
+**all** stationary directions in the physical weighted norm.
+A negative direction gives a state in this range. One further transfer
+step suppresses faster components. Positivity of the spectrum ensures
+the Rayleigh quotient cannot decrease. The report includes the squared
+norm, quotient and normalized defect for direct verification.
+
+In the supplied two-bit table each bit alone has zero time correlation.
+Parity has transfer quotient $49/50$ and normalized defect $1/50$.
+The example is synthetic. A coarse observation can hide other modes.
+A pass on a projected table alone cannot bound the full Wilson transfer.
+For a refinement study, compare the same physical lag, preserve the
+stationary law and justify the lift of each observable to the original
+space. Track the norm and all mixed overlaps under refinement before
+drawing conclusions about a continuum state.

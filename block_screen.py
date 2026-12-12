@@ -61,6 +61,34 @@ def squared_norm_at_most(rows,rho2):
     return _psd_exact(minus(scale(rho2,v),g))
 
 
+def positive_energy_test(states, J, q):
+    """Compare T to q on range(I-T), excluding every stationary direction."""
+    if not 0 < q < 1:
+        raise ValueError("positive_energy_q must lie strictly between zero and one")
+    p = list(map(sum, J))
+    n = len(p)
+    columns = [[F(i == j) - J[i][j]/p[i] for i in range(n)] for j in range(n)]
+    form = minus(scale(q, diagonal(p)), J)
+    images = [[sum(a*b for a, b in zip(row, v)) for row in form] for v in columns]
+    compressed = [[sum(a*b for a, b in zip(v, w)) for w in images] for v in columns]
+    audit = _psd_exact(compressed)
+    result = {"q": str(q), "nonstationary_space_nonzero": any(map(any, columns)),
+              "all_nonstationary_ratios_at_most_q": audit["psd"]}
+    if not audit["psd"]:
+        coeff = list(map(frac, audit["negative_witness"]))
+        v = [sum(a*b for a, b in zip(row, coeff)) for row in zip(*columns)]
+        # One transfer step suppresses faster modes and preserves range(I-T).
+        v = [sum(a*b for a, b in zip(row, v))/w for row, w in zip(J, p)]
+        radius = max(map(abs, v))
+        v = [x/radius for x in v]
+        ratio = witness_ratio(states, J, v)
+        assert q < ratio < 1
+        result.update(state_values=list(map(str, v)),
+                      norm_squared=str(sum(w*x*x for w, x in zip(p, v))),
+                      transfer_quotient=str(ratio), normalized_defect=str(1-ratio))
+    return result
+
+
 def grade(data):
     if not isinstance(data,dict) or data.get("kind")!="exact-stationary-joint-law":
         raise ValueError("supply an exact-stationary-joint-law; sampled Wilson tables are not proof inputs")
@@ -141,6 +169,8 @@ def grade(data):
                 "conditional_transfer_norm_squared_upper":str(conditional) if conditional is not None else None,
                 "note":"The tool does not infer an actual relative law bound from samples."}
     return {"scope":"finite supplied joint law only; no reconstruction or statement about actual continuum Wilson",
+            "positive_energy_test":(positive_energy_test(states, J, frac(data["positive_energy_q"]))
+                                    if "positive_energy_q" in data else None),
             "overlapping_colors":sum(map(len,cover))>d,
             "dynamic_screening_verified":all_pass,"colors":outputs,"static_factorization":stat,
             "certified_transfer_norm_squared_upper":str(norm2) if norm2 is not None else None,

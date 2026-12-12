@@ -216,6 +216,18 @@ The [input contract](EXPORT.md) also covers reflected scalar queries with `--pla
 
 ## Audit candidate spectral witnesses
 
+### Test a proposed decay bound or search for a slow state
+
+Run these exact synthetic examples from the repository root.
+
+```sh
+python infinite_cube.py spectral-ledger doubling examples/doubling.json --A 2 --B 1
+python research/long-time-trace/hankel_check.py --manifest examples/hankel-uniform.json --degree 2 --search-bits 10
+python infinite_cube.py block-screen examples/collective-slow.json
+```
+
+The [doubling test](research/spectral-ledger/doubling.md) checks a proposed bound on successive time scales. The [Hankel search](research/long-time-trace/README.md) finds positive-energy spectral weight below an energy threshold. The [block test](research/block-screen/README.md#search-the-full-finite-transfer) recovers a collective slow state. Each tool reports the scope of its evidence. None verifies the continuum reconstruction or proves a uniform Wilson estimate.
+
 `python infinite_cube.py spectral-ledger twins --depth 12` runs an exact control with identical finite moments and opposite spectral edges. [The spectral ledger](research/spectral-ledger/README.md) separates the continuum proof target from what a finite CLI run can establish.
 
 ## Scan collective modes by momentum

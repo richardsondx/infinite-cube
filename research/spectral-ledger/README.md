@@ -140,3 +140,5 @@ The two prerequisites for a Clay verdict remain distinct: construct and
 identify a nontrivial admissible continuum theory for each compact simple
 gauge group, then prove the positive spectral edge bound on that same
 construction. See the [official problem statement](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf).
+
+See the [time-doubling test](doubling.md) for a conditional tail bound and its Lean check.

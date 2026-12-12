@@ -9,6 +9,20 @@ from block_screen import controls,grade,product_law
 
 
 class BlockScreenTests(unittest.TestCase):
+    def test_collective_mode_and_multiple_stationary_states(self):
+        path = Path(__file__).parent / "examples/collective-slow.json"
+        data = json.loads(path.read_text())
+        result = grade(data)["positive_energy_test"]
+        self.assertEqual(result["transfer_quotient"], "49/50")
+        self.assertEqual(result["normalized_defect"], "1/50")
+        self.assertEqual(result["norm_squared"], "1")
+        data["positive_energy_q"] = "49/50"
+        self.assertTrue(grade(data)["positive_energy_test"]["all_nonstationary_ratios_at_most_q"])
+        data["joint"] = [["1/4" if i == j else 0 for j in range(4)] for i in range(4)]
+        result = grade(data)["positive_energy_test"]
+        self.assertFalse(result["nonstationary_space_nonzero"])
+        self.assertNotIn("state_values", result)
+
     def test_independent_spins_and_both_false_inferences(self):
         out=controls()
         self.assertEqual(out["product_transfer"]["bound"],"25/32")
