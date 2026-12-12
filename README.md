@@ -172,6 +172,8 @@ Keep the loop sizes, physical volume, and Euclidean times fixed while the grid g
 
 `python infinite_cube.py collective-study --regression` checks exact cases where single probes miss the slow combination. [Collective study and actual Wilson smoke runs](research/collective-modes/README.md) show how to measure the full orientation matrices with independent holdout chains.
 
+[Interface variance toolkit](INTERFACE_VARIANCE.md) probes joint block-refresh variance for shared-link SU(2) plaquettes and checks frozen directions across lattices.
+
 ## Audit sampling and thermal-to-vacuum claims
 
 [Fine-grid transport and vacuum audit](research/fine-transport/README.md) records independent holdouts, replica round trips, time-period and spatial-volume checks. Use `python infinite_cube.py vacuum-audit --control` for exact periodic/vacuum countercontrols; ordinary Monte Carlo does not supply the external purity bounds.
