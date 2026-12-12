@@ -169,6 +169,7 @@ def main(argv=None):
     wi=sub.add_parser('wilson',help='one finite fixed-physical-time Wilson study')
     wi.add_argument('study_args',nargs=argparse.REMAINDER,help='pass Wilson arguments after --, or use wilson_study.py')
     sub.add_parser('collective-study',help='measure full Wilson square Gram matrices at spatial momenta')
+    sub.add_parser('interface-variance',help='probe joint SU(2) window and block-update variances')
     sub.add_parser('paired-future',help='certify paired-future variance from exact Gram enclosures')
     sub.add_parser('block-screen',help='check finite-law block screening and variance factorization')
     sub.add_parser('vacuum-audit',help='check externally bounded periodic-to-vacuum errors')
@@ -182,6 +183,9 @@ def main(argv=None):
     sub.add_parser('isotropic-block-bound',help='check a weak-isotropic rough-block transfer estimate')
     sub.add_parser('random-lag-bound',help='audit the exact SU(2) anisotropic repeated-visit certificate')
     av=list(sys.argv[1:] if argv is None else argv)
+    if av and av[0] == 'interface-variance':
+        from interface_variance import cli
+        return cli(av[1:])
     if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge','pinned-bridge','random-lag-bound','isotropic-block-bound','physical-loop-study','spectral-ledger','collective-study','vacuum-audit','block-screen','paired-future','periodic-wrap'}:
         engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge','pinned-bridge':'pinned_bridge','random-lag-bound':'random_lag_bound','isotropic-block-bound':'isotropic_block_bound','physical-loop-study':'physical_loop_study','spectral-ledger':'spectral_ledger','collective-study':'collective_study','vacuum-audit':'vacuum_audit','block-screen':'block_screen','paired-future':'paired_future','periodic-wrap':'periodic_wrap'}[av[0]]
         agent=importlib.import_module(engine)

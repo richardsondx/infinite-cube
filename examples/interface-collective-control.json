@@ -1,0 +1,9 @@
+{
+  "G": [[1, "529/625"], ["529/625", 1]],
+  "D": [["96/625", 0], [0, "96/625"]],
+  "G_error": 0,
+  "D_error": 0,
+  "rigorous": true,
+  "error_provenance": "Synthetic exact control: two signs with conditional mean (23/25) times a shared fair sign. Unit reference variances, shared conditional-mean covariance 529/625, and update variance 96/625 per sign.",
+  "witness": [1, 1]
+}

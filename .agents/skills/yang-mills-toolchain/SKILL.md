@@ -10,6 +10,7 @@ Start with the claim, its scope, and one outcome that would change the next deci
 | Question | Start here |
 | --- | --- |
 | Is this about the picture, translation, or a known spectrum? | Try `index.html`, `geometry`, `spectrum`, or `batch`; these are visualizations and controls. |
+| Are joint interface fluctuations slow under block refresh? | Use [interface variance](../../../INTERFACE_VARIANCE.md) to search for a frozen mixture, audit its measured residual and compare nominal geometry. Only external rigorous inputs can certify a finite-span inequality. |
 | Do we need a new finite Wilson measurement? | Use `wilson` for a single probe, `word-study` for mixtures, or `collective-study` when momentum or a collective direction matters. Use `plan` before spending on a sweep. |
 | Are two refinements physically comparable? | Run `physical-loop-study --plan-only` first. Check physical lag, box, support, normalization, phase, and tuning. The tool does not establish nonperturbative matching or a continuum limit. |
 | Do we already have exact inputs for a bound? | Use `gram-audit` for a finite span, `paired-future` for a conditional variance reserve, `block-screen` for a separator, or `vacuum-audit` / `periodic-wrap` for time-boundary errors. |
