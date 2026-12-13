@@ -228,3 +228,5 @@ For a reproducible result, also cite the commit or release you used. Machine-rea
 ## Author
 
 **Richardson Dackam**, independent researcher, Toronto, Canada. [GitHub](https://github.com/richardsondx) · [LinkedIn](https://linkedin.com/in/richardsondx) · [X](https://x.com/RichardsonDx)
+
+See [exterior memory](EXTERIOR_MEMORY.md) for conditional slab predictability and repeated heat-bath checks.
