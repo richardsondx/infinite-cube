@@ -228,3 +228,5 @@ For a reproducible result, also cite the commit or release you used. Machine-rea
 ## Author
 
 **Richardson Dackam**, independent researcher, Toronto, Canada. [GitHub](https://github.com/richardsondx) · [LinkedIn](https://linkedin.com/in/richardsondx) · [X](https://x.com/RichardsonDx)
+
+See [layer escape](LAYER_ESCAPE.md) for persistent plane events and a checkerboard comparison with block dynamics.
