@@ -248,3 +248,4 @@ See [interface covariance](INTERFACE.md) for a scan of all crossing plaquette or
 See [Gaussian observation](GAUSSIAN_OBSERVATION.md) for continuous path crossings and posterior variance on a finite prior.
 See [exceptional energy](EXCEPTIONAL_ENERGY.md) to compare event concentration with paired update costs.
 See [layer escape](LAYER_ESCAPE.md) for persistent plane events and a checkerboard comparison with block dynamics.
+See [exterior memory](EXTERIOR_MEMORY.md) for conditional slab predictability and repeated heat-bath checks.

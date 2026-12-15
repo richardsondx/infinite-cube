@@ -17,6 +17,7 @@ Run from the repository root after installing [requirements](../../../../require
 | `interface-covariance` | Scan crossing faces on a periodic plane | Even side, beta, chains, count, depth, C++17 | Translation-averaged box costs, finite linear span and held-out scores only. |
 | `gaussian-observation` | Scalar Gaussian observation and continuous crossings | NPZ signal and feature arrays, time, barrier | Finite prior, numerical posterior variance only |
 | `layer-escape` | Test persistent plane events | SU(2), even side, window, thresholds, C++17 | Checkerboard exit proxy for rate-one box dynamics |
+| `exterior-memory` | Wilson slab exterior prediction | side, width, chains, count, C++17 | Finite paired redraw scores |
 | `collective-study` | Test correlated loop directions by spatial momentum | Shape, group, lag, loop width, momentum and sampling; `collective-study --help` | Finite momentum-resolved Gram diagnostics; not exhaustive over momenta or states. |
 | `exceptional-energy` | Compare square-weighted event mass with paired update energy | NPZ with features, probability, replicas, rates | Empirical finite feature span |
 | `gram-audit` | Test whether an entire supplied span satisfies a Gram inequality | JSON with `G0` and `Gtau`, a threshold, and exact entries for a certificate; `gram-audit --control near-null` | A finite-span certificate or counterexample with exact input; floating-point results are diagnostics. |
