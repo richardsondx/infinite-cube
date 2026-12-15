@@ -186,12 +186,13 @@ def main(argv=None):
     sub.add_parser('interface-covariance',help='scan all periodic crossing-face Fourier modes')
     sub.add_parser('gaussian-observation',help='audit Gaussian path crossings under square reweighting')
     sub.add_parser('exceptional-energy',help='compare weighted event mass to conditional replica energy')
+    sub.add_parser('layer-escape',help='test persistence across Wilson time layers')
     av=list(sys.argv[1:] if argv is None else argv)
     if av and av[0] == 'interface-variance':
         from interface_variance import cli
         return cli(av[1:])
-    if av and av[0] in {'periodic-wrap', 'wilson', 'gram-audit', 'isotropic-block-bound', 'random-lag-bound', 'vacuum-audit', 'swap-overlap', 'rare-bridge', 'block-screen', 'paired-future', 'pinned-bridge', 'interface-covariance', 'gaussian-observation', 'exceptional-energy', 'spectral-ledger', 'physical-loop-study', 'word-study', 'collective-study'}:
-        engine={'wilson': 'wilson_study', 'word-study': 'word_study', 'gram-audit': 'gram_audit', 'rare-bridge': 'rare_bridge', 'pinned-bridge': 'pinned_bridge', 'random-lag-bound': 'random_lag_bound', 'isotropic-block-bound': 'isotropic_block_bound', 'physical-loop-study': 'physical_loop_study', 'spectral-ledger': 'spectral_ledger', 'collective-study': 'collective_study', 'vacuum-audit': 'vacuum_audit', 'swap-overlap': 'swap_overlap', 'block-screen': 'block_screen', 'paired-future': 'paired_future', 'periodic-wrap': 'periodic_wrap', 'interface-covariance': 'interface_covariance', 'gaussian-observation': 'gaussian_observation', 'exceptional-energy': 'exceptional_energy'}[av[0]]
+    if av and av[0] in {'periodic-wrap', 'wilson', 'gram-audit', 'isotropic-block-bound', 'random-lag-bound', 'vacuum-audit', 'layer-escape', 'swap-overlap', 'rare-bridge', 'block-screen', 'paired-future', 'pinned-bridge', 'interface-covariance', 'gaussian-observation', 'exceptional-energy', 'spectral-ledger', 'physical-loop-study', 'word-study', 'collective-study'}:
+        engine={'wilson': 'wilson_study', 'word-study': 'word_study', 'gram-audit': 'gram_audit', 'rare-bridge': 'rare_bridge', 'pinned-bridge': 'pinned_bridge', 'random-lag-bound': 'random_lag_bound', 'isotropic-block-bound': 'isotropic_block_bound', 'physical-loop-study': 'physical_loop_study', 'spectral-ledger': 'spectral_ledger', 'collective-study': 'collective_study', 'vacuum-audit': 'vacuum_audit', 'swap-overlap': 'swap_overlap', 'block-screen': 'block_screen', 'paired-future': 'paired_future', 'periodic-wrap': 'periodic_wrap', 'interface-covariance': 'interface_covariance', 'gaussian-observation': 'gaussian_observation', 'exceptional-energy': 'exceptional_energy', 'layer-escape': 'layer_escape'}[av[0]]
         agent=importlib.import_module(engine)
         parser=argparse.ArgumentParser(prog=f'infinite-cube {av[0]}',description=agent.__doc__)
         agent.add_arguments(parser)
