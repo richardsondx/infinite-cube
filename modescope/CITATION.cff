@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite ModeScope and the revision used for each experiment."
+type: software
+title: "ModeScope: Finite Correlation Experiments in Infinite Cube"
+authors:
+  - family-names: Dackam
+    given-names: Richardson
+repository-code: "https://github.com/richardsondx/infinite-cube"
+url: "https://github.com/richardsondx/infinite-cube/tree/main/modescope"

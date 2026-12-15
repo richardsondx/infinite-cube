@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModeScope · What survives?</title><style>
+*{box-sizing:border-box}body{margin:0;background:#09151c;color:#eef5f5;font:16px/1.48 system-ui}main{max-width:1150px;margin:auto;padding:30px 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid #31404b}small,.tag{font:12px monospace;text-transform:uppercase;letter-spacing:1.3px;color:#86e5ce}h1{font-size:clamp(29px,4vw,46px);line-height:1.12;letter-spacing:-.04em;margin:30px 0 10px}p{color:#beccd4;margin:8px 0 18px}nav{margin:24px 0}button,select{font:inherit;cursor:pointer;color:inherit;background:#152b38;border:1px solid #325064;border-radius:9px;padding:12px}button{flex:1}button[aria-pressed=true]{background:#8fe7ce;color:#0c251e}section{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}article{min-width:0;background:#10222e;border:1px solid #304451;border-radius:16px;padding:22px}strong{display:block;font:clamp(24px,3vw,36px) monospace;color:#8fe7ce;margin:8px 0 14px}svg{display:block;width:100%;margin-top:10px}svg text{fill:#b4c7d1;font:13px monospace}input{accent-color:#8fe7ce;width:100%}label{display:block;margin:14px 0}hr{border:none;border-top:1px solid #36505a;margin:18px 0}footer{font-size:14px;color:#9eb1bd;margin-top:16px}#verdict{color:#ffce8d}#controls:empty{display:none}#legend{font-size:14px}.muted{color:#90abba} @media(max-width:760px){section{grid-template-columns:1fr}button{flex:1 1 40%;padding:10px 2px;font-size:14px}article{padding:15px}}
+</style><main>
+<header><b>◉ &nbsp; ModeScope</b><small>Infinite Cube · offline</small></header>
+<h1>How much of a signal survives?</h1>
+<p>Read the correlation between two ends. A reading near one means the far end can still predict the signal.</p>
+<nav><button>01 · Two tubes</button><button>02 · Width</button><button>03 · Physical time</button><button>04 · Spectral check</button></nav>
+<section><article><small id="scope"></small><svg id="chart" viewBox="0 0 530 300" role="img" aria-label="Two measured or modelled correlations"></svg>
+<div id="legend"></div><div id="controls"></div></article>
+<article><small id="quantity"></small><strong id="num"></strong><p id="detail"></p><hr><b id="verdict"></b><p id="why"></p></article></section>
+<footer>Richardson Dackam · Infinite Cube · Only 01 uses a finite interacting Wilson calculation. 02 is a finite Gaussian comparison. 03 and 04 are free-field controls. No panel certifies existence or a Yang–Mills gap.</footer>
+<script>
+const data=DATA_HERE,$=k=>document.getElementById(k),buttons=document.querySelectorAll('button');
+let page=0,pos=[0,5,4,2];const aqua='#8fe7ce',amber='#ffce8d';
+function draw(){
+ let values,labels,unit=1,tip,name,num,desc,gate,reason,scope,legend;
+ const i=pos[page],L=[4,8,16,32,64][page===3?i:2];
+ if(page===0){
+ const c=data.block.channels_in_billionths;
+ values=c.map(([a,b])=>(a+b)/2e9);labels=['Together (+)','Opposed (−)'];unit=.000012;
+ scope='SU(2) · 2 × 2 × 1 · β = 1';name='Larger measured correlation';num=Math.max(...values).toFixed(9);
+ const interval=j=>'['+c[j].map(v=>(v/1e9).toFixed(9)).join(', ')+']';desc='Together '+interval(0)+'. Opposed '+interval(1)+'. Both intervals include the truncation error.';
+ const upper=2*Math.max(...c.map(x=>x[1]))/1e9,lower=2*Math.max(...c.map(x=>x[0]))/1e9;gate=(lower>=1?'KILL':upper<1&&Math.min(...c.map(x=>x[1]))<Math.max(...c.map(x=>x[0]))?'PASS':'UNRESOLVED')+' · two-channel budget';reason='Twice the larger upper bound is '+upper.toFixed(9)+'. Passing requires a value below 1 and distinct intervals. A different combination of links could carry more information.';
+ legend='Two linear combinations of the end plaquette traces. The horizontal scale is magnified.';}
+ if(page===1){
+ const [n,r,q]=data.large_beta_witness[i];values=[q,r]; labels=[n+' × '+n,n+' × 1'];
+ scope='Gaussian comparison · two steps';name='Wide square · collective signal';num=q.toFixed(6);
+ desc='Thin strip '+r.toFixed(6)+'. Both use the lowest spatial sine mode, squared after adding the oriented fluxes.';
+ gate='Square and strip behave differently';reason='The square approaches one as both sides grow. Two lattice steps also shrink in physical time under refinement. This test cannot decide decay at fixed physical time.';
+ legend='Same length, different cross sections. The large β limit comes first.';tip='Width in cells · '+n;}
+ if(page===2){
+ const k=2**i;values=[0,1].map(m=>Math.exp(-4*k*Math.asinh(Math.sqrt(12*Math.sin(Math.PI/(2*L*k))**2+(m/k)**2)/2)));
+ labels=['Mass 0','Mass 1'];scope='3 spatial axes + time · scalar controls';name='Massless mode · time 1';num=values[0].toFixed(6);
+ desc='Box side 16. Mesh 1/'+k+'. One time unit spans '+k+' steps. The massive control reads '+values[1].toFixed(6)+'.';
+ gate='A stable reading can come from the box';reason='The walls impose a minimum spatial frequency even at zero mass. Increase the physical box in the final panel before interpreting decay.';
+ legend='Same spacing on every axis. The time direction is stationary. The measured signal is a centered squared mode.';tip='Steps per unit · '+k;}
+ if(page===3){
+ const pair=data.edge.slice(2*i,2*i+2);values=pair.map(x=>(x[2]+x[3])/2);labels=['Mass 0','Mass 1'];scope='One-atom cutoff · synthetic';name='Massless mode · time 1';num=values[0].toFixed(6);
+ desc='Enclosure ['+pair[0][2].toFixed(7)+', '+pair[0][3].toFixed(7)+'] (rounded). Mass 1 reads '+values[1].toFixed(6)+'. Mesh 1/4.';
+ gate=pair[0][4];reason='Cut 0.5. The mass 1 verdict is '+pair[1][4]+'. This panel compares a single synthetic value with the cutoff. Existence would need a separate construction and convergence proof.';
+ legend='The dashed line marks the proposed upper cutoff. Midpoints of the rational enclosures are shown.';tip='Physical box side · '+L;}
+ let svg='';
+ for(let j=0;j<=4;j++){let x=32+114*j;svg+='<path d="M'+x+' 24v232" stroke="#304b59"/><text x="'+x+'" y="280" text-anchor="middle">'+(j*unit/4).toFixed(page===0?6:2)+'</text>'}
+ values.forEach((v,j)=>{let y=62+j*115;svg+='<text x="32" y="'+y+'">'+labels[j]+'</text><text x="486" y="'+y+'" text-anchor="end">'+v.toFixed(page===0?10:6)+'</text><rect x="32" y="'+(y+14)+'" width="'+(456*v/unit)+'" height="32" rx="4" fill="'+[aqua,amber][j]+'"/>'});
+ if(page===3)svg+='<path d="M260 10v244" stroke="white" stroke-dasharray="5 4"/>';
+ $('chart').innerHTML=svg;
+ for(const [id,v] of Object.entries({scope,legend,quantity:name,num,detail:desc,verdict:gate,why:reason}))$(id).textContent=v;
+ if(tip)$('tip').textContent=tip;
+}
+function switchTo(k){page=k;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===page));$('controls').innerHTML=k?'<label><span id="tip"></span><input type="range" min="0" max="'+[0,9,7,4][k]+'" value="'+pos[k]+'"></label>':'';
+ if(k)$('controls').querySelector('input').oninput=e=>{pos[k]=+e.target.value;draw()};draw()}
+buttons.forEach((b,i)=>b.onclick=()=>switchTo(i));switchTo(0)
+</script></main></html>

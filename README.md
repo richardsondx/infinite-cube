@@ -8,6 +8,8 @@ Start with a simple question. When two links look different in length near the e
 
 > **Research status** — The [results](#what-we-found) give finite checks and bounds in specified regimes. The four-dimensional Yang–Mills existence and mass gap problem remains open.
 
+[**ModeScope**](modescope/) follows correlations as the mesh, physical clock and box size change. [Preview the four experiments](modescope/#preview-gallery).
+
 [**Surface Lab**](surface_lab/) brings together [Seam](surface_lab/seam/) for cube closure, [Spectrum](surface_lab/spectrum/) for representation contributions and [Twins](surface_lab/twins/) for measurement ambiguity. [Preview gallery](surface_lab/#preview-gallery)
 
 [**Loop Echo**](loop_echo/) traces how signed covariance changes as you reveal observations. Try the four-outcome example or supply a finite probability table.
