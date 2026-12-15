@@ -1,14 +1,12 @@
-# The Infinite Cube
+![Infinite Cube — Interactive geometry and Wilson lattice experiments](docs/gallery/infinite-cube.svg)
 
-**An infinite lattice you can rotate. A test bench for the Yang–Mills mass gap.**
+[Open the demo](#try-the-cube) · [Preview gallery](#preview-gallery) · [Run a study](#run-a-study) · [Schwinger export](#export-schwinger-data) · [Find a tool](.agents/skills/yang-mills-toolchain/SKILL.md) · [Author](#author)
 
-The picture fits on a screen. The physical lattice has no outer wall.
+**Infinite Cube** lets you rotate a spatial lattice, run finite SU(2) and SU(3) Wilson experiments, and check what the resulting measurements can establish about a spectral gap.
 
-![The Infinite Cube shows paths toward a face, an edge, and a corner. The adjacent plot shows how widening a free packet exposes the difference between massive and massless models.](./Infinite%20Cube.png)
+Start with a simple question. When two links look different in length near the edge of the cube, has their physical distance changed? The browser shows why the answer is no. The Python tools take the next step and test how physical size, time separation and lattice spacing affect the measurements.
 
-[Try the cube](#try-the-cube) · [What we found](#what-we-found) · [Run a study](#run-a-study) · [Choose a tool](.agents/skills/yang-mills-toolchain/SKILL.md)
-
-> **Status:** Research toolkit. This project does not prove or disprove the Clay problem. The coordinate map is standard; the contribution is the visualization, controls, and testable research it supports.
+> **Research status** — The [results](#what-we-found) give finite checks and bounds in specified regimes. The four-dimensional Yang–Mills existence and mass gap problem remains open.
 
 ## Try the cube
 
@@ -19,6 +17,34 @@ The picture fits on a screen. The physical lattice has no outer wall.
 3. **Choose a face, edge, or corner.** One, two, or three coordinates run toward infinity. Compare the displayed link length with its unchanged physical length.
 
 The display uses $u_i=(2/\pi)\arctan(x_i/\ell)$ on each spatial coordinate. No finite point reaches $u_i=\pm1$. The rendering compresses the picture but never changes the link lengths, neighbors, or equations. Exact lattice addresses are separate from floating-point screen coordinates. The cube shows a **3D spatial slice**; the Wilson simulator uses three spatial axes plus Euclidean time.
+
+## Preview gallery
+
+Select **Face**, **Edge** or **Corner** in the demo to reproduce these views. Click a screenshot for the full controls.
+
+| Face | Edge | Corner |
+|---|---|---|
+| [![One coordinate grows](docs/gallery/face.png)](docs/gallery/face.png) | [![Two coordinates grow](docs/gallery/edge.png)](docs/gallery/edge.png) | [![Three coordinates grow](docs/gallery/corner.png)](docs/gallery/corner.png) |
+| One coordinate grows | Two coordinates grow | All three coordinates grow |
+
+<details>
+<summary>Compare translation and widening in the free-grid control</summary>
+
+![The Infinite Cube shows paths toward a face, an edge, and a corner. The adjacent plot shows how widening a free packet exposes the difference between massive and massless models.](./Infinite%20Cube.png)
+
+</details>
+
+## Choose an experiment
+
+| Question | Start here |
+|---|---|
+| How can conditioning hide the signal? | [Exact swap comparison](#compare-swaps-before-and-after-marginalization) and [block screening](#check-a-block-screening-proof-certificate) |
+| Does an interface retain a collective mode? | [Joint variance](INTERFACE_VARIANCE.md) and [held-out Fourier modes](INTERFACE.md) |
+| What persists after a redraw? | [Layer escape](LAYER_ESCAPE.md) and [exterior memory](EXTERIOR_MEMORY.md) |
+| Can a rare event dominate a variance? | [Gaussian observations](GAUSSIAN_OBSERVATION.md) and [exceptional energy](EXCEPTIONAL_ENERGY.md) |
+| What can finite correlations tell us? | [Schwinger export](#export-schwinger-data) and [spectral witnesses](#audit-candidate-spectral-witnesses) |
+
+The C++ samplers need a C++17 compiler. See the [instrument index](.agents/skills/yang-mills-toolchain/references/instrument-index.md) for command-specific inputs and limits.
 
 ## What we found
 
@@ -33,7 +59,6 @@ The display uses $u_i=(2/\pi)\arctan(x_i/\ell)$ on each spatial coordinate. No f
 | Can a renormalized probe survive and pass the test? | Yes for one [positive-time-smeared local stress trace](research/selected-trace-packet/README.md): using the assessed trace law, we certified a nonzero reflected norm and a strict short-time margin on the same selected continuum state. | This controls one packet at one short lag, not its long-time lower spectral edge or the full theory. |
 | What changes when Wilson squares share links? | In the [released open-cube calculation](research/released-wilson-cubes/README.md), the exact fixed-box weak-coupling spectrum has a collective mode whose gap in lattice units shrinks with the width. | Weak coupling is taken first at fixed cell count. This is not tuned physical refinement. |
 | Can one finite-volume check cover all physical states? | The [doubled-period bound](research/doubled-period/README.md) uses the same-law ratio $Z(2t)/Z(t)^2$. A ratio above $5/9$ bounds the non-vacuum squared-norm retention at time $t$ by $1/4$. The certificate passes on two released SU(2) squares at $\beta=2$ and eight time steps. | Exact connected-patch result. No uniform tuned-refinement or growing-volume bound. |
-
 | Can a return test see the slowest finite-grid excitation? | The [three-return criterion](research/wilson-seam-returns/README.md) recovers the slowest transfer ratio from the long-time rate of three consecutive marked returns, without separately computing the vacuum eigenvalue. | Requires arbitrarily long returns on the same finite Wilson law. The accumulated seam change has no verified uniform bound along refinement. |
 
 ### What the newer checks distinguish
@@ -88,6 +113,9 @@ what a coarse model must certify about discarded states.
 | `wilson` | Measure finite Wilson correlations at specified physical separations and report chain diagnostics. |
 | `plan`, `campaign` | Inspect a parameter sweep, run bounded batches, and resume without repeating completed jobs with the same settings and source. |
 | `word-study`, `physical-loop-study` | Measure full correlation matrices for loop combinations and compare matched physical probes at different mesh spacings. |
+| `interface-variance`, `interface-covariance` | Test a finite span of interface observables and scan transverse Fourier modes. |
+| `layer-escape`, `exterior-memory` | Measure event persistence and compare slab predictions on held-out chains. |
+| `gaussian-observation`, `exceptional-energy` | Compare ordinary and square-weighted event probabilities with conditional update costs. |
 | `collective-study` | Scan momentum-resolved correlation matrices and test candidate collective modes on independent runs. |
 
 ### Exact checkers and analytic controls
@@ -95,6 +123,8 @@ what a coarse model must certify about discarded states.
 | CLI command | What it does |
 |---|---|
 | `gram-audit`, `paired-future` | Grade supplied Gram or variance inequalities with exact or rigorously enclosed inputs; distinguish a certificate, a failing direction, and an inconclusive result. |
+| `schwinger-export` | Export enclosed moments or Bernstein rows from supplied bounds. |
+| `periodic-wrap` | Audit finite-time wraparound effects. |
 | `spectral-ledger` | Check conditional spectral-moment evidence and reproduce positive-measure controls with hidden spectral edges. |
 | `vacuum-audit` | Check periodic-to-vacuum error estimates from independently justified inputs; it does not certify thermal purity from samples. |
 | `swap-overlap` | Compare exact overlap and swap acceptance before and after summing hidden states. |
@@ -165,6 +195,19 @@ python infinite_cube.py physical-loop-study examples/physical-loop-smoke.json --
 
 Keep the loop sizes, physical volume, and Euclidean times fixed while the grid gets finer. The command measures full correlation matrices for loops and their products, chooses a slow-looking combination on training chains, and evaluates that same combination on independent holdout chains at every grid. Add `--plan-only` to verify the geometry before sampling. [Report and uncertainty guide](research/matched-physical-loops/README.md).
 
+## Export Schwinger data
+
+The [bundled synthetic example](schwinger_cells.json) gives bounds on the real correlation throughout 23 time intervals. Export enclosed Euclidean moments or weighted Bernstein bins from the same input.
+
+```sh
+python3 infinite_cube.py schwinger-export schwinger_cells.json > moments.json
+python3 infinite_cube.py schwinger-export schwinger_cells.json --bins > bins.json
+```
+
+The exact first-lag moment is 1/2. The enclosure is about 0.4763 to 0.5237. This control is gapless. Use it to check how much precision survives the conversion.
+
+The [input contract](EXPORT.md) also covers reflected scalar queries with `--plan`. You must supply the evaluations or whole-interval bounds and justify their connection to the physical theory.
+
 ## Audit candidate spectral witnesses
 
 `python infinite_cube.py spectral-ledger twins --depth 12` runs an exact control with identical finite moments and opposite spectral edges. [The spectral ledger](research/spectral-ledger/README.md) separates the continuum proof target from what a finite CLI run can establish.
@@ -220,18 +263,6 @@ enclosure. An unresolved sign stays **inconclusive**. See the
 [periodic wraparound audit](research/periodic-wraparound/README.md) for inputs
 and scope; this does not certify a mass gap.
 
-## More diagnostics
-
-See [interface covariance](INTERFACE.md) for a scan of all crossing plaquette orientations and momenta on a periodic plane.
-
-See [Gaussian observation](GAUSSIAN_OBSERVATION.md) for continuous path crossings and posterior variance on a finite prior.
-
-See [exceptional energy](EXCEPTIONAL_ENERGY.md) to compare event concentration with paired update costs.
-
-See [layer escape](LAYER_ESCAPE.md) for persistent plane events and a checkerboard comparison with block dynamics.
-
-See [exterior memory](EXTERIOR_MEMORY.md) for conditional slab predictability and repeated heat-bath checks.
-
 ## Contribute
 
 For a reusable instrument, visualization, or approved public research note, start with [CONTRIBUTING.md](CONTRIBUTING.md). Agents should read [AGENTS.md](AGENTS.md) first. Unpublished campaign evidence belongs in the authorized private notebook, not in this public repo.
@@ -254,4 +285,6 @@ For a reproducible result, also cite the commit or release you used. Machine-rea
 
 ## Author
 
-**Richardson Dackam**, independent researcher, Toronto, Canada. [GitHub](https://github.com/richardsondx) · [LinkedIn](https://linkedin.com/in/richardsondx) · [X](https://x.com/RichardsonDx)
+**[Richardson Dackam](https://richackam.com)** · Independent researcher in Toronto, Canada
+
+[GitHub](https://github.com/richardsondx) · [LinkedIn](https://www.linkedin.com/in/richardsondx) · [X](https://x.com/RichardsonDx)

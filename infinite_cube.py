@@ -174,6 +174,7 @@ def main(argv=None):
     sub.add_parser('block-screen',help='check finite-law block screening and variance factorization')
     sub.add_parser('vacuum-audit',help='check externally bounded periodic-to-vacuum errors')
     sub.add_parser('periodic-wrap',help='bound wraparound in a finite periodic correlation test')
+    sub.add_parser('schwinger-export',help='export enclosed moments or Bernstein bins from scalar or time-cell data')
     sub.add_parser('spectral-ledger',help='audit conditional spectral moment evidence and exact edge controls')
     sub.add_parser('physical-loop-study',help='audit matched physical loops on a series of finer grids')
     sub.add_parser('word-study',help='sample a full centered Gram matrix on a finite local-word family')
@@ -201,6 +202,7 @@ def main(argv=None):
         'random-lag-bound': 'random_lag_bound',
         'isotropic-block-bound': 'isotropic_block_bound',
         'physical-loop-study': 'physical_loop_study',
+        'schwinger-export': 'schwinger_export',
         'spectral-ledger': 'spectral_ledger',
         'collective-study': 'collective_study',
         'vacuum-audit': 'vacuum_audit',
