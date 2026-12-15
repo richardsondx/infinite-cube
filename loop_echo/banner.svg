@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 236" role="img" aria-label="Loop Echo. Exact signed covariance, one observation at a time.">
+<rect width="1080" height="236" rx="18" fill="#091621"/>
+<g fill="none" stroke-width="5"><path d="M49 118H260" stroke="#426077" stroke-width="2"/>
+<path d="M49 118C92 118 85 51 125 51S162 118 206 118H260" stroke="#72e6c6"/>
+<path d="M49 118C92 118 85 185 125 185S162 118 206 118H260" stroke="#f9c677"/></g>
+<circle cx="125" cy="51" r="9" fill="#72e6c6"/><circle cx="125" cy="185" r="9" fill="#f9c677"/>
+<g font-family="sans-serif" fill="#eff8fa"><text x="308" y="58" fill="#72e6c6" font-size="16" letter-spacing="4">INFINITE CUBE   /   INSTRUMENTS</text>
+<text x="305" y="137" font-weight="700" font-size="78">Loop Echo</text>
+<text x="309" y="186" font-size="24" fill="#c0d1dd">Exact signed covariance, one observation at a time.</text></g></svg>

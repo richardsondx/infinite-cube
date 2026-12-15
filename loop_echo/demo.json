@@ -1,0 +1,9 @@
+{
+  "order": ["sum", "difference"],
+  "rows": [
+    [1, 1, 1, {"sum": 2, "difference": 0}],
+    [1, 1, -1, {"sum": 0, "difference": 2}],
+    [1, -1, 1, {"sum": 0, "difference": -2}],
+    [1, -1, -1, {"sum": -2, "difference": 0}]
+  ]
+}

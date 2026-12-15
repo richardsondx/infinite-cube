@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Loop Echo, please cite it using the metadata below."
+type: software
+title: "Loop Echo: Signed Covariance Traces for Finite Observations"
+authors:
+  - family-names: Dackam
+    given-names: Richardson
+repository-code: "https://github.com/richardsondx/infinite-cube"
+url: "https://github.com/richardsondx/infinite-cube/tree/main/loop_echo"
