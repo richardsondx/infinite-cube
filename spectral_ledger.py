@@ -8,6 +8,8 @@ from math import comb
 import json
 from pathlib import Path
 
+from moment_feasibility import feasibility, moment_box
+
 
 def tail_moment(k):
     # Probability 15/16^j at x=1-2^(-j-2), j >= 1.
@@ -84,34 +86,64 @@ def plaquette(beta,terms):
             "not_a_clay_certificate":True}
 
 
-def grade_moments(data,q):
-    if not 0<q<1:
-        raise ValueError("test threshold q must be in (0,1)")
+def _filtered(data):
     if not isinstance(data,dict) or data.get("kind")!="externally-bounded-filtered-moments":
         raise ValueError("use externally-bounded-filtered-moments; empirical reports are unsupported")
     if not isinstance(data.get("basis_description"),str) or not data["basis_description"].strip():
         raise ValueError("identify the common selected-state probe bank and its normalization")
-    intervals=[]
-    raw=data.get("intervals")
-    if not isinstance(raw,list):
-        raise ValueError("intervals must be a list of [lower, upper] pairs")
-    for item in raw:
-        if not isinstance(item,list) or len(item)!=2:
-            raise ValueError("each interval needs [lower, upper]")
-        try:
-            lo,hi=(F(str(v)) for v in item)
-        except (ValueError,ZeroDivisionError) as exc:
-            raise ValueError("each bound must be a finite rational") from exc
-        if not 0<=lo<=hi:
-            raise ValueError("moment enclosures must satisfy 0 <= lower <= upper")
-        intervals.append((lo,hi))
-    if len(intervals)<2 or any(c[0]>p[1] for p,c in zip(intervals,intervals[1:])):
-        raise ValueError("need consecutive, consistent nonincreasing moment enclosures")
+    intervals = moment_box(data, 2)
+    return intervals, feasibility(intervals, data.get("feasible_point"), filtered=True)
+
+
+def grade_moments(data,q):
+    if not 0<q<1:
+        raise ValueError("test threshold q must be in (0,1)")
+    intervals, audit = _filtered(data)
+    if audit["status"] != "feasible":
+        return dict(audit, support_above_q_if_input_valid=False,
+                    can_certify_gap_from_finite_moments=False)
     certs=[{"k":i,"signed_lower_bound":str(c[0]-q*p[1])}
            for i,(p,c) in enumerate(zip(intervals,intervals[1:])) if c[0]>q*p[1]]
-    return {"threshold":str(q),"support_above_q_if_input_valid":bool(certs),
+    return {"moment_feasibility":audit, "physical_witness_verified":False,
+            "status":"conditional_spectral_witness" if certs else "no_strict_witness",
+            "threshold":str(q),"support_above_q_if_input_valid":bool(certs),
             "witnesses":certs,"can_certify_gap_from_finite_moments":False,
             "provenance":"conditional interval arithmetic only; theory and supplied errors are not verified"}
+
+
+def doubling(data, a, b):
+    """Test R_j <= A B^j on the supplied prefix, using rational endpoints only."""
+    if a < 1 or b < 1:
+        raise ValueError("A and B must be at least one")
+    box, audit = _filtered(data)
+    result = {"moment_feasibility": audit, "physical_witness_verified": False,
+              "can_certify_gap_from_finite_moments": False,
+              "all_scale_bound_verified": False, "A": str(a), "B": str(b)}
+    if audit["status"] != "feasible":
+        return dict(result, status=audit["status"])
+    if box[0][0] <= 0:
+        return dict(result, status="normalization_unresolved")
+    rows = []
+    j, k = 0, 1
+    while 2*k < len(box):
+        # Normalize by the same m_0. Cross-multiply to avoid dividing by zero.
+        cap = a*b**j
+        lower = box[0][0]*box[2*k][0] - cap*box[k][1]**2
+        upper = box[0][1]*box[2*k][1] - cap*box[k][0]**2
+        verdict = "violated" if lower > 0 else "holds" if upper <= 0 else "unresolved"
+        rows.append({"j": j, "lag_steps": k, "cap": str(cap), "status": verdict,
+                     "contrast_interval": [str(lower), str(upper)]})
+        j, k = j+1, 2*k
+    # Starting at the last anchor discards the entire earlier prefix.
+    factor = a*b**(j+1)*box[k][1]/box[0][0]
+    result.update(checks=rows, anchor_steps=k, scaled_anchor_upper=str(factor),
+                  tail_assumption=f"R_i <= A B^i for every i >= {j}",
+                  status="conditional_tail_margin" if factor < 1 else "no_strict_margin")
+    if any(row["status"] == "violated" for row in rows):
+        result["status"] = "proposed_global_bound_refuted"
+    elif any(row["status"] == "unresolved" for row in rows):
+        result["status"] = "prefix_unresolved"
+    return result
 
 
 def add_arguments(parser):
@@ -121,6 +153,10 @@ def add_arguments(parser):
     w=sub.add_parser("plaquette",help="exact zero-spatial-coupling SU(2) channel control")
     w.add_argument("--beta-temporal",type=F,default=F(2))
     w.add_argument("--terms",type=int,default=24)
+    d=sub.add_parser("doubling",help="audit a proposed time-doubling envelope")
+    d.add_argument("manifest",type=Path)
+    d.add_argument("--A",type=F,required=True)
+    d.add_argument("--B",type=F,required=True)
     m=sub.add_parser("grade",help="conditional witness from externally enclosed selected moments")
     m.add_argument("manifest",type=Path)
     m.add_argument("--q",type=F,required=True)
@@ -131,7 +167,10 @@ def run_from_args(a):
         return finite_twins(a.depth)
     if a.operation=="plaquette":
         return plaquette(a.beta_temporal,a.terms)
-    return grade_moments(json.loads(a.manifest.read_text(),parse_float=Decimal),a.q)
+    data=json.loads(a.manifest.read_text(),parse_float=Decimal)
+    if a.operation=="doubling":
+        return doubling(data,a.A,a.B)
+    return grade_moments(data,a.q)
 
 
 if __name__=="__main__":
