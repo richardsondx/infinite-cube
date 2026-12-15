@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 234" role="img" aria-label="Seam · Switch one wall and test the change in covariance.">
+<rect width="1100" height="234" rx="17" fill="#091621"/>
+<g fill="none" stroke="#7ae6cc" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M56 74l74-38 74 38v84l-74 38-74-38zM56 74l74 38 74-38M130 112v84"/><path stroke-dasharray="6 7" d="M130 36v84l-74 38M130 120l74 38"/></g>
+<g font-family="sans-serif"><text x="270" y="55" fill="#7ae6cc" font-size="17" letter-spacing="4">INFINITE CUBE   /   SURFACE LAB   01</text>
+<text x="267" y="138" font-weight="700" font-size="80" fill="#f1f6fa">Seam</text>
+<text x="271" y="187" font-size="26" fill="#bfd2e3">Switch one wall and test the change in covariance.</text></g></svg>

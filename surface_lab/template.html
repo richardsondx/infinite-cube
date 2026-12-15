@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface Lab · Three experiments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a121b;color:#e9f1fa;font:16px/1.5 system-ui}main{max-width:1110px;margin:auto;padding:32px 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #293848;padding-bottom:18px}
+small,.tag{font:12px ui-monospace,monospace;letter-spacing:1.4px;color:#74e2cd;text-transform:uppercase}h1{font-size:clamp(26px,4vw,44px);line-height:1.14;letter-spacing:-.04em;margin:28px 0 12px}p{color:#b1c2d4;margin:8px 0 20px}nav{justify-content:start;margin:22px 0}button,select{font:inherit;background:#152434;color:#d9e6f1;border:1px solid #304457;padding:10px 15px;border-radius:8px;cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:#092124;border-color:transparent}button:hover{border-color:var(--accent)}article{background:#101e2c;border:1px solid #293b4d;padding:22px;border-radius:15px;min-width:0}section{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}section[hidden]{display:none}svg{width:100%;display:block;max-height:310px}svg text{fill:#c6d7e7;font:14px monospace}strong{font:clamp(24px,3vw,34px) monospace;display:block;color:var(--accent);margin:10px 0;overflow-wrap:anywhere}input{width:100%;accent-color:var(--accent)}label{display:block;margin:12px 0 5px}.muted{color:#9db1c7;font-size:14px}footer{padding-top:25px;color:#91a6bc;font-size:14px}.bar{height:12px;border-radius:5px;background:#f8c47e}.line{display:grid;grid-template-columns:45px 1fr 70px;gap:10px;align-items:center;margin:13px 0;font:14px monospace}hr{border:none;border-top:1px solid #304457;margin:18px 0}code{color:#f8c47e;overflow-wrap:anywhere}#bits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#bits button{padding:14px 0}#sides button{flex:1;padding:9px} @media(max-width:750px){section{grid-template-columns:1fr}article{padding:16px}nav button{flex:1;font-size:14px;padding:9px 6px}}
+</style>
+<main><header><b><span style="color:#78e4cc">◈</span> &nbsp; SURFACE LAB</b><small>INFINITE CUBE · FINITE EXPERIMENTS</small></header>
+<nav><button>01 &nbsp; Seam</button><button>02 &nbsp; Spectrum</button><button>03 &nbsp; Twins</button></nav>
+<h1 id="title"></h1><p id="intro"></p>
+<section>
+<article><small>01 / Open Wilson cube · SU(2)</small>
+<svg viewBox="0 0 480 320" role="img" aria-label="Cube with two fixed opposite caps and four switchable side couplings">
+<g stroke="#85a2ba" stroke-width="1.5" stroke-linejoin="round">
+<path fill="#174743" d="M105 228L251 182L386 228L240 278Z"/>
+<path id="face0" d="M105 228V90L251 44V182Z"/><path id="face1" d="M251 182V44L386 90V228Z"/>
+<path id="face2" d="M105 228V90L240 140V278Z"/><path id="face3" d="M240 278V140L386 90V228Z"/>
+<path fill="#23655c" stroke="var(--accent)" d="M105 90L251 44L386 90L240 140Z"/></g>
+<text x="206" y="96">F · TOP</text><text x="195" y="306">G · BOTTOM</text>
+<text x="146" y="109">1</text><text x="335" y="109">2</text><text x="161" y="193">3</text><text x="308" y="193">4</text>
+</svg>
+<div class="row" id="sides"></div><p class="muted">Switch a side interaction off. Both measured faces stay in place.</p></article>
+<article><small>Opposite-face covariance</small><strong id="cov"></strong><p id="message"></p><label>Equal active coupling β = <b id="bv"></b><input id="beta" type="range" min="1" max="6" value="2"></label>
+<div class="muted">Rational enclosure × 10⁻¹⁵</div><code id="interval"></code><hr>
+<small>Loop Echo · separate binary control</small><label>Side signs revealed · <span id="rv"></span><input type="range" id="reveal" min="0" max="4" value="0"></label>
+<div>Residual &nbsp; <code id="binary"></code></div><p class="muted">Fixed 3∶1 odds on active faces. Reveals follow side order. The β slider affects SU(2) only.</p></article>
+</section>
+<section hidden><article><small>02 / Character contributions</small><div id="bars"></div><span class="muted">Share of total covariance · first nine dimensions shown</span></article>
+<article><small>Largest contribution</small><strong id="peak"></strong><label>Closed cube · β = <b id="bv2"></b><input id="beta2" type="range" min="1" max="6" value="2"></label>
+<p>Each bar is a probability times a squared deviation of a derivative. Together the terms give a variance.</p><code id="sum"></code><hr><p class="muted">These are SU(2) representation dimensions. They are not energy levels. All four side interactions are active here.</p></article></section>
+<section hidden><article><small>03 / Eight boundary links · binary law</small>
+<p>Choose which links the observer sees. The first four make one loop and the last four make the other.</p><div id="bits"></div>
+<p id="status"></p><button id="all">Observe all eight</button></article>
+<article><small>Distance between observed laws · TV</small><strong id="tv"></strong>
+<hr><div class="row"><span>Law A · covariance</span><code>+1/2</code></div><div class="row"><span>Law B · covariance</span><code>−1/2</code></div><p id="explain"></p><p class="muted">Synthetic probability laws. All 1,024 seven-link marginal bins were checked exactly. The target is the product of the two loop signs.</p></article></section>
+<footer><a style="color:#74e2cd" href="README.md">Methods and citation</a> · Richardson Dackam · Infinite Cube<br>Finite calculations · Offline · No continuum certificate. The first two panels use a six-face SU(2) character sum. The third is a test of identifiability.</footer>
+</main>
+<script>
+const data=DATA_HERE;
+const $=id=>document.getElementById(id), make=(parent,label,fn)=>{let b=document.createElement('button');b.textContent=label;b.onclick=fn;$(parent).appendChild(b)};
+let mask=15,bits=127,beta=2;
+const text=[['What changes when the surface closes?','Keep the probes fixed. Turn off a single side interaction and watch their covariance.'],['Which representations carry the signal?','Resolve the closed cube’s covariance into nonnegative contributions.'],['What can every partial measurement miss?','Two laws agree on every proper subset of the eight links. Their loop correlations have opposite signs.']];
+function tab(i){
+ const name=['seam','spectrum','twins'][i];
+ document.title=name[0].toUpperCase()+name.slice(1)+' · Surface Lab';
+ document.documentElement.style.setProperty('--accent',['#7ae6cc','#fac573','#bbaaff'][i]);
+ location.hash=name;
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));document.querySelectorAll('section').forEach((s,j)=>s.hidden=j!==i);$('title').textContent=text[i][0];$('intro').textContent=text[i][1]}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(i));
+function draw(){
+ let a=data.group[beta-1],closed=mask===15;
+ $('cov').textContent=closed?a.cov.toFixed(10):'0 exactly';
+ $('interval').textContent=closed?'['+a.interval.join(', ')+']':'[0, 0]';
+ $('message').textContent=closed?'Closed surface. Both faces respond to the same representation label.':'Open surface. A free edge lets the face integrations separate.';
+ $('sides').querySelectorAll('button').forEach((b,i)=>{let on=!!(mask&(1<<i));b.setAttribute('aria-pressed',on);$('face'+i).setAttribute('fill',on?'#537a9d88':'#09121b10');$('face'+i).setAttribute('stroke-dasharray',on?'none':'5 5')});
+ $('beta').value=$('beta2').value=$('bv').textContent=$('bv2').textContent=beta;
+ $('binary').textContent=data.binary[mask][+$('reveal').value];$('rv').textContent=$('reveal').value;
+ $('bars').innerHTML=a.modes.map(([d,p,t,c])=>'<div class="line"><span>d='+d+'</span><div class="bar" style="width:'+100*c/a.cov+'%"></div><span>'+(100*c/a.cov).toFixed(2)+'%</span></div>').join('');
+ $('peak').textContent='d = '+a.modes.reduce((p,t)=>p[3]>t[3]?p:t)[0];$('sum').textContent='Cov = '+a.cov.toFixed(10);
+ $('bits').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',!!(bits&(1<<i))));
+ $('status').textContent=bits.toString(2).replaceAll('0','').length+' of 8 links observed';
+ $('tv').textContent=bits===255?'1/2':'0';$('explain').textContent=bits===255?'The full product distinguishes the two laws.':'Summing over even one missing sign cancels the difference.';
+}
+for(let i=0;i<4;i++)make('sides','Side '+(i+1),()=>{mask^=1<<i;draw()});
+for(let i=0;i<8;i++)make('bits',(i<4?'F':'G')+(i%4+1),()=>{bits^=1<<i;draw()});
+$('all').onclick=()=>{bits=255;draw()};$('beta').oninput=$('beta2').oninput=e=>{beta=+e.target.value;draw()};$('reveal').oninput=draw;tab(Math.max(0,['seam','spectrum','twins'].indexOf(location.hash.slice(1))));draw();
+window.onhashchange=()=>{const i=['seam','spectrum','twins'].indexOf(location.hash.slice(1));if(i>=0)tab(i)}
+</script></html>

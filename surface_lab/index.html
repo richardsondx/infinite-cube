@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface Lab · Three experiments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a121b;color:#e9f1fa;font:16px/1.5 system-ui}main{max-width:1110px;margin:auto;padding:32px 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #293848;padding-bottom:18px}
+small,.tag{font:12px ui-monospace,monospace;letter-spacing:1.4px;color:#74e2cd;text-transform:uppercase}h1{font-size:clamp(26px,4vw,44px);line-height:1.14;letter-spacing:-.04em;margin:28px 0 12px}p{color:#b1c2d4;margin:8px 0 20px}nav{justify-content:start;margin:22px 0}button,select{font:inherit;background:#152434;color:#d9e6f1;border:1px solid #304457;padding:10px 15px;border-radius:8px;cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:#092124;border-color:transparent}button:hover{border-color:var(--accent)}article{background:#101e2c;border:1px solid #293b4d;padding:22px;border-radius:15px;min-width:0}section{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}section[hidden]{display:none}svg{width:100%;display:block;max-height:310px}svg text{fill:#c6d7e7;font:14px monospace}strong{font:clamp(24px,3vw,34px) monospace;display:block;color:var(--accent);margin:10px 0;overflow-wrap:anywhere}input{width:100%;accent-color:var(--accent)}label{display:block;margin:12px 0 5px}.muted{color:#9db1c7;font-size:14px}footer{padding-top:25px;color:#91a6bc;font-size:14px}.bar{height:12px;border-radius:5px;background:#f8c47e}.line{display:grid;grid-template-columns:45px 1fr 70px;gap:10px;align-items:center;margin:13px 0;font:14px monospace}hr{border:none;border-top:1px solid #304457;margin:18px 0}code{color:#f8c47e;overflow-wrap:anywhere}#bits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#bits button{padding:14px 0}#sides button{flex:1;padding:9px} @media(max-width:750px){section{grid-template-columns:1fr}article{padding:16px}nav button{flex:1;font-size:14px;padding:9px 6px}}
+</style>
+<main><header><b><span style="color:#78e4cc">◈</span> &nbsp; SURFACE LAB</b><small>INFINITE CUBE · FINITE EXPERIMENTS</small></header>
+<nav><button>01 &nbsp; Seam</button><button>02 &nbsp; Spectrum</button><button>03 &nbsp; Twins</button></nav>
+<h1 id="title"></h1><p id="intro"></p>
+<section>
+<article><small>01 / Open Wilson cube · SU(2)</small>
+<svg viewBox="0 0 480 320" role="img" aria-label="Cube with two fixed opposite caps and four switchable side couplings">
+<g stroke="#85a2ba" stroke-width="1.5" stroke-linejoin="round">
+<path fill="#174743" d="M105 228L251 182L386 228L240 278Z"/>
+<path id="face0" d="M105 228V90L251 44V182Z"/><path id="face1" d="M251 182V44L386 90V228Z"/>
+<path id="face2" d="M105 228V90L240 140V278Z"/><path id="face3" d="M240 278V140L386 90V228Z"/>
+<path fill="#23655c" stroke="var(--accent)" d="M105 90L251 44L386 90L240 140Z"/></g>
+<text x="206" y="96">F · TOP</text><text x="195" y="306">G · BOTTOM</text>
+<text x="146" y="109">1</text><text x="335" y="109">2</text><text x="161" y="193">3</text><text x="308" y="193">4</text>
+</svg>
+<div class="row" id="sides"></div><p class="muted">Switch a side interaction off. Both measured faces stay in place.</p></article>
+<article><small>Opposite-face covariance</small><strong id="cov"></strong><p id="message"></p><label>Equal active coupling β = <b id="bv"></b><input id="beta" type="range" min="1" max="6" value="2"></label>
+<div class="muted">Rational enclosure × 10⁻¹⁵</div><code id="interval"></code><hr>
+<small>Loop Echo · separate binary control</small><label>Side signs revealed · <span id="rv"></span><input type="range" id="reveal" min="0" max="4" value="0"></label>
+<div>Residual &nbsp; <code id="binary"></code></div><p class="muted">Fixed 3∶1 odds on active faces. Reveals follow side order. The β slider affects SU(2) only.</p></article>
+</section>
+<section hidden><article><small>02 / Character contributions</small><div id="bars"></div><span class="muted">Share of total covariance · first nine dimensions shown</span></article>
+<article><small>Largest contribution</small><strong id="peak"></strong><label>Closed cube · β = <b id="bv2"></b><input id="beta2" type="range" min="1" max="6" value="2"></label>
+<p>Each bar is a probability times a squared deviation of a derivative. Together the terms give a variance.</p><code id="sum"></code><hr><p class="muted">These are SU(2) representation dimensions. They are not energy levels. All four side interactions are active here.</p></article></section>
+<section hidden><article><small>03 / Eight boundary links · binary law</small>
+<p>Choose which links the observer sees. The first four make one loop and the last four make the other.</p><div id="bits"></div>
+<p id="status"></p><button id="all">Observe all eight</button></article>
+<article><small>Distance between observed laws · TV</small><strong id="tv"></strong>
+<hr><div class="row"><span>Law A · covariance</span><code>+1/2</code></div><div class="row"><span>Law B · covariance</span><code>−1/2</code></div><p id="explain"></p><p class="muted">Synthetic probability laws. All 1,024 seven-link marginal bins were checked exactly. The target is the product of the two loop signs.</p></article></section>
+<footer><a style="color:#74e2cd" href="README.md">Methods and citation</a> · Richardson Dackam · Infinite Cube<br>Finite calculations · Offline · No continuum certificate. The first two panels use a six-face SU(2) character sum. The third is a test of identifiability.</footer>
+</main>
+<script>
+const data={"binary":[["0","0","0","0","-3/20"],["0","0","0","0","-3/20"],["0","0","0","0","-3/20"],["0","0","0","0","-3/20"],["0","0","0","0","-3/20"],["0","0","0","0","-3/20"],["0","0","0","0","-3/20"],["0","0","0","0","-3/20"],["0","0","0","-1/28","-3/20"],["0","0","0","-1/28","-3/20"],["0","0","0","-1/28","-3/20"],["0","0","0","-1/28","-3/20"],["0","0","-3/340","-1/28","-3/20"],["0","0","-3/340","-1/28","-3/20"],["0","-3/1364","-3/340","-1/28","-3/20"],["144/4225","144/4433","144/5525","0","-36/325"]],"group":[{"b":1,"cov":0.0006536560514823834,"interval":[653656051482,653656051483],"modes":[[1,0.999232435322939,0.24019372387008975,5.017001172427859e-07],[2,0.0007675319206415175,1.1633061176105342,0.0006530382597421787],[3,3.27562132087605e-08,2.123469314143407,1.1608993743826816e-07],[4,2.0631242161532725e-13,3.0991783823997126,1.6855192851986212e-12],[5,3.067944696729367e-19,4.082842407831993,4.528440924093408e-18],[6,1.4279937228203741e-25,5.071112201712231,3.3316418243205046e-24],[7,2.513533212507637e-32,6.062284332675995,8.51798419351398e-31],[8,1.9166438341806916e-39,7.055402009394937,8.900396834085932e-38],[9,7.014545890676333e-47,8.04988683481551,4.277486877365813e-45]]},{"b":2,"cov":0.0035692069668374206,"interval":[3569206966837,3569206966838],"modes":[[1,0.9742214576257964,0.43312742672231175,9.177025973267452e-05],[2,0.02572834161241378,0.8087893730662401,0.0034456437491138326],[3,5.018435955672401e-05,1.2384534159000498,3.1767292411912354e-05],[4,1.640087990264817e-08,1.6936912340947972,2.5661575550140625e-08],[5,1.3531532095287458e-12,2.1628562576589063,4.003276618640512e-12],[6,3.6352657816653905e-17,2.6403842528080506,1.7555539718990987e-16],[7,3.7873907718674567e-22,3.1233060688602676,2.721215939393771e-21],[8,1.7387242993807382e-27,3.609900909526315,1.7439959393558597e-26],[9,3.8774257322095175e-33,4.09910577000782,5.183470834679166e-32]]},{"b":3,"cov":0.004156232945007213,"interval":[4156232945007,4156232945008],"modes":[[1,0.8802336147171653,0.5679236493072665,0.0004861136401642544],[2,0.11814018968242977,0.7608000674382293,0.003389245118466409],[3,0.0016217881423903145,1.0060299906782382,0.00027878266611591404],[4,4.404139069545457e-06,1.2800277143852539,2.088334424475544e-06],[5,3.318082226464855e-09,1.571075106602589,3.1844191194043773e-09],[6,8.627453406308858e-13,1.8729110563198241,1.4168087564192838e-12],[7,9.037931863691965e-17,2.18195007234721,2.2863924560439075e-16],[8,4.283180261842741e-21,2.496013203510736,1.5537069115984187e-20],[9,1.0047876774599428e-25,2.813708700260008,4.962194536860196e-25]]},{"b":4,"cov":0.0029064399105930266,"interval":[2906439910593,2906439910594],"modes":[[1,0.7466424781037404,0.6580472673593596,0.0006708570457767734],[2,0.24250194459995608,0.7696476751781723,0.0016157209451366594],[3,0.010743645643247448,0.9243807829162877,0.0006001976927814086],[4,0.00011157410372792207,1.106374370036585,1.952753376363959e-05],[5,3.571266077580609e-07,1.3060379311153636,1.364021533849237e-07],[6,4.2250927285711273e-10,1.5175688152624494,2.907487157652989e-10],[7,2.1102931939659626e-13,1.7373563096997422,2.3236480807983123e-13],[8,4.9286885930248737e-17,1.963075276005972,8.012866102646904e-17],[9,5.837606034030715e-21,2.19317707218163,1.3225044515199493e-20]]},{"b":5,"cov":0.0018882610503401025,"interval":[1888261050340,1888261050341],"modes":[[1,0.6217877748780122,0.7193405813643129,0.0005747211303578],[2,0.3445954508059615,0.7901620816434184,0.0005629675845037648],[3,0.032758188058622385,0.8944497640636453,0.0006859584421827152],[4,0.0008510016242103334,1.0224501510153021,6.328832252318114e-05],[5,7.557936402816856e-06,1.1671431945204294,1.316766050850726e-06],[6,2.6654995876661744e-08,1.3237329056479517,8.781873912810915e-09],[7,4.176315216147156e-11,1.4889661895768647,2.2821515862969083e-11],[8,3.175845391600562e-14,1.6606124732596126,2.6349458186917735e-14],[9,1.2593184996852135e-17,1.8371148836143272,1.488990125089401e-17]]},{"b":6,"cov":0.001289329791788856,"interval":[1289329791788,1289329791789],"modes":[[1,0.5205816137059498,0.7627260757491918,0.000427292185813579],[2,0.4099778384143741,0.8110866820932333,0.0001592866690901311],[3,0.06606280736185999,0.8851162948511583,0.0005805143581967694],[4,0.003314699884770049,0.9789734425939906,0.00011665401594551438],[5,6.25363951328786e-05,1.0877984269530074,5.494852098691904e-06],[6,5.023464168841453e-07,1.2078870818325405,8.714795001593342e-08],[7,1.8879121219155223e-09,1.3365104581301956,5.610345586667376e-10],[8,3.5806103611663876e-12,1.471675844954276,1.6571364273517772e-12],[9,3.648711777528699e-15,1.6119231961506642,2.4566713909614766e-15]]}],"twin_bins":1024};
+const $=id=>document.getElementById(id), make=(parent,label,fn)=>{let b=document.createElement('button');b.textContent=label;b.onclick=fn;$(parent).appendChild(b)};
+let mask=15,bits=127,beta=2;
+const text=[['What changes when the surface closes?','Keep the probes fixed. Turn off a single side interaction and watch their covariance.'],['Which representations carry the signal?','Resolve the closed cube’s covariance into nonnegative contributions.'],['What can every partial measurement miss?','Two laws agree on every proper subset of the eight links. Their loop correlations have opposite signs.']];
+function tab(i){
+ const name=['seam','spectrum','twins'][i];
+ document.title=name[0].toUpperCase()+name.slice(1)+' · Surface Lab';
+ document.documentElement.style.setProperty('--accent',['#7ae6cc','#fac573','#bbaaff'][i]);
+ location.hash=name;
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));document.querySelectorAll('section').forEach((s,j)=>s.hidden=j!==i);$('title').textContent=text[i][0];$('intro').textContent=text[i][1]}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>tab(i));
+function draw(){
+ let a=data.group[beta-1],closed=mask===15;
+ $('cov').textContent=closed?a.cov.toFixed(10):'0 exactly';
+ $('interval').textContent=closed?'['+a.interval.join(', ')+']':'[0, 0]';
+ $('message').textContent=closed?'Closed surface. Both faces respond to the same representation label.':'Open surface. A free edge lets the face integrations separate.';
+ $('sides').querySelectorAll('button').forEach((b,i)=>{let on=!!(mask&(1<<i));b.setAttribute('aria-pressed',on);$('face'+i).setAttribute('fill',on?'#537a9d88':'#09121b10');$('face'+i).setAttribute('stroke-dasharray',on?'none':'5 5')});
+ $('beta').value=$('beta2').value=$('bv').textContent=$('bv2').textContent=beta;
+ $('binary').textContent=data.binary[mask][+$('reveal').value];$('rv').textContent=$('reveal').value;
+ $('bars').innerHTML=a.modes.map(([d,p,t,c])=>'<div class="line"><span>d='+d+'</span><div class="bar" style="width:'+100*c/a.cov+'%"></div><span>'+(100*c/a.cov).toFixed(2)+'%</span></div>').join('');
+ $('peak').textContent='d = '+a.modes.reduce((p,t)=>p[3]>t[3]?p:t)[0];$('sum').textContent='Cov = '+a.cov.toFixed(10);
+ $('bits').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',!!(bits&(1<<i))));
+ $('status').textContent=bits.toString(2).replaceAll('0','').length+' of 8 links observed';
+ $('tv').textContent=bits===255?'1/2':'0';$('explain').textContent=bits===255?'The full product distinguishes the two laws.':'Summing over even one missing sign cancels the difference.';
+}
+for(let i=0;i<4;i++)make('sides','Side '+(i+1),()=>{mask^=1<<i;draw()});
+for(let i=0;i<8;i++)make('bits',(i<4?'F':'G')+(i%4+1),()=>{bits^=1<<i;draw()});
+$('all').onclick=()=>{bits=255;draw()};$('beta').oninput=$('beta2').oninput=e=>{beta=+e.target.value;draw()};$('reveal').oninput=draw;tab(Math.max(0,['seam','spectrum','twins'].indexOf(location.hash.slice(1))));draw();
+window.onhashchange=()=>{const i=['seam','spectrum','twins'].indexOf(location.hash.slice(1));if(i>=0)tab(i)}
+</script></html>

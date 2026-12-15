@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite Spectrum and the revision used."
+type: software
+title: "Spectrum · Infinite Cube"
+authors:
+  - family-names: Dackam
+    given-names: Richardson
+repository-code: "https://github.com/richardsondx/infinite-cube"
+url: "https://github.com/richardsondx/infinite-cube/tree/main/surface_lab/spectrum"
