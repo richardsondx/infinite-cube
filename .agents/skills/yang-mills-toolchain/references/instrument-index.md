@@ -6,6 +6,7 @@ Run from the repository root after installing [requirements](../../../../require
 
 | Command | Use it for | Input and starting point | What the output establishes |
 | --- | --- | --- | --- |
+| `swap-overlap` | Compare joint and marginal swap acceptance | `swap-overlap examples/swap-overlap.json` | Exact finite table comparison only. |
 | `geometry` | Check compactification versus physical coordinates | Three lattice integers; `geometry 0 1 10` | Address-to-display mapping, not dynamics. |
 | `spectrum` | Check an isolated plaquette spectrum | Group, cutoff, optional electric and magnetic settings; `spectrum --group SU2 --cut 8` | A finite spectral control, not a 4D box gap. |
 | `batch` | Generate many finite-state and free-field controls | Output directory, seed, cases per config; `batch --per-config 1 --out local-results/controls` | Benchmarks and simulated controls, not a Wilson bound. |
@@ -14,8 +15,14 @@ Run from the repository root after installing [requirements](../../../../require
 | `wilson` | Measure a finite periodic plaquette correlation | Group, box, couplings, spacing, lag and chains; `wilson --help` | Covariance and chain diagnostics, not vacuum or calibrated refinement. |
 | `word-study` | Look for a slow combination of local gauge-invariant words | Family size, box, lag, sampling settings; `word-study --count 5 --out local-results/word-gram.json` | Finite Gram estimates, with a separately evaluated candidate direction; not a certificate for untested states. |
 | `physical-loop-study` | Compare loops of matched declared physical size across grids | Study manifest; `physical-loop-study examples/physical-loop-smoke.json --plan-only` | A plan or finite cross-grid Gram estimates. A valid plan is not proof of matching phase, normalization, or continuum scale. |
+| `interface-covariance` | Scan crossing faces on a periodic plane | Even side, beta, chains, count, depth, C++17 | Translation-averaged box costs, finite linear span and held-out scores only. |
+| `gaussian-observation` | Scalar Gaussian observation and continuous crossings | NPZ signal and feature arrays, time, barrier | Finite prior, numerical posterior variance only |
+| `layer-escape` | Test persistent plane events | SU(2), even side, window, thresholds, C++17 | Checkerboard exit proxy for rate-one box dynamics |
+| `exterior-memory` | Wilson slab exterior prediction | side, width, chains, count, C++17 | Finite paired redraw scores |
 | `collective-study` | Test correlated loop directions by spatial momentum | Shape, group, lag, loop width, momentum and sampling; `collective-study --help` | Finite momentum-resolved Gram diagnostics; not exhaustive over momenta or states. |
+| `exceptional-energy` | Compare square-weighted event mass with paired update energy | NPZ with features, probability, replicas, rates | Empirical finite feature span |
 | `gram-audit` | Test whether an entire supplied span satisfies a Gram inequality | JSON with `G0` and `Gtau`, a threshold, and exact entries for a certificate; `gram-audit --control near-null` | A finite-span certificate or counterexample with exact input; floating-point results are diagnostics. |
+| `interface-variance` | Test joint SU(2) plaquette/loop combinations across an outgoing-link block seam | `interface-variance capture --help`; then `ladder` or `certify`. | Empirical candidate and holdout, geometry audit, or scoped exact threshold from external rigorous enclosures. |
 | `paired-future` | Check the variance lost between independently resampled futures | Rigorous Gram enclosures or electric benchmark; `paired-future --electric-control --beta 64 --steps 2 --edges 8 --delta 1/4` | A reserve on the named finite inputs; not a uniform weak-isotropic Wilson estimate. |
 | `block-screen` | Check a separator or conditional block screen | Exact finite-law table, or `block-screen --transmitted-control` | Conditional and joint finite-law results, not a Wilson separator theorem. |
 | `vacuum-audit` | Account for finite-period bias or compare seam-response bounds | Externally enclosed periodic and purity data (or seam inputs); `vacuum-audit --control` | Conditional error arithmetic. It does not generate purity bounds or certify equilibration. |

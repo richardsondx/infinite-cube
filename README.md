@@ -97,6 +97,7 @@ what a coarse model must certify about discarded states.
 | `gram-audit`, `paired-future` | Grade supplied Gram or variance inequalities with exact or rigorously enclosed inputs; distinguish a certificate, a failing direction, and an inconclusive result. |
 | `spectral-ledger` | Check conditional spectral-moment evidence and reproduce positive-measure controls with hidden spectral edges. |
 | `vacuum-audit` | Check periodic-to-vacuum error estimates from independently justified inputs; it does not certify thermal purity from samples. |
+| `swap-overlap` | Compare exact overlap and swap acceptance before and after summing hidden states. |
 | `block-screen` | Check static variance and conditional screening on supplied finite laws, including cases that lose the signal during conditioning. |
 | `bridge`, `rare-bridge`, `pinned-bridge`, `random-lag-bound`, `isotropic-block-bound` | Evaluate route-specific bounds and exact controls. Their hypotheses and cutoff limits matter; none is a continuum gap certificate. |
 
@@ -172,9 +173,23 @@ Keep the loop sizes, physical volume, and Euclidean times fixed while the grid g
 
 `python infinite_cube.py collective-study --regression` checks exact cases where single probes miss the slow combination. [Collective study and actual Wilson smoke runs](research/collective-modes/README.md) show how to measure the full orientation matrices with independent holdout chains.
 
+[Interface variance toolkit](INTERFACE_VARIANCE.md) probes joint block-refresh variance for shared-link SU(2) plaquettes and checks frozen directions across lattices.
+
 ## Audit sampling and thermal-to-vacuum claims
 
 [Fine-grid transport and vacuum audit](research/fine-transport/README.md) records independent holdouts, replica round trips, time-period and spatial-volume checks. Use `python infinite_cube.py vacuum-audit --control` for exact periodic/vacuum countercontrols; ordinary Monte Carlo does not supply the external purity bounds.
+
+## Compare swaps before and after marginalization
+
+```sh
+python infinite_cube.py swap-overlap examples/swap-overlap.json
+```
+
+In the [synthetic example](examples/swap-overlap.json), the two laws agree on row totals while favoring opposite columns within each row. Swap acceptance rises from `1/2` for joint states to `1` for rows alone.
+
+Use `kind` equal to `exact-swap-tables`. Give `p` and `q` the same nonempty rectangular shape and state ordering. Rows index retained states and columns index hidden states. Each matrix is normalized separately. Use nonnegative integer weights or exact rational strings such as `"1/3"`, with a positive sum per matrix.
+
+For independent draws X from p and Y from q, `swap_acceptance` sums the smaller of p(X)q(Y) and p(Y)q(X) over all pairs. Exchanging X and Y shows that it equals twice the probability of a strict weight increase plus the tie probability. The checker sorts likelihood ratios and groups ties, avoiding a quadratic table of pairs. `overlap` sums min(p,q) over individual states. Results apply only to the supplied tables. Empirical counts cannot certify the underlying law.
 
 ## Check a block-screening proof certificate
 
@@ -204,6 +219,18 @@ bounds backward-time contamination for a supplied finite signed-correlation
 enclosure. An unresolved sign stays **inconclusive**. See the
 [periodic wraparound audit](research/periodic-wraparound/README.md) for inputs
 and scope; this does not certify a mass gap.
+
+## More diagnostics
+
+See [interface covariance](INTERFACE.md) for a scan of all crossing plaquette orientations and momenta on a periodic plane.
+
+See [Gaussian observation](GAUSSIAN_OBSERVATION.md) for continuous path crossings and posterior variance on a finite prior.
+
+See [exceptional energy](EXCEPTIONAL_ENERGY.md) to compare event concentration with paired update costs.
+
+See [layer escape](LAYER_ESCAPE.md) for persistent plane events and a checkerboard comparison with block dynamics.
+
+See [exterior memory](EXTERIOR_MEMORY.md) for conditional slab predictability and repeated heat-bath checks.
 
 ## Contribute
 

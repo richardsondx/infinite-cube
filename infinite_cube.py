@@ -170,6 +170,7 @@ def main(argv=None):
     wi.add_argument('study_args',nargs=argparse.REMAINDER,help='pass Wilson arguments after --, or use wilson_study.py')
     sub.add_parser('collective-study',help='measure full Wilson square Gram matrices at spatial momenta')
     sub.add_parser('paired-future',help='certify paired-future variance from exact Gram enclosures')
+    sub.add_parser('swap-overlap',help='compare exact swap acceptance before and after marginalization')
     sub.add_parser('block-screen',help='check finite-law block screening and variance factorization')
     sub.add_parser('vacuum-audit',help='check externally bounded periodic-to-vacuum errors')
     sub.add_parser('periodic-wrap',help='bound wraparound in a finite periodic correlation test')
@@ -181,9 +182,40 @@ def main(argv=None):
     sub.add_parser('pinned-bridge',help='test how temporal endpoint curvature persists in a nonlinear shear slab')
     sub.add_parser('isotropic-block-bound',help='check a weak-isotropic rough-block transfer estimate')
     sub.add_parser('random-lag-bound',help='audit the exact SU(2) anisotropic repeated-visit certificate')
+    sub.add_parser('interface-variance',help='probe joint SU(2) window and block-update variances')
+    sub.add_parser('interface-covariance',help='scan all periodic crossing-face Fourier modes')
+    sub.add_parser('gaussian-observation',help='audit Gaussian path crossings under square reweighting')
+    sub.add_parser('exceptional-energy',help='compare weighted event mass to conditional replica energy')
+    sub.add_parser('layer-escape',help='test persistence across Wilson time layers')
+    sub.add_parser('exterior-memory',help='measure Wilson slab exterior prediction')
     av=list(sys.argv[1:] if argv is None else argv)
-    if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge','pinned-bridge','random-lag-bound','isotropic-block-bound','physical-loop-study','spectral-ledger','collective-study','vacuum-audit','block-screen','paired-future','periodic-wrap'}:
-        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge','pinned-bridge':'pinned_bridge','random-lag-bound':'random_lag_bound','isotropic-block-bound':'isotropic_block_bound','physical-loop-study':'physical_loop_study','spectral-ledger':'spectral_ledger','collective-study':'collective_study','vacuum-audit':'vacuum_audit','block-screen':'block_screen','paired-future':'paired_future','periodic-wrap':'periodic_wrap'}[av[0]]
+    if av and av[0] == 'interface-variance':
+        from interface_variance import cli
+        return cli(av[1:])
+    engines = {
+        'wilson': 'wilson_study',
+        'word-study': 'word_study',
+        'gram-audit': 'gram_audit',
+        'rare-bridge': 'rare_bridge',
+        'pinned-bridge': 'pinned_bridge',
+        'random-lag-bound': 'random_lag_bound',
+        'isotropic-block-bound': 'isotropic_block_bound',
+        'physical-loop-study': 'physical_loop_study',
+        'spectral-ledger': 'spectral_ledger',
+        'collective-study': 'collective_study',
+        'vacuum-audit': 'vacuum_audit',
+        'swap-overlap': 'swap_overlap',
+        'block-screen': 'block_screen',
+        'paired-future': 'paired_future',
+        'periodic-wrap': 'periodic_wrap',
+        'interface-covariance': 'interface_covariance',
+        'gaussian-observation': 'gaussian_observation',
+        'exceptional-energy': 'exceptional_energy',
+        'layer-escape': 'layer_escape',
+        'exterior-memory': 'exterior_memory',
+    }
+    if av and av[0] in engines:
+        engine=engines[av[0]]
         agent=importlib.import_module(engine)
         parser=argparse.ArgumentParser(prog=f'infinite-cube {av[0]}',description=agent.__doc__)
         agent.add_arguments(parser)
