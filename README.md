@@ -245,3 +245,4 @@ For a reproducible result, also cite the commit or release you used. Machine-rea
 **Richardson Dackam**, independent researcher, Toronto, Canada. [GitHub](https://github.com/richardsondx) · [LinkedIn](https://linkedin.com/in/richardsondx) · [X](https://x.com/RichardsonDx)
 
 See [interface covariance](INTERFACE.md) for a scan of all crossing plaquette orientations and momenta on a periodic plane.
+See [Gaussian observation](GAUSSIAN_OBSERVATION.md) for continuous path crossings and posterior variance on a finite prior.
