@@ -220,6 +220,18 @@ enclosure. An unresolved sign stays **inconclusive**. See the
 [periodic wraparound audit](research/periodic-wraparound/README.md) for inputs
 and scope; this does not certify a mass gap.
 
+## More diagnostics
+
+See [interface covariance](INTERFACE.md) for a scan of all crossing plaquette orientations and momenta on a periodic plane.
+
+See [Gaussian observation](GAUSSIAN_OBSERVATION.md) for continuous path crossings and posterior variance on a finite prior.
+
+See [exceptional energy](EXCEPTIONAL_ENERGY.md) to compare event concentration with paired update costs.
+
+See [layer escape](LAYER_ESCAPE.md) for persistent plane events and a checkerboard comparison with block dynamics.
+
+See [exterior memory](EXTERIOR_MEMORY.md) for conditional slab predictability and repeated heat-bath checks.
+
 ## Contribute
 
 For a reusable instrument, visualization, or approved public research note, start with [CONTRIBUTING.md](CONTRIBUTING.md). Agents should read [AGENTS.md](AGENTS.md) first. Unpublished campaign evidence belongs in the authorized private notebook, not in this public repo.
@@ -243,9 +255,3 @@ For a reproducible result, also cite the commit or release you used. Machine-rea
 ## Author
 
 **Richardson Dackam**, independent researcher, Toronto, Canada. [GitHub](https://github.com/richardsondx) · [LinkedIn](https://linkedin.com/in/richardsondx) · [X](https://x.com/RichardsonDx)
-
-See [interface covariance](INTERFACE.md) for a scan of all crossing plaquette orientations and momenta on a periodic plane.
-See [Gaussian observation](GAUSSIAN_OBSERVATION.md) for continuous path crossings and posterior variance on a finite prior.
-See [exceptional energy](EXCEPTIONAL_ENERGY.md) to compare event concentration with paired update costs.
-See [layer escape](LAYER_ESCAPE.md) for persistent plane events and a checkerboard comparison with block dynamics.
-See [exterior memory](EXTERIOR_MEMORY.md) for conditional slab predictability and repeated heat-bath checks.

@@ -6,6 +6,7 @@ Run from the repository root after installing [requirements](../../../../require
 
 | Command | Use it for | Input and starting point | What the output establishes |
 | --- | --- | --- | --- |
+| `swap-overlap` | Compare joint and marginal swap acceptance | `swap-overlap examples/swap-overlap.json` | Exact finite table comparison only. |
 | `geometry` | Check compactification versus physical coordinates | Three lattice integers; `geometry 0 1 10` | Address-to-display mapping, not dynamics. |
 | `spectrum` | Check an isolated plaquette spectrum | Group, cutoff, optional electric and magnetic settings; `spectrum --group SU2 --cut 8` | A finite spectral control, not a 4D box gap. |
 | `batch` | Generate many finite-state and free-field controls | Output directory, seed, cases per config; `batch --per-config 1 --out local-results/controls` | Benchmarks and simulated controls, not a Wilson bound. |
