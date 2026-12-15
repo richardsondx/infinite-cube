@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 244" role="img" aria-label="ModeScope · Follow a fluctuation across time and scale">
+<rect width="1120" height="244" rx="20" fill="#09151c"/>
+<g fill="none" stroke-width="2" stroke="#3a5b6d">
+<circle cx="136" cy="122" r="89"/><circle cx="136" cy="122" r="60"/><circle cx="136" cy="122" r="31"/>
+<path d="M136 21V223M35 122H237"/>
+<path d="M36 122H65Q79 122 86 92T103 122T121 122T137 122T151 122T164 122T176 122T187 122H236" stroke="#8fe7ce" stroke-width="5"/>
+<path d="M136 122L192 64" stroke="#ffce8d" stroke-width="4"/><circle cx="192" cy="64" r="5" fill="#ffce8d" stroke="none"/></g>
+<g font-family="sans-serif"><text x="278" y="59" fill="#8fe7ce" font-size="17" letter-spacing="4">INFINITE CUBE   /   INSTRUMENTS</text>
+<text x="273" y="145" font-weight="700" font-size="82" fill="#f1f6fa">ModeScope</text>
+<text x="277" y="195" font-size="25" fill="#bfd2e3">Follow a fluctuation across time and scale.</text></g></svg>
