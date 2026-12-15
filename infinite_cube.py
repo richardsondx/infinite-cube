@@ -182,9 +182,13 @@ def main(argv=None):
     sub.add_parser('pinned-bridge',help='test how temporal endpoint curvature persists in a nonlinear shear slab')
     sub.add_parser('isotropic-block-bound',help='check a weak-isotropic rough-block transfer estimate')
     sub.add_parser('random-lag-bound',help='audit the exact SU(2) anisotropic repeated-visit certificate')
+    sub.add_parser('interface-variance',help='probe joint SU(2) window and block-update variances')
     av=list(sys.argv[1:] if argv is None else argv)
-    if av and av[0] in {'wilson','word-study','gram-audit','rare-bridge','pinned-bridge','random-lag-bound','isotropic-block-bound','physical-loop-study','spectral-ledger','collective-study','vacuum-audit','swap-overlap','block-screen','paired-future','periodic-wrap'}:
-        engine={'wilson':'wilson_study','word-study':'word_study','gram-audit':'gram_audit','rare-bridge':'rare_bridge','pinned-bridge':'pinned_bridge','random-lag-bound':'random_lag_bound','isotropic-block-bound':'isotropic_block_bound','physical-loop-study':'physical_loop_study','spectral-ledger':'spectral_ledger','collective-study':'collective_study','vacuum-audit':'vacuum_audit','swap-overlap':'swap_overlap','block-screen':'block_screen','paired-future':'paired_future','periodic-wrap':'periodic_wrap'}[av[0]]
+    if av and av[0] == 'interface-variance':
+        from interface_variance import cli
+        return cli(av[1:])
+    if av and av[0] in {'vacuum-audit', 'isotropic-block-bound', 'swap-overlap', 'rare-bridge', 'block-screen', 'paired-future', 'pinned-bridge', 'periodic-wrap', 'spectral-ledger', 'wilson', 'word-study', 'gram-audit', 'physical-loop-study', 'collective-study', 'random-lag-bound'}:
+        engine={'wilson': 'wilson_study', 'word-study': 'word_study', 'gram-audit': 'gram_audit', 'rare-bridge': 'rare_bridge', 'pinned-bridge': 'pinned_bridge', 'random-lag-bound': 'random_lag_bound', 'isotropic-block-bound': 'isotropic_block_bound', 'physical-loop-study': 'physical_loop_study', 'spectral-ledger': 'spectral_ledger', 'collective-study': 'collective_study', 'vacuum-audit': 'vacuum_audit', 'swap-overlap': 'swap_overlap', 'block-screen': 'block_screen', 'paired-future': 'paired_future', 'periodic-wrap': 'periodic_wrap'}[av[0]]
         agent=importlib.import_module(engine)
         parser=argparse.ArgumentParser(prog=f'infinite-cube {av[0]}',description=agent.__doc__)
         agent.add_arguments(parser)
