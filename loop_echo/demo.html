@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop Echo · Two fair signs</title>
+<style>
+body{background:#091621;color:#edf6fa;font:17px/1.55 system-ui;max-width:850px;margin:auto;padding:4vw}img{width:100%}button,select{padding:10px;color:inherit;background:#173548;border:1px solid #426077;border-radius:8px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#72e6c6;color:#091621}section{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}article{background:#102333;padding:18px;flex:1;border-radius:10px}strong{display:block;font:32px monospace}a{color:#72e6c6}p{color:#c0d1dd}
+</style>
+<img src="banner.svg" alt="Loop Echo">
+<h1>How can two zeros hide a signal?</h1>
+<p>F and G are independent fair signs. Reveal their sum or difference first. The total covariance stays zero. Which part changes sign?</p>
+<label>First observation <select id="order"><option>Sum</option><option>Difference</option></select></label>
+<section><button>Neither</button><button>First only</button><button>Both</button></section>
+<section aria-live="polite"><article>Predicted<strong style="color:#72e6c6"></strong></article><article>Residual<strong style="color:#f9c677"></strong></article><article>Total<strong>0</strong></article></section>
+<p id="why"></p><p>Four equally likely outcomes · exact worked example · <a href="demo.json">Input</a> · <a href="README.md">Method and citation</a></p>
+<script>
+const fields=document.querySelectorAll('strong'), buttons=document.querySelectorAll('button'), order=document.querySelector('select');
+let stage=1;
+function show(n){
+ stage=n;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===stage)));
+ const sign=order.selectedIndex?-1:1;
+ const label=x=>x>0?'+1/2':x<0?'−1/2':'0';
+ fields[0].textContent=label(n===1?sign:0);
+ fields[1].textContent=label(n===1?-sign:0);
+ document.querySelector('#why').textContent=['The predicted signs are both zero. The original signs are independent.',sign>0?'The two predicted signs agree. Within the zero-sum group the signs are opposites.':'The two predicted signs are opposites. Within the zero-difference group the signs agree.','Together the observations identify both signs. Within each group no variation remains.'][n];
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));order.onchange=()=>show(stage);show(stage);
+</script></html>

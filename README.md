@@ -8,6 +8,8 @@ Start with a simple question. When two links look different in length near the e
 
 > **Research status** — The [results](#what-we-found) give finite checks and bounds in specified regimes. The four-dimensional Yang–Mills existence and mass gap problem remains open.
 
+[**Loop Echo**](loop_echo/) traces how signed covariance changes as you reveal observations. Try the four-outcome example or supply a finite probability table.
+
 ## Try the cube
 
 [Download the repository](https://github.com/richardsondx/infinite-cube/archive/refs/heads/main.zip), unzip it, and open `index.html` in a browser. No build step or internet connection is needed.
