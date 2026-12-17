@@ -2,6 +2,10 @@
 
 Run from the repository root after installing [requirements](../../../../requirements.txt). Each CLI row's invocation follows `python infinite_cube.py`. Built-in controls are calibration cases, not Wilson continuum evidence. A path like `data.json` denotes a user-supplied input, not a shipped file.
 
+## Echo Atlas
+
+Run `python3 echo_atlas/atlas.py echo_atlas/chain.json > /tmp/atlas-reading.json` and load the reading in [Echo Atlas](../../../../echo_atlas/README.md). This compares pooled and same-label spectral weights numerically on finite reversible positive chains.
+
 ## Public CLI
 
 | Command | Use it for | Input and starting point | What the output establishes |
