@@ -1,6 +1,6 @@
 ![Infinite Cube — Interactive geometry and Wilson lattice experiments](docs/gallery/infinite-cube.svg)
 
-[Open the demo](#try-the-cube) · [Preview gallery](#preview-gallery) · [Run a study](#run-a-study) · [Schwinger export](#export-schwinger-data) · [Find a tool](.agents/skills/yang-mills-toolchain/SKILL.md) · [Author](#author)
+[Try the cube](#try-the-cube) · [Explore instruments](#explore-instruments) · [Preview gallery](#preview-gallery) · [Run a study](#run-a-study) · [Schwinger export](#export-schwinger-data) · [Find a tool](.agents/skills/yang-mills-toolchain/SKILL.md) · [Author](#author)
 
 **Infinite Cube** lets you rotate a spatial lattice, run finite SU(2) and SU(3) Wilson experiments, and check what the resulting measurements can establish about a spectral gap.
 
@@ -8,13 +8,22 @@ Start with a simple question. When two links look different in length near the e
 
 > **Research status** — The [results](#what-we-found) give finite checks and bounds in specified regimes. The four-dimensional Yang–Mills existence and mass gap problem remains open.
 
-[**Echo Atlas**](echo_atlas/README.md) compares a signal across all locations with the part that returns to the same location. [Preview the offline experiment](echo_atlas/preview.png).
+## Explore instruments
 
-[**ModeScope**](modescope/) follows correlations as the mesh, physical clock and box size change. [Preview the four experiments](modescope/#preview-gallery).
+| [ModeScope · The clock](modescope/) | [Surface Lab · Seam](surface_lab/seam/) | [Surface Lab · Twins](surface_lab/twins/) |
+|---|---|---|
+| [![Physical time and lattice steps](modescope/gallery/clock.png)](modescope/gallery/clock.png) | [![Cube wall experiment](surface_lab/gallery/seam.png)](surface_lab/gallery/seam.png) | [![Comparing partial measurements](surface_lab/gallery/twins.png)](surface_lab/gallery/twins.png) |
 
-[**Surface Lab**](surface_lab/) brings together [Seam](surface_lab/seam/) for cube closure, [Spectrum](surface_lab/spectrum/) for representation contributions and [Twins](surface_lab/twins/) for measurement ambiguity. [Preview gallery](surface_lab/#preview-gallery)
+[Download Infinite Cube](https://github.com/richardsondx/infinite-cube/archive/refs/heads/main.zip), unzip it and open any file below in your browser. The experiments run offline. On GitHub, the file links show the source.
 
-[**Loop Echo**](loop_echo/) traces how signed covariance changes as you reveal observations. Try the four-outcome example or supply a finite probability table.
+| Instrument | First experiment | Offline file |
+|---|---|---|
+| [**ModeScope**](modescope/#preview-gallery) | **Follow a fading signal.** Refine the grid, then hold elapsed time fixed. How much of the change came from the clock? | [modescope/index.html](modescope/index.html) |
+| [**Surface Lab**](surface_lab/#preview-gallery) | **Take a cube apart.** Remove a wall in [Seam](surface_lab/seam/), inspect which representations contribute in [Spectrum](surface_lab/spectrum/), then see how two different laws can agree on every partial view in [Twins](surface_lab/twins/). | [surface_lab/index.html](surface_lab/index.html) |
+| [**Loop Echo**](loop_echo/) | **Reverse the reveal.** Start with two independent signs. Reveal their sum first, then try their difference first. Watch the intermediate covariance flip sign. | [loop_echo/demo.html](loop_echo/demo.html) |
+| [**Echo Atlas**](echo_atlas/) | **Track a location.** Switch from fresh to fixed locations and compare the pooled signal with the same-location reading. [Preview](echo_atlas/preview.png) | [echo_atlas/EchoAtlas.html](echo_atlas/EchoAtlas.html) |
+
+**Working with data?** [Test a decay bound, search for low-energy spectral weight or recover a slow collective state](#test-a-proposed-decay-bound-or-search-for-a-slow-state) with three command-line examples.
 
 ## Try the cube
 
