@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Echo Atlas · Infinite Cube</title>
+<style>
+*{box-sizing:border-box}body{background:#081521;color:#edf5fc;margin:0;font:15px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:26px}nav,.row,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #2b4256}.logo{font-size:21px;letter-spacing:-.7px}.mono,small,output{font:12px/1.5 ui-monospace,monospace;letter-spacing:.04em;color:#a6bbc9}small{display:block;text-transform:uppercase;letter-spacing:.12em}h1{font-size:clamp(26px,4vw,44px);letter-spacing:-1.5px;line-height:1.12;margin:26px 0 10px}h2{font-size:17px;letter-spacing:-.3px;margin:0 0 6px}p{margin:6px 0 16px;color:#b6cbda}button,.file{border:1px solid #3b576e;border-radius:8px;background:#122637;color:#cee1ee;padding:9px 13px;cursor:pointer;font:inherit;font-size:13px}button:hover,.file:hover{border-color:#71e8d0}button.active{color:#0d222b;background:#72e1cd;font-weight:650}section,article{border:1px solid #2a4154;border-radius:14px;background:#0e2030;padding:20px}.metrics,.plots,.bottom{display:grid;gap:12px;margin:16px 0}.metrics{grid-template-columns:repeat(3,1fr)}.plots{grid-template-columns:1.8fr 1fr}.bottom{grid-template-columns:1fr 1.3fr}strong{font-size:clamp(26px,3.6vw,42px);display:block;font-weight:550;letter-spacing:-1.2px;font-variant-numeric:tabular-nums}.mint{color:#75ebcf}.gold{color:#ffbd72}.legend{font-size:13px;gap:20px;margin-bottom:8px}.plot{display:block;width:100%;height:auto}label.ctrl{display:grid;grid-template-columns:1fr auto;gap:4px;margin:9px 0;color:#bfd2df;font-size:14px}input[type=range]{grid-column:span 2;width:100%;accent-color:#76dfcc}output{color:#e9f6ff;font-size:14px}summary{cursor:pointer}#note{border-left:3px solid #ffbd72;padding-left:14px}#status{margin-left:auto}#err{color:#ffad9e}details{color:#c3d4e1;padding:8px 0}#key{display:flex;gap:3px;flex-wrap:wrap;margin-top:16px}#key i{height:10px;width:calc(6.25% - 3px);background:#29455a;border-radius:2px}#key .on{background:#ffbd72}#key .dim{background:#876243}footer{padding:12px 0;font-size:12px;color:#9bb3c7}@media(max-width:780px){.plots,.bottom{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.metrics article:last-child{grid-column:span 2}article,section{padding:14px}main{padding:14px}#status{margin-left:0}}
+</style>
+<main><nav><div class="row"><svg width="38" height="38" viewBox="0 0 38 38"><g fill="none" stroke="#75ebcf" stroke-width="1.6"><circle cx="15" cy="20" r="12"/><circle cx="15" cy="20" r="6"/><path d="M15 20L31 4"/></g><circle cx="29" cy="6" r="4" fill="#ffbd72"/></svg><b class="logo">Echo Atlas</b></div><div class="row"><label class="file" tabindex="0" id="filebtn">Load reading<input hidden type="file" accept=".json" id="file"></label><button id="save">Export results ↓</button></div></nav>
+<h1>Does the signal remember its location?</h1><p>Compare the same measurement with its location recorded and with all locations pooled.</p>
+<div class="row"><button id="fresh">Fresh locations</button><button id="partial">Partial memory</button><button id="fixed">Fixed locations</button><small id="status"></small></div><div id="err" role="alert"></div>
+<div class="metrics">
+<article><small>Scalar band weight</small><strong class="mint" id="raw"></strong>All locations pooled</article>
+<article><small>Tagged band weight</small><strong class="gold" id="tag"></strong>Same location required</article>
+<article><small>Best next-slice guess</small><strong id="guess"></strong>One address, one attempt</article></div>
+<div class="plots"><section><h2>Correlation over time</h2><div class="legend"><span class="mint">━ Pooled</span><span class="gold">┅ Tagged</span></div><svg id="curve" class="plot" viewBox="0 0 600 238" role="img" aria-label="Normalized correlations at lags zero through 64"></svg><div id="lagval" class="mono"></div></section>
+<section><h2>Experiment settings</h2>
+<label class="ctrl">Number of locations<output id="ov"></output><input type="range" min="1" max="14" value="6" id="k"></label>
+<label class="ctrl">Signal retention per step<output id="ox"></output><input type="range" min="0" max="1" value="0.984375" step="0.000125" id="x"></label>
+<label class="ctrl">Chance of keeping the address<output id="oy"></output><input type="range" min="0" max="1" value="0" step=".001" id="y"></label>
+<label class="ctrl">Transfer cutoff s<output id="os"></output><input type="range" min=".01" max="1" step=".001" value=".9" id="s"></label>
+<label class="ctrl">Inspect lag<output id="ot"></output><input type="range" min="0" max="64" value="16" id="t"></label></section></div>
+<div class="bottom"><section><h2>Weight in the slow band</h2><div class="mono" id="cross"></div><p id="band"></p><div id="key" aria-label="Tagged band weight in 64 units"></div><p class="mono" id="cells"></p></section>
+<section><h2>What the reading says</h2><p id="note" aria-live="polite"></p><div class="mono" id="method"></div></section></div>
+<details><summary>How the comparison works</summary><p>The built-in model has an independent sign and uniform location. Each step retains sign correlation x. The location stays with probability y and otherwise refreshes uniformly, possibly to itself. Pooled correlation is xⁿ. Tagged correlation is xⁿ[1/K + (1−1/K)yⁿ]. A tag compares the two endpoints. It does not require the signal to stay there continuously.</p>
+<p>Band weights sum squared projections on transfer eigenvalues in [s,1], including stationary components. The scalar is centered once before tagging. Tags are never individually centered or normalized. Changing the partition changes the observable. The best guess uses the full next state. This is a finite model, with no continuum matching, vacuum certificate or proof of a mass gap.</p>
+<p>Use atlas.py on a small exact reversible chain and load the resulting reading.json. Imported spectra are numerical. Near-cut modes can make the band weight uncertain. Use a preset to return to simulation.</p></details>
+<footer>Infinite Cube  /  Echo Atlas  ·  Richardson Dackam  ·  Finite chains only</footer></main>
+<script>
+const el=id=>document.getElementById(id), val=id=>+el(id).value, percent=x=> (100*x).toFixed(x>0&&x<.001?4:2)+'%';
+let imported=null,report;
+function draw(){
+let k=2**val('k'),x=val('x'),y=val('y'),s=val('s'),t=val('t'),data=imported||{sites:k,guess:y+(1-y)/k,modes:[[x,1,1/k],[x*y,0,1-1/k]]};
+const corr=(n,i)=>data.modes.reduce((a,m)=>a+m[i]*m[0]**n,0),band=i=>data.modes.reduce((a,m)=>a+(m[0]>=s?m[i]:0),0);
+let r=band(1),b=band(2),amb=imported&&data.modes.some(m=>Math.abs(s-m[0])<1e-9&&m[1]+m[2]>1e-10);
+for(const id of ['k','x','y'])el(id).disabled=!!imported;
+for(const [id,z] of Object.entries({cross:'Cross-location contribution  '+(r>b?'+':'')+((r-b)*100).toFixed(2)+' pp',raw:percent(r),tag:percent(b),guess:percent(data.guess),ov:data.sites,ox:imported?'—':x.toFixed(6),oy:imported?'—':percent(y),os:s.toFixed(3),ot:t,status:imported?'Imported · numerical':'Synthetic · exact model',band:'Transfer interval ['+s.toFixed(3)+', 1] including stationary mass.',cells:percent(b)+' tagged · each tile represents 1/64',lagval:'Lag '+t+'   ·   Pooled '+percent(corr(t,1))+'   ·   Tagged '+percent(corr(t,2))}))el(id).textContent=z;
+el('key').innerHTML=Array.from({length:64},(_,i)=>'<i class="'+(b*64>=i+1-1e-9?'on':b*64>i?'dim':'')+'"></i>').join('');
+el('note').textContent=amb?'An imported eigenvalue is at the numerical cutoff. Move the cutoff before interpreting the weights.':r-b>.001?'Pooling raises the slow-band weight by '+((r-b)*100).toFixed(2)+' percentage points. A persistent scalar can survive even when its address is difficult to recover.':b-r>.001?'Tagging adds slow weight. Check stationary components created by the partition.':r<.0001?'Neither reading has appreciable weight at this cutoff. This cannot exclude slower unmeasured states.':'Both readings carry similar band weight. Check the lag curves and the address guess before inferring location memory.';
+el('method').textContent=imported?'Loaded finite-chain modes · '+data.states+' states':'Try switching from fresh to fixed locations. The pooled curve stays unchanged.';
+for(const [id,q] of [['fresh',0],['partial',.95],['fixed',1]])el(id).classList.toggle('active',!imported&&y===q);
+const px=i=>48+8.35*i,py=z=>196-181*z;
+let svg='';
+for(let i=0;i<=4;i++){
+ let h=py(i/4);
+ svg+='<path stroke="#29465a" d="M48 '+h+' H583"/><text x="39" y="'+(h+4)+'" fill="#abc0ce" text-anchor="end">'+25*i+'%</text><text x="'+px(i*16)+'" y="217" fill="#abc0ce" text-anchor="middle">'+i*16+'</text>';
+}
+svg+='<path stroke="#b8c8d8" stroke-dasharray="2 4" d="M'+px(t)+' 10V197"/>';
+for(let j of [1,2]){
+ let color=j==1?'#75ebcf':'#ffbd72';
+ svg+='<polyline stroke="'+color+'" stroke-width="3" stroke-dasharray="'+(j==1?'none':'6 4')+'" fill="none" points="'+Array.from({length:65},(_,i)=>px(i)+','+py(corr(i,j))).join(' ')+'"/><circle r="4" fill="'+color+'" cx="'+px(t)+'" cy="'+py(corr(t,j))+'"/>';
+}
+el('curve').innerHTML='<g font-size="12" font-family="monospace">'+svg+'</g>';
+report={...data,cut:s,lag:t,rawBand:r,taggedBand:b,crossBand:r-b,rawCorrelation:corr(t,1),taggedCorrelation:corr(t,2),nearCut:!!amb,model:imported?'imported':'sign-location',parameters:imported?null:{x,y,k}};
+}
+for(let id of ['x','y','s','t','k'])el(id).oninput=draw;
+for(let [id,q] of [['fresh',0],['partial',.95],['fixed',1]])el(id).onclick=()=>{imported=null;el('err').textContent='';el('y').value=q;draw()};
+el('filebtn').onkeydown=e=>{if(e.key==='Enter')el('file').click()};
+el('file').onchange=async e=>{try{
+const file=e.target.files[0];if(!file||file.size>500000)throw Error();
+let d=JSON.parse(await file.text());
+if(d.format!=='echo-atlas-1'||!Array.isArray(d.modes)||d.modes.length>96||!Number.isInteger(d.states)||d.states<2||d.states>96||!Number.isInteger(d.sites)||d.sites<1||d.sites>d.states||!Number.isFinite(d.guess)||d.guess<0||d.guess>1||!d.modes.every(m=>Array.isArray(m)&&m.length===3&&m.every(x=>Number.isFinite(x)&&x>=0&&x<=1.000000001)&&m[0]<=1)||[1,2].some(j=>Math.abs(d.modes.reduce((a,m)=>a+m[j],0)-1)>1e-8))throw Error();
+imported=d;el('err').textContent='';draw()
+}catch{el('err').textContent='Invalid reading. Choose the JSON output from atlas.py.'}e.target.value=''};
+el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='echo-atlas-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+draw();
+</script></html>

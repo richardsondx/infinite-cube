@@ -21,8 +21,7 @@ Start with a simple question. When two links look different in length near the e
 | [**ModeScope**](modescope/#preview-gallery) | **Follow a fading signal.** Refine the grid, then hold elapsed time fixed. How much of the change came from the clock? | [modescope/index.html](modescope/index.html) |
 | [**Surface Lab**](surface_lab/#preview-gallery) | **Take a cube apart.** Remove a wall in [Seam](surface_lab/seam/), inspect which representations contribute in [Spectrum](surface_lab/spectrum/), then see how two different laws can agree on every partial view in [Twins](surface_lab/twins/). | [surface_lab/index.html](surface_lab/index.html) |
 | [**Loop Echo**](loop_echo/) | **Reverse the reveal.** Start with two independent signs. Reveal their sum first, then try their difference first. Watch the intermediate covariance flip sign. | [loop_echo/demo.html](loop_echo/demo.html) |
-
-**[Echo Atlas](https://github.com/richardsondx/infinite-cube/tree/76128ab6019e2893961478ccc3052421bb93c235/echo_atlas) · Preview** — Does a signal return to the same place? Switch from fresh to fixed locations. The overall signal stays the same while the same-location reading changes. [Download EchoAtlas.html](https://raw.githubusercontent.com/richardsondx/infinite-cube/76128ab6019e2893961478ccc3052421bb93c235/echo_atlas/EchoAtlas.html) separately from [PR #14](https://github.com/richardsondx/infinite-cube/pull/14) and open it locally.
+| [**Echo Atlas**](echo_atlas/) | **Track a location.** Switch from fresh to fixed locations and compare the pooled signal with the same-location reading. [Preview](echo_atlas/preview.png) | [echo_atlas/EchoAtlas.html](echo_atlas/EchoAtlas.html) |
 
 **Working with data?** [Test a decay bound, search for low-energy spectral weight or recover a slow collective state](#test-a-proposed-decay-bound-or-search-for-a-slow-state) with three command-line examples.
 
