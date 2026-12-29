@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 260" role="img" aria-labelledby="t d">
+<title id="t">Transfer Lens • Infinite Cube</title>
+<desc id="d">A lens reveals a second, slowly decaying component under a faster decay curve.</desc>
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#25374a"/></pattern>
+<clipPath id="disc"><circle cx="851" cy="125" r="96"/></clipPath>
+</defs>
+<rect width="1080" height="260" rx="18" fill="#101d2e"/>
+<rect x="560" width="504" height="260" fill="url(#grid)"/>
+<g font-family="system-ui,sans-serif">
+<text x="48" y="56" font-size="17" letter-spacing="4" fill="#74e1cc" font-weight="600">INFINITE CUBE   /   07 TOOLS</text>
+<text x="44" y="143" font-size="74" font-weight="700" letter-spacing="-3" fill="#f6f8fa">Transfer Lens</text>
+<text x="48" y="202" font-size="24" fill="#c1d2e6">Exact bounds for finite transfer data</text>
+</g>
+<path d="M920 194l48 48" stroke="#74e1cc" stroke-width="14" stroke-linecap="round"/>
+<circle cx="851" cy="125" r="96" fill="#17374a"/>
+<path d="M592 30 Q664 184 752 191 T1040 201" fill="none" stroke="#74e1cc" stroke-width="5"/>
+<g clip-path="url(#disc)"><path d="M729 72 Q831 119 982 125" fill="none" stroke="#ffc270" stroke-width="5"/>
+<g fill="#ffc270"><circle cx="787" cy="95" r="7"/><circle cx="851" cy="111" r="7"/><circle cx="915" cy="120" r="7"/></g></g>
+<circle cx="851" cy="125" r="96" stroke="#e3fffa" stroke-width="4" fill="none"/>
+</svg>
