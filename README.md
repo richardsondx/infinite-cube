@@ -23,6 +23,8 @@ Start with a simple question. When two links look different in length near the e
 | [**Loop Echo**](loop_echo/) | **Reverse the reveal.** Start with two independent signs. Reveal their sum first, then try their difference first. Watch the intermediate covariance flip sign. | [loop_echo/demo.html](loop_echo/demo.html) |
 | [**Echo Atlas**](echo_atlas/) | **Track a location.** Switch from fresh to fixed locations and compare the pooled signal with the same-location reading. [Preview](echo_atlas/preview.png) | [echo_atlas/EchoAtlas.html](echo_atlas/EchoAtlas.html) |
 
+**[Transfer Lens](transfer_lens/README.md)** checks seven finite transfer calculations with exact rational arithmetic. Try `python3 -I transfer_lens/kit.py complement` to see two individually safe directions fail together.
+
 **Working with data?** [Test a decay bound, search for low-energy spectral weight or recover a slow collective state](#test-a-proposed-decay-bound-or-search-for-a-slow-state) with three command-line examples.
 
 ## Try the cube
